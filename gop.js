@@ -41,4 +41,7 @@ function gopCongDon(ma, D, C) {
   if (C.xhot && C.xhot.cap && Array.isArray(C.xhot.ds)) gopMoi(ma, D, { cap: C.xhot.cap, xhot: C.xhot.ds });
   if (C.gg && C.gg.cap) gopMoi(ma, D, { cap: C.gg.cap, gg: { VN: C.gg.VN, US: C.gg.US } });
 }
-if (typeof module !== 'undefined') module.exports = { gopMoi, gopCongDon, loiVideo, loiTin, loiX };
+// Chủ đề cũ đã gộp vào một chủ đề lớn (du-lieu/chu-de.json, trường gopVao): dữ liệu cũ giữ nguyên tệp, trang và Top 10 hiện nó trong chủ đề lớn.
+// gopVao = { nhóm cũ: 'chủ-đề-lớn/chủ-đề-nhỏ', '*': mặc định }. Trả về { ma, nhom } hoặc null nếu chủ đề không bị gộp.
+const dichGop = (ds, ma, nhom) => { const g = ((ds || []).find(x => x.ma === ma) || {}).gopVao, s = g && (g[nhom] || g['*']); if (!s) return null; const [m, n] = s.split('/'); return { ma: m, nhom: n }; };
+if (typeof module !== 'undefined') module.exports = { gopMoi, gopCongDon, loiVideo, loiTin, loiX, dichGop };

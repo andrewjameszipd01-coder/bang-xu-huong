@@ -136,15 +136,15 @@ def google_news():
 
 # ---------- YouTube (tìm kiếm công khai qua yt-dlp, không đăng nhập, không cookie) ----------
 YT_TRUY_VAN = {
-    'ai-the-gioi': ['AI news this week', 'new AI model explained', 'humanoid robot', 'AI jobs future', '人工智能 最新', 'AI 机器人'],
-    'video-ke-chuyen-kinh-te': ['economics explained', 'business story how company', 'why is it so expensive', '经济学 解读', '商业故事', 'câu chuyện kinh doanh'],
     'tam-ly-hoc': ['psychology effect explained', 'psychology facts', 'human behavior explained', '心理学效应', '心理学 知识', 'tâm lý học',
                    ('crowd psychology explained', 'damdong'), ('manipulation tactics psychology', 'thaotung'), ('counterintuitive psychology', 'phantrucgiac')],
-    'khoa-hoc-quanh-ta': ['science explained', 'science experiment', 'how it works engineering', '科普 冷知识', '科学实验', 'khoa học thú vị'],
-    # 7 chủ đề thêm ngày 28/12/2026. Mục (truy vấn, nhóm) ghi kèm nhóm gợi ý; lượt quét vẫn tự xếp nhóm theo nội dung video.
+    # 8 chủ đề lớn (28/12/2026). Mục (truy vấn, nhóm) ghi kèm chủ đề nhỏ gợi ý; lượt quét vẫn tự xếp theo nội dung video.
+    # Chủ đề cũ đã gộp: AI thế giới, Khoa học quanh ta vào khoa-hoc-cong-nghe; Kể chuyện kinh tế vào kinh-te-hoc (nhóm kechuyen).
     'kinh-te-hoc': [('macroeconomics explained inflation recession', 'vimo'), ('microeconomics explained', 'vimi'), ('behavioral economics', 'hanhvi'),
                     ('finance explained', 'taichinh'), ('investing explained', 'dautu'), ('real estate market explained', 'batdongsan'),
-                    ('why the rich get richer', 'giaungheo'), ('经济学 解读', ''), ('kinh tế học', '')],
+                    ('why the rich get richer', 'giaungheo'), ('经济学 解读', ''), ('kinh tế học', ''),
+                    ('economics explained', 'kechuyen'), ('business story how company', 'kechuyen'), ('why is it so expensive', 'kechuyen'),
+                    ('商业故事', 'kechuyen'), ('câu chuyện kinh doanh', 'kechuyen')],
     'kinh-doanh': [('business model explained', 'mohinh'), ('startup story founder', 'khoinghiep'), ('marketing strategy explained', 'marketing'),
                    ('brand story', 'thuonghieu'), ('competitive strategy business', 'canhtranh'), ('rise and fall of company', 'thinhsuy'),
                    ('商业模式', 'mohinh'), ('企业兴衰', 'thinhsuy')],
@@ -153,7 +153,11 @@ YT_TRUY_VAN = {
                    ('inequality explained', 'batbinhdang'), ('consumer trends explained', 'tieudung'), ('社会现象', 'hientuong'), ('年轻人 生活方式', 'loisong')],
     'khoa-hoc-cong-nghe': [('artificial intelligence explained', 'ai'), ('robot technology', 'robot'), ('invention history explained', 'phatminh'),
                            ('neuroscience explained', 'thankinh'), ('automation factory', 'tudonghoa'), ('future technology explained', 'tuonglai'),
-                           ('how it\'s made factory process', 'sanxuat'), ('科技 解读', ''), ('脑科学', 'thankinh')],
+                           ('how it\'s made factory process', 'sanxuat'), ('科技 解读', ''), ('脑科学', 'thankinh'),
+                           ('AI news this week', 'ai'), ('new AI model explained', 'ai'), ('humanoid robot', 'robot'), ('AI jobs future', 'ai'),
+                           ('人工智能 最新', 'ai'), ('AI 机器人', 'robot'),
+                           ('science explained', 'quanhta'), ('science experiment', 'quanhta'), ('how it works engineering', 'quanhta'),
+                           ('科普 冷知识', 'quanhta'), ('科学实验', 'quanhta'), ('khoa học thú vị', 'quanhta')],
     'lich-su-dia-chinh-tri': [('world history explained', 'lichsu'), ('war history documentary', 'chientranh'), ('geopolitics explained', 'quyenluc'),
                               ('international relations explained', 'quanhe'), ('natural resources geopolitics', 'tainguyen'), ('rise and fall of empires', 'thinhsuy'),
                               ('地缘政治', 'quyenluc'), ('历史 解读', 'lichsu'), ('lịch sử thế giới', 'lichsu')],
