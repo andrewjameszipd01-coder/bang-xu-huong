@@ -4,7 +4,7 @@
 // 2. du-lieu/lich-su/YYYY-MM-DD.json: những gì quét được trong ngày đó (giờ Việt Nam) và top 10 của từng chủ đề hôm đó.
 //    Quét nhiều lần một ngày thì gộp thêm vào cùng tệp. Tệp của ngày trước không bị sửa nữa.
 // 3. du-lieu/lich-su/muc-luc.json: danh sách các ngày đã lưu, mới nhất trước.
-const fs = require('fs'), path = require('path'), { gopCongDon, loiVideo, loiTin, loiX } = require('./gop.js');
+const fs = require('fs'), path = require('path'), { gopCongDon, loiVideo, loiTin, loiX, dichGop } = require('./gop.js');
 const GOC = path.join(__dirname, 'du-lieu'), LS = path.join(GOC, 'lich-su');
 const rd = (f, mac) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { if (mac !== undefined && e.code === 'ENOENT') return mac; throw e; } };
 // Mỗi mục một dòng cho dễ xem thay đổi trên GitHub
@@ -35,15 +35,21 @@ function locMoi(M) {
 
 // Top 10 của từng chủ đề vào ngày `ngay`: video đăng trong 7 ngày tính tới hôm đó, xếp theo lượt thích (nền tảng nào cũng có số này).
 // Tin xếp theo số báo đưa tin trong 24 giờ, X theo lượt thích, Google Trends giữ thứ tự Google đưa ra.
+// Chủ đề cũ đã gộp (gopVao) không có mục riêng: video của nó xếp chung với chủ đề lớn, vẫn mang chuDe và nhom gốc để trang tra tên kênh, ảnh bìa.
 function top10(ngay, C, H) {
-  const top = {}, tu = lui(ngay, 6);
-  for (const ma of chuDe()) {
+  const top = {}, tu = lui(ngay, 6), ds = rd(path.join(GOC, 'chu-de.json')), gom = {};
+  for (const ma of ds.map(x => x.ma)) {
     if (ma === 'tin-hot') continue;
     const D = duLieu(ma); gopCongDon(ma, D, C); const an = new Set(D.an || []);
-    top[ma] = D.video.map(r => Object.fromEntries(D.cotVideo.map((k, i) => [k, r[i]])))
-      .filter(v => !an.has(v.id) && /^\d{4}-\d\d-\d\d$/.test(v.dang) && v.dang >= tu && v.dang <= ngay && Number.isFinite(v.thich))
-      .sort((p, q) => q.thich - p.thich || (q.xem || 0) - (p.xem || 0)).slice(0, 10)
-      .map(v => ({ chuDe: ma, ...v, vung: (D.vungKenh || {})[v.kenh] || { tiktok: 'vn', youtube: 'qt' }[v.nguon] || 'tq', tomTat: (D.tomTat || {})[v.id] || (D.phanTich || {})[v.id] || '' }));
+    for (const v of D.video.map(r => Object.fromEntries(D.cotVideo.map((k, i) => [k, r[i]])))
+      .filter(v => !an.has(v.id) && /^\d{4}-\d\d-\d\d$/.test(v.dang) && v.dang >= tu && v.dang <= ngay && Number.isFinite(v.thich))) {
+      const d = dichGop(ds, ma, v.nhom), dich = d ? d.ma : ma;
+      (gom[dich] ||= []).push({ chuDe: ma, ...v, ...(d ? { nhomGop: d.nhom } : {}), vung: (D.vungKenh || {})[v.kenh] || { tiktok: 'vn', youtube: 'qt' }[v.nguon] || 'tq', tomTat: (D.tomTat || {})[v.id] || (D.phanTich || {})[v.id] || '' });
+    }
+  }
+  for (const x of ds) if (x.ma !== 'tin-hot' && !x.gopVao) {
+    const thay = new Set();
+    top[x.ma] = (gom[x.ma] || []).sort((p, q) => q.thich - p.thich || (q.xem || 0) - (p.xem || 0)).filter(v => !thay.has(v.id) && thay.add(v.id)).slice(0, 10);
   }
   top['tin-hot'] = [...H.tin].sort((p, q) => q.bao[0] - p.bao[0] || q.bao[1] - p.bao[1] || q.bao[2] - p.bao[2]).slice(0, 10);
   top.x = [...H.xhot].sort((p, q) => q.thich - p.thich).slice(0, 10);
