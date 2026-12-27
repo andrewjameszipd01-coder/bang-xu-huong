@@ -164,7 +164,6 @@ article.tin{display:grid;grid-template-columns:232px minmax(0,1fr) 200px;align-i
 .nd{grid-template-columns:120px minmax(0,1fr)}.nd .acts{grid-column:1/-1;flex-direction:row}.nd .btn{flex:1;justify-content:center;padding:0 6px;font-size:13px}.nd .anh .mg{display:none}article.tin{grid-template-columns:1fr}.tin .do{grid-column:auto}.dau.hai>div:first-child{flex:1 1 100%}.chonx{flex:1}.chonx select{width:100%}.xepb{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-html[data-mau=titan] .anh:not(.co){background:#24282d;color:#f3f4f5}
 
 .capn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}.capn+.mau{margin-left:12px}.capn[hidden],#banmoi[hidden]{display:none}
 #banmoi{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:0;border-radius:8px;background:var(--yel);color:#17191c;font:inherit;font-weight:600;cursor:pointer}
@@ -198,3 +197,7 @@ html[data-mau=titan] .anh:not(.co){background:#24282d;color:#f3f4f5}
 #ben .tenl .i{width:14px;height:14px;margin-left:-4px;transform:rotate(-90deg);transition:transform .15s}#ben .tenl[aria-expanded=true] .i{transform:none}
 @media(max-width:860px){#ben .dong{min-height:44px;font-size:15px}#ben .dong.nho{min-height:40px;font-size:14px}#ben .ben1{min-height:44px}}
 @media(prefers-reduced-motion:reduce){#ben .tenl .i{transition:none}}
+
+/* Bìa tạm khi chưa có ảnh: nền sáng theo nhóm, chữ đậm, biểu tượng chủ đề */
+html .anh:not(.co){background:var(--bt,#e6e9ec);color:#17191c}.anh.m1{--bt:#f3e6c4}.anh.m2{--bt:#dbe7f0}.anh.m3{--bt:#e8e1ef}.anh.m4{--bt:#dcebdf}.anh.m5{--bt:#f2dfd8}
+.anh .nen{position:absolute;right:-14px;bottom:26px;opacity:.13;pointer-events:none}.anh .nen svg,.anh .nen i{width:150px;height:150px;font-size:150px}.anh.co .nen,.nd .nen,.tin .nen,.mn .nen{display:none}
