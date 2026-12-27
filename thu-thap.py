@@ -138,8 +138,31 @@ def google_news():
 YT_TRUY_VAN = {
     'ai-the-gioi': ['AI news this week', 'new AI model explained', 'humanoid robot', 'AI jobs future', '人工智能 最新', 'AI 机器人'],
     'video-ke-chuyen-kinh-te': ['economics explained', 'business story how company', 'why is it so expensive', '经济学 解读', '商业故事', 'câu chuyện kinh doanh'],
-    'tam-ly-hoc': ['psychology effect explained', 'psychology facts', 'human behavior explained', '心理学效应', '心理学 知识', 'tâm lý học'],
+    'tam-ly-hoc': ['psychology effect explained', 'psychology facts', 'human behavior explained', '心理学效应', '心理学 知识', 'tâm lý học',
+                   ('crowd psychology explained', 'damdong'), ('manipulation tactics psychology', 'thaotung'), ('counterintuitive psychology', 'phantrucgiac')],
     'khoa-hoc-quanh-ta': ['science explained', 'science experiment', 'how it works engineering', '科普 冷知识', '科学实验', 'khoa học thú vị'],
+    # 7 chủ đề thêm ngày 28/12/2026. Mục (truy vấn, nhóm) ghi kèm nhóm gợi ý; lượt quét vẫn tự xếp nhóm theo nội dung video.
+    'kinh-te-hoc': [('macroeconomics explained inflation recession', 'vimo'), ('microeconomics explained', 'vimi'), ('behavioral economics', 'hanhvi'),
+                    ('finance explained', 'taichinh'), ('investing explained', 'dautu'), ('real estate market explained', 'batdongsan'),
+                    ('why the rich get richer', 'giaungheo'), ('经济学 解读', ''), ('kinh tế học', '')],
+    'kinh-doanh': [('business model explained', 'mohinh'), ('startup story founder', 'khoinghiep'), ('marketing strategy explained', 'marketing'),
+                   ('brand story', 'thuonghieu'), ('competitive strategy business', 'canhtranh'), ('rise and fall of company', 'thinhsuy'),
+                   ('商业模式', 'mohinh'), ('企业兴衰', 'thinhsuy')],
+    'xa-hoi-hoc': [('sociology explained', 'hientuong'), ('social phenomenon explained', 'hientuong'), ('culture explained documentary', 'vanhoa'),
+                   ('Gen Z generation explained', 'thehe'), ('population decline birth rate', 'danso'), ('jobs of the future careers', 'nghenghiep'),
+                   ('inequality explained', 'batbinhdang'), ('consumer trends explained', 'tieudung'), ('社会现象', 'hientuong'), ('年轻人 生活方式', 'loisong')],
+    'khoa-hoc-cong-nghe': [('artificial intelligence explained', 'ai'), ('robot technology', 'robot'), ('invention history explained', 'phatminh'),
+                           ('neuroscience explained', 'thankinh'), ('automation factory', 'tudonghoa'), ('future technology explained', 'tuonglai'),
+                           ('how it\'s made factory process', 'sanxuat'), ('科技 解读', ''), ('脑科学', 'thankinh')],
+    'lich-su-dia-chinh-tri': [('world history explained', 'lichsu'), ('war history documentary', 'chientranh'), ('geopolitics explained', 'quyenluc'),
+                              ('international relations explained', 'quanhe'), ('natural resources geopolitics', 'tainguyen'), ('rise and fall of empires', 'thinhsuy'),
+                              ('地缘政治', 'quyenluc'), ('历史 解读', 'lichsu'), ('lịch sử thế giới', 'lichsu')],
+    'triet-hoc-tu-duy': [('philosophy of life explained', 'trietly'), ('paradox explained', 'nghichly'), ('game theory explained', 'trochoi'),
+                         ('logic puzzle explained', 'logic'), ('critical thinking', 'phanbien'), ('human nature philosophy', 'banchat'),
+                         ('哲学 人生', 'trietly'), ('博弈论', 'trochoi')],
+    'goc-khuat-the-gioi': [('industry secrets they don\'t tell you', 'bimat'), ('underground economy black market', 'kinhtengam'), ('scam explained how it works', 'luadao'),
+                           ('crime documentary', 'toipham'), ('dark side of industry', 'matrai'), ('facts you didn\'t know', 'itnguoibiet'),
+                           ('行业内幕', 'bimat'), ('骗局揭秘', 'luadao')],
 }
 SP_TUAN_NAY_NHIEU_XEM = 'CAMSBAgDEAE='  # sắp theo lượt xem, đăng trong tuần này, chỉ video
 LOI_CHAN = re.compile(r'sign in to confirm|not a bot|captcha|429|too many requests|verify', re.I)
@@ -158,6 +181,7 @@ def youtube(da_co):
     with yt_dlp.YoutubeDL(opt) as ydl:
         for chu_de, qs in YT_TRUY_VAN.items():
             for q in qs:
+                q, goi_y = q if isinstance(q, tuple) else (q, '')
                 url = 'https://www.youtube.com/results?' + urllib.parse.urlencode({'search_query': q, 'sp': SP_TUAN_NAY_NHIEU_XEM})
                 try:
                     r = ydl.extract_info(url, download=False)
@@ -172,7 +196,7 @@ def youtube(da_co):
                     if not vid or len(vid) != 11 or e.get('live_status') in ('is_live', 'is_upcoming'):
                         continue
                     if vid not in ung or (e.get('view_count') or 0) > (ung[vid].get('xem') or 0):
-                        ung[vid] = {'chuDe': chu_de, 'truyVan': q, 'nguon': 'youtube', 'id': vid, 'ten': e.get('title'),
+                        ung[vid] = {'chuDe': chu_de, 'truyVan': q, 'nhomGoiY': goi_y or None, 'nguon': 'youtube', 'id': vid, 'ten': e.get('title'),
                                     'kenh': e.get('channel') or e.get('uploader'), 'kenhId': e.get('channel_id'), 'giay': e.get('duration'), 'xem': e.get('view_count'),
                                     'daCo': vid in da_co}
                 nghi()
