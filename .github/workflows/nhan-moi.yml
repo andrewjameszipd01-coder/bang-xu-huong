@@ -1,0 +1,31 @@
+# Phiên Claude Code trên mây chỉ đẩy được nhánh claude/...; việc này kiểm tệp moi.json rồi đưa riêng tệp đó vào main.
+name: Nhận nội dung mới
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['du-lieu/moi.json']
+permissions:
+  contents: write
+  pages: write
+concurrency: nhan-moi
+jobs:
+  nhan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1 }
+      - name: Lấy tệp mới và kiểm
+        env: { NHANH: '${{ github.sha }}' }
+        run: |
+          git fetch -q --depth 1 origin "$NHANH"
+          git show "$NHANH:du-lieu/moi.json" > du-lieu/moi.json
+          node kiem-moi.js
+      - name: Đưa lên web
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git add du-lieu/moi.json
+          git diff --cached --quiet && { echo "Không có gì mới"; exit 0; }
+          git -c user.name=claude-duet -c user.email=noreply@anthropic.com commit -q -m "Nội dung mới từ Claude Duet"
+          git push -q origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status

@@ -164,3 +164,7 @@ article.tin{display:grid;grid-template-columns:232px minmax(0,1fr) 200px;align-i
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 html[data-mau=titan] .anh:not(.co){background:#24282d;color:#f3f4f5}
+
+.capn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}.capn+.mau{margin-left:12px}.capn[hidden],#banmoi[hidden]{display:none}
+#banmoi{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:0;border-radius:8px;background:var(--yel);color:#17191c;font:inherit;font-weight:600;cursor:pointer}
+@media(max-width:600px){.capn span{display:none}.capn{padding:0 9px}}

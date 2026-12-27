@@ -1,0 +1,29 @@
+// Gộp tệp du-lieu/moi.json (Claude Duet hoặc phiên Claude Code trên mây ghi) vào dữ liệu đang có.
+// Mục nào sai định dạng thì bỏ qua, không làm hỏng dữ liệu cũ. Dùng chung cho trang, bản kiểm và máy.
+const ID_MOI = { youtube: /^[\w-]{11}$/, tiktok: /^\d{15,20}$/, douyin: /^\d{15,20}$/ };
+const CHUOI = (s, n) => typeof s === 'string' && s.trim().length > 0 && s.length <= n, SO = x => x == null || (Number.isFinite(x) && x >= 0), NGAY = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s);
+const loiVideo = (v, D) => !v || typeof v !== 'object' ? 'không phải mục video' : !ID_MOI[v.nguon] ? 'nguon phải là youtube, tiktok hoặc douyin' : !ID_MOI[v.nguon].test(v.id) ? 'id không đúng dạng' : !D.nhom[v.nhom] ? 'nhom phải là một trong: ' + Object.keys(D.nhom).join(', ')
+  : !CHUOI(v.ten, 160) ? 'thiếu ten' : !CHUOI(v.tomTat, 900) ? 'thiếu tomTat' : !CHUOI(v.kenh, 80) ? 'thiếu kenh' : !NGAY(v.dang) ? 'dang phải dạng 2026-12-28' : !['tq', 'qt', 'vn'].includes(v.vung) ? 'vung phải là tq, qt hoặc vn' : !['thich', 'xem', 'binhluan', 'luu', 'chiase', 'giay'].every(k => SO(v[k])) ? 'số liệu phải là số hoặc bỏ trống' : v.thich == null && v.xem == null ? 'cần ít nhất thich hoặc xem' : '';
+const loiTin = (x, D) => !x || typeof x !== 'object' ? 'không phải mục tin' : !D.nhom[x.nhom] ? 'nhom phải là một trong: ' + Object.keys(D.nhom).join(', ') : !CHUOI(x.ten, 160) ? 'thiếu ten' : !CHUOI(x.tom, 700) ? 'thiếu tom' : !(Array.isArray(x.bao) && x.bao.length === 3 && x.bao.every(n => Number.isInteger(n) && n >= 0) && x.bao[0] <= x.bao[1] && x.bao[1] <= x.bao[2]) ? 'bao phải là 3 số tăng dần: 24 giờ, 3 ngày, 7 ngày'
+  : !(Array.isArray(x.nguon) && x.nguon.length > 0 && x.nguon.every(n => Array.isArray(n) && CHUOI(n[0], 60) && /^https:\/\/[^\s"<>]+$/.test(n[1]))) ? 'nguon cần ít nhất một [tên báo, link https]' : '';
+const TIN_IT = 10; // ít hơn thì giữ danh sách tin cũ
+function gopMoi(ma, D, M) {
+  const loi = [], kq = { video: 0, tin: 0, gg: 0, loi };
+  if (!M || !M.cap || isNaN(Date.parse(M.cap))) return kq;
+  const ngay = new Date(Date.parse(M.cap) + 7 * 36e5).toISOString(), hom = ngay.slice(0, 10), dm = s => s.slice(8, 10) + '/' + s.slice(5, 7), lui = n => dm(new Date(Date.parse(hom) - n * 864e5).toISOString());
+  for (const v of (Array.isArray(M.video) ? M.video : []).filter(v => v && v.chuDe === ma)) {
+    const l = loiVideo(v, D); if (l) { loi.push(`${ma} / ${v.id || v.ten}: ${l}`); continue; }
+    const cu = D.video.find(r => r[0] === v.id), dong = D.cotVideo.map((k, i) => v[k] ?? (cu ? cu[i] : k === 'goc' ? v.ten : null));
+    if (cu) D.video[D.video.indexOf(cu)] = dong; else D.video.push(dong);
+    (D.tomTat ||= {})[v.id] = v.tomTat; (D.vungKenh ||= {})[v.kenh] = v.vung; kq.video++;
+  }
+  if (kq.video && hom > D.ngayQuet) D.ngayQuet = hom;
+  if (D.tin && Array.isArray(M.tin) && M.tin.length) {
+    const a = M.tin.filter(x => { const l = loiTin(x, D); if (l) loi.push(`tin / ${x && x.ten}: ${l}`); return !l; }).slice(0, 40).map((x, i) => ({ id: 'm' + i, nhom: x.nhom, ten: x.ten, tom: x.tom, video: D.video.some(r => r[0] === x.video) ? x.video : '', bao: x.bao, moi: NGAY(x.moi) ? x.moi : hom, nguon: x.nguon.slice(0, 5) }));
+    if (a.length < TIN_IT) loi.push(`tin: cần ít nhất ${TIN_IT} tin đúng, mới có ${a.length}`);
+    else { D.tin = a; D.ngayQuet = hom; kq.tin = a.length; for (const t of D.tab) if (t.tin != null) { t.mo = (t.tin === 0 ? `Tính tới ${ngay.slice(11, 16)} ngày ${dm(hom)}` : `Từ ${lui(t.tin === 1 ? 3 : 7)} đến ${dm(hom)}`) + '. Xếp theo số tòa báo cùng đưa tin.'; t.cau = `${Math.min(t.top, a.length)} tin nóng nhất ${['24 giờ', '3 ngày', '7 ngày'][t.tin]} qua`; } }
+  }
+  if (D.gg && M.gg && typeof M.gg === 'object') for (const g of ['VN', 'US']) { const a = M.gg[g]; if (!a) continue; if (Array.isArray(a) && a.length >= 5 && a.every(x => Array.isArray(x) && CHUOI(x[0], 80) && CHUOI(x[1], 20) && typeof x[2] === 'string' && CHUOI(x[3], 80))) { D.gg[g] = a.slice(0, 20); kq.gg += a.length; } else loi.push(`gg.${g}: mỗi dòng là [tên tiếng Việt, lượt tìm, liên quan, từ khóa gốc], ít nhất 5 dòng`); }
+  return kq;
+}
+if (typeof module !== 'undefined') module.exports = { gopMoi };
