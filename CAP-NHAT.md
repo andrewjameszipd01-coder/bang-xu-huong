@@ -2,6 +2,8 @@
 
 Hướng dẫn này do chủ trang viết cho Claude Duet và các phiên Claude Code trên đám mây. Trang: https://andrewjameszipd01-coder.github.io/bang-xu-huong/
 
+Quét bằng Antigravity trên máy tính của chủ trang: làm theo `GIAO-THUC-ANTIGRAVITY.md` (dùng chung các giới hạn dưới đây).
+
 ## Giới hạn
 - Chỉ sửa một tệp: `du-lieu/moi.json`. Không sửa tệp nào khác, trang tự gộp tệp này vào dữ liệu cũ.
 - Không sửa, không xóa `du-lieu/cong-don.json`, thư mục `du-lieu/lich-su/` và thư mục `du-lieu/thu-thap/`. GitHub tự ghi thêm vào đó mỗi lần nhận `moi.json` (xem mục Lưu trữ).
