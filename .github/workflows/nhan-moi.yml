@@ -1,4 +1,5 @@
 # Phiên Claude Code trên mây chỉ đẩy được nhánh claude/...; việc này kiểm tệp moi.json rồi đưa riêng tệp đó vào main.
+# Sau đó luu-ngay.js ghi thêm vào kho cộng dồn và lịch sử từng ngày (du-lieu/cong-don.json, du-lieu/lich-su/). Không xóa gì cũ.
 name: Nhận nội dung mới
 on:
   push:
@@ -21,11 +22,12 @@ jobs:
           git fetch -q --depth 1 origin "$NHANH"
           git show "$NHANH:du-lieu/moi.json" > du-lieu/moi.json
           node kiem-moi.js
+          node luu-ngay.js
       - name: Đưa lên web
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          git add du-lieu/moi.json
+          git add du-lieu/moi.json du-lieu/cong-don.json du-lieu/lich-su
           git diff --cached --quiet && { echo "Không có gì mới"; exit 0; }
           git -c user.name=claude-duet -c user.email=noreply@anthropic.com commit -q -m "Nội dung mới từ Claude Duet"
-          git push -q origin HEAD:main
+          git push -q origin HEAD:main || { git pull -q --rebase origin main && git push -q origin HEAD:main; }
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status

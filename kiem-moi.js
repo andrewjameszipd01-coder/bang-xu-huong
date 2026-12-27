@@ -8,4 +8,9 @@ if (/gh[opsu]_\w{20}|github_p[a]t_|AIza[\w-]{30}|sk-[\w-]{20}|[\w.]+@gmail\.com|
 const ds = rd('du-lieu/chu-de.json').map(x => x.ma); for (const v of M.video || []) if (!ds.includes(v && v.chuDe)) loi.push(`${v && v.id}: chuDe phải là một trong: ${ds.join(', ')}`);
 for (const ma of ds) { const k = gopMoi(ma, rd(`du-lieu/chu-de-${ma}.json`), M); video += k.video; tin += k.tin; gg += k.gg; x += k.x; loi.push(...k.loi); }
 const vn = (M.video || []).filter(v => v && v.vung === 'vn').length; if (video >= 5 && vn / video > .3) loi.push(`video Việt Nam ${vn}/${video}, chỉ được tối đa 30%`);
-console.log(`Nhận ${video} video, ${tin} tin, ${gg} dòng Google Trends, ${x} bài X`); if (loi.length) { console.error('CÒN LỖI:\n- ' + loi.join('\n- ')); process.exit(1); } console.log('Đạt');
+console.log(`Nhận ${video} video, ${tin} tin, ${gg} dòng Google Trends, ${x} bài X`); if (loi.length) { console.error('CÒN LỖI:\n- ' + loi.join('\n- ')); process.exit(1); }
+// Thử trước bước GitHub làm sau khi nhận tệp (luu-ngay.js), không ghi gì. Phần nào không có trong moi.json thì trang giữ bản gần nhất.
+let k; try { k = require('./luu-ngay.js').luuNgay(M, true); } catch (e) { console.error('CÒN LỖI: chưa lưu được lịch sử ngày: ' + e.message); process.exit(1); }
+const giu = [!M.tin && 'tin', !M.xhot && 'X', !M.gg && 'Google Trends'].filter(Boolean);
+console.log(`GitHub sẽ ghi thêm vào lịch sử ngày ${k.ngay} (đã có ${k.H.lan.length - 1} lần quét trước trong ngày) và kho cộng dồn, không xóa gì cũ.${giu.length ? ' Giữ bản gần nhất của: ' + giu.join(', ') + '.' : ''}`);
+console.log('Đạt');
