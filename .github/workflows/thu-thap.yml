@@ -1,0 +1,30 @@
+# Mỗi sáng khoảng 4–5 giờ (giờ VN), GitHub gom ứng viên thô từ nguồn công khai (Google Trends, Google News, YouTube, bảng nóng Trung Quốc)
+# vào du-lieu/thu-thap/YYYY-MM-DD.json, trước lượt quét 6:44 của Claude Duet. Không đăng nhập, không cookie, không khóa của ai.
+# Tệp này không lên web; lượt quét buổi sáng đọc nó rồi viết du-lieu/moi.json như thường lệ (xem CAP-NHAT.md).
+name: Thu thập nguồn công khai
+on:
+  schedule:
+    - cron: '17 21 * * *'   # 04:17 giờ VN; GitHub có thể chạy trễ vài chục phút
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: thu-thap
+jobs:
+  thu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Cài yt-dlp
+        run: python -m pip install -q -U yt-dlp
+      - name: Thu thập
+        run: python thu-thap.py
+      - name: Lưu vào kho
+        run: |
+          git add du-lieu/thu-thap
+          git diff --cached --quiet && { echo "Không có gì mới"; exit 0; }
+          git -c user.name=claude-duet -c user.email=noreply@anthropic.com commit -q -m "Thu thập nguồn công khai $(TZ=Asia/Ho_Chi_Minh date +%F)"
+          for i in 1 2 3; do git push -q origin HEAD:${GITHUB_REF_NAME} && exit 0; git pull -q --rebase origin ${GITHUB_REF_NAME}; done; exit 1
