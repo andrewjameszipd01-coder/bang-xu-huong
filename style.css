@@ -146,3 +146,5 @@ article.tin{display:grid;grid-template-columns:232px minmax(0,1fr) 216px;align-i
 .chinh{white-space:nowrap}.nutt{display:grid;grid-template-columns:1fr 1fr}.nutt .sao{width:auto;height:36px;font-size:13px;white-space:nowrap}.nutt .chinh:nth-child(2)+a.sao{grid-column:1/-1}@media(max-width:600px){.nutt .chinh{font-size:13px;padding:0 4px}}
 .anh.douyin iframe.ro.san{pointer-events:auto;z-index:3}.anh.chay.han::after{content:none}.anh.douyin.chay:not(.han)::after{content:"Đang mở, hiện hình thì bấm phát";z-index:4;pointer-events:none}
 .dau.hai p{max-width:72ch}
+.dong.khong:not(.on){opacity:.45}
+.gs.an{margin:0 0 14px;padding:10px 14px;background:#fff7dc;border-radius:10px;color:var(--ink)}
