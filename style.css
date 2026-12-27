@@ -168,3 +168,11 @@ html[data-mau=titan] .anh:not(.co){background:#24282d;color:#f3f4f5}
 .capn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}.capn+.mau{margin-left:12px}.capn[hidden],#banmoi[hidden]{display:none}
 #banmoi{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:0;border-radius:8px;background:var(--yel);color:#17191c;font:inherit;font-weight:600;cursor:pointer}
 @media(max-width:600px){.capn span{display:none}.capn{padding:0 9px}}
+
+/* Phân cấp cột lọc, theo số đo của GitHub search: tiêu đề 16/600, tên nhóm 12/600 mờ, lựa chọn 14/400 cao 32, số 12 canh phải */
+#ben .ben1 b{font-size:16px;font-weight:600}#ben .dong{min-height:32px;padding:5px 8px;gap:8px;font-size:14px;font-weight:400;border:0;border-radius:6px;position:relative;color:var(--ink)}
+#ben .dong span{flex:1;min-width:0;text-align:left}#ben .dong i{font-size:12px;font-weight:500;font-style:normal;color:var(--mut);font-variant-numeric:tabular-nums;margin-left:auto}
+#ben .dong.on{font-weight:600}#ben .dong.on i{color:var(--ink);font-weight:600}#ben .dong.on::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:2px;background:var(--moc)}
+#ben .nhoml{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}#ben .nhoml h3{margin:0 0 2px}
+#ben .nhoml h3 button{display:flex;align-items:center;width:100%;min-height:28px;padding:0 8px;border:0;background:none;font:inherit;font-size:12px;font-weight:600;color:var(--mut);cursor:pointer}#ben .nhoml h3 .i{width:14px;height:14px;margin-left:auto;transition:transform .15s}#ben .nhoml h3 [aria-expanded=false] .i{transform:rotate(-90deg)}#ben .nhoml h3 button:hover{color:var(--ink)}
+@media(max-width:860px){#ben .dong{min-height:44px;font-size:15px}#ben .nhoml h3 button{min-height:40px;font-size:13px}}
