@@ -104,6 +104,32 @@ const kho = () => { const a = V.filter(v => vk(v)).sort(XEP[xep][1]), ng = a.len
   return `<div class="dau hai"><div><h1>${E(MA === 'tin-hot' ? 'Video về tin nóng' : D.ten)}</h1><p>${a.length < V.length ? a.length + ' / ' : ''}${V.length} video</p></div><div class="xepb"><details class="tro"><summary title="Cách xem" aria-label="Cách xem">${I('info-circle')}</summary><p>${nhac} TikTok mở ở trang gốc. Vạch dưới ảnh là thước lượt thích, từ 1.000 đến 10 triệu.</p></details><label class="chonx">${I('arrows-sort')}<select id="xep" aria-label="Sắp xếp">${Object.entries(XEP).map(([k, x]) => `<option value="${k}" ${k === xep ? 'selected' : ''}>${x[0]}</option>`).join('')}</select></label><span class="doi2"><button data-luoi="1" aria-pressed="${luoi}" title="Lưới" aria-label="Lưới">${I('layout-grid')}</button><button data-luoi="" aria-pressed="${!luoi}" title="Danh sách" aria-label="Danh sách">${I('list')}</button></span></div></div>${a.length < V.length ? `<div class="gs an"><span>Bộ lọc đang ẩn <b>${V.length - a.length}</b> video</span><button class="link" data-xoaloc="1">${I('rotate-clockwise')}Hiện hết</button></div>` : ''}${thanhChon()}`
     + (!a.length ? trong : luoi ? `<div class="grid ${ng ? 'ngang' : ''}">${a.map((v, i) => card(v, i + 1)).join('')}</div>` : a.map((v, i) => hang(v, i + 1, nutTrich(v))).join('')) + cachDo(); };
 
+// Top 10 mỗi ngày: GitHub lưu mỗi ngày một tệp trong du-lieu/lich-su/ (luu-ngay.js), không xóa ngày cũ, nên tin và video không bị trôi.
+let LSU = null, ngayTop = ''; const NGAYT = {};
+const docLs = async f => { const r = await fetch('du-lieu/lich-su/' + f + '.json?z=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw Error('Chưa có'); return r.json(); };
+const napTop = async () => { try { if (!LSU) LSU = await docLs('muc-luc'); if (!LSU.some(x => x.ngay === ngayTop)) ngayTop = LSU.length ? LSU[0].ngay : ''; if (ngayTop && !NGAYT[ngayTop]) { ve(); NGAYT[ngayTop] = await docLs(ngayTop); } } catch { LSU = LSU || []; if (ngayTop) NGAYT[ngayTop] = NGAYT[ngayTop] || { loi: 1 }; } if (tab === 'top') ve(); };
+const dmy = s => s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4), thu = s => ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'][day(s).getDay()];
+const gioVN = c => new Date(c).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit' });
+const xemTop = (v, ngay) => { const k = KHO[v.chuDe]; if (!k) return null; const D = k.D, cu = VI[v.id], o = Object.assign({}, v, { ma: v.chuDe, quet: ngay, kv: (D.tenKenh || {})[v.kenh] || v.kenh, vg: v.vung || 'tq', nt: D.nhom[v.nhom] || '', tt: v.tomTat || (cu ? cu.tt : ''), nd: cu ? cu.nd : undefined, an: false }); if (!cu) VI[v.id] = o; return o; };
+const muTop = (ic, t, p, h) => `<section class="topc"><h2>${I(ic)}${E(t)}</h2>${p ? `<p class="note">${E(p)}</p>` : ''}${h}</section>`;
+const topHtml = () => {
+  const dau1 = 'Mỗi chủ đề: 10 video được thích nhiều nhất trong số video đăng 7 ngày tính tới hôm đó, và 10 tin nóng nhất. Mỗi ngày lưu riêng một bản nên không bị trôi khi có tin mới. Số liệu ghi đúng lúc quét ngày đó.';
+  if (!LSU || (ngayTop && !NGAYT[ngayTop])) { if (!LSU) napTop(); return dau('Top 10 mỗi ngày', 'Đang mở dữ liệu...'); }
+  if (!LSU.length || !ngayTop) return dau('Top 10 mỗi ngày', dau1) + '<p class="rongt">Chưa có ngày nào được lưu.</p>';
+  const H = NGAYT[ngayTop], T = H.top || {}, tinD = KHO['tin-hot'] && KHO['tin-hot'].D, nhomTin = tinD ? tinD.nhom : {};
+  if (H.loi) return dau('Top 10 mỗi ngày', dau1) + '<p class="rongt">Chưa mở được ngày này. Bạn tải lại trang thử nhé.</p>';
+  const ngayBtn = `<div class="ngayl">${LSU.slice(0, 7).map(x => `<button class="btn ${x.ngay === ngayTop ? 'on' : ''}" data-ngaytop="${E(x.ngay)}" aria-pressed="${x.ngay === ngayTop}">${E(dm(x.ngay))}</button>`).join('')}${LSU.length > 7 ? `<label class="chonx">${I('calendar')}<select id="ngaytop" aria-label="Chọn ngày">${LSU.map(x => `<option value="${E(x.ngay)}" ${x.ngay === ngayTop ? 'selected' : ''}>${E(dmy(x.ngay))}</option>`).join('')}</select></label>` : ''}</div>`;
+  const lan = (H.lan || []).map(gioVN), vids = DS.filter(m => m !== 'tin-hot' && KHO[m]).map(ma => { const a = (T[ma] || []).map(v => xemTop(v, ngayTop)).filter(v => v && chu(v.ten, v.goc, v.kenh, v.kv, v.nt, v.tt));
+    return muTop(CI[ma] || 'tag', KHO[ma].D.ten, a.length && a.length < 10 && !$('tim').value.trim() ? `Chỉ có ${a.length} video đăng trong 7 ngày tới hôm đó.` : '', a.length ? `<div class="rail">${a.map((v, i) => card(v, i + 1)).join('')}</div>` : '<p class="rongt">Không có video nào của chủ đề này đăng trong 7 ngày tới hôm đó.</p>'); });
+  const tin = (T['tin-hot'] || []).filter(x => chu(x.ten, x.tom, nhomTin[x.nhom])), x = (T.x || []).filter(x => chu(x.ten, x.kenh)), gg = T.gg || {};
+  const tinH = tin.length ? `<div class="topl">${tin.map((t, i) => `<article><b class="stt">${i + 1}</b><div><span class="tag n-${E(t.nhom)}">${E(nhomTin[t.nhom] || '')}</span><h3>${E(t.ten)}</h3><p>${E(t.tom)}</p><p class="ngu">Nguồn: ${t.nguon.map(n => `<a target="_blank" rel="noopener noreferrer" href="${E(n[1])}">${E(n[0])}</a>`).join(', ')}</p></div><strong title="Số báo đưa tin trong 24 giờ">${t.bao[0]}<small>báo, 24 giờ</small></strong></article>`).join('')}</div>` : '<p class="rongt">Ngày này chưa quét tin mới. Tin gần nhất ở mục Tin hot hoặc ở ngày trước.</p>';
+  const xH = x.length ? `<div class="topl">${x.map((p, i) => `<article><b class="stt">${i + 1}</b><div><span class="tag n-${E(p.nhom)}">${E(nhomTin[p.nhom] || '')}</span><h3>@${E(p.kenh)}</h3><p>${E(p.ten)}</p><p class="ngu"><a target="_blank" rel="noopener noreferrer" href="https://x.com/${E(p.kenh)}/status/${E(p.id)}">Mở bài</a></p></div><strong>${K(p.thich)}<small>thích</small></strong></article>`).join('')}</div>` : '<p class="rongt">Ngày này chưa quét X.</p>';
+  const ggH = (gg.VN || []).length + (gg.US || []).length ? `<div class="ggl">${[['VN', 'Việt Nam'], ['US', 'Nước Mỹ']].map(([g, n]) => `<section><h3>${n}</h3>${(gg[g] || []).filter(r => chu(r[0], r[2], r[3])).map((r, i) => `<a target="_blank" rel="noopener noreferrer" href="https://trends.google.com/trends/explore?date=now%207-d&geo=${g}&q=${encodeURIComponent(r[3])}"><b class="stt">${i + 1}</b><span><b>${E(r[0])}</b>${r[2] ? `<small>${E(r[2])}</small>` : ''}</span><strong>${E(r[1])}</strong></a>`).join('') || '<p class="note">Chưa có.</p>'}</section>`).join('')}</div>` : '<p class="rongt">Ngày này chưa quét Google Trends.</p>';
+  return dau(`Top 10 hot nhất ${thu(ngayTop).toLowerCase()}, ${dmy(ngayTop)}`, dau1 + (lan.length ? ` Quét lúc ${lan.join(', ')}.` : '')) + ngayBtn
+    + muTop('flame', 'Tin hot thế giới', tin.length ? 'Xếp theo số tòa báo cùng đưa tin trong 24 giờ.' : '', tinH) + vids.join('')
+    + muTop('brand-x', 'Nổi trên X', x.length ? 'Lời của người đăng, chưa phải sự thật đã kiểm chứng.' : '', xH) + muTop('brand-google', 'Google Trends', '', ggH);
+};
+
 const nay = () => iso(new Date()), cls = m => (m.loai === 'Quảng cáo' ? 'ad' : m.loai === 'Ảnh' ? 'im' : '') + (m.trangthai === 'Đã đăng' ? ' done' : '');
 const ev = m => `<button class="ev ${cls(m)}" data-muc="${E(m.id)}"><b>${E(m.loai)}</b> ${E(m.ten)}</button>`;
 const lich = a => { const T = nay(), ds = a.map(m => m.ngay).concat(T).sort(); let s = add(ds[0] < add(T, -14) ? add(T, -14) : ds[0], 0); s = add(s, -((day(s).getDay() + 6) % 7)); const e = ds[ds.length - 1], n = Math.min(12, Math.max(5, Math.ceil((diff(s, e) + 1) / 7)));
@@ -128,8 +154,8 @@ const doiHtml = () => { const T = nay(), v = plan.muc.filter(m => m.trangthai !=
   return `<div class="lead one"><div><h1>Bạn chỉ cần nói với Điều phối</h1><p>Mở Claude Code, gõ <code>Điều phối: giao việc tuần này</code>. Điều phối đọc kế hoạch ở đây, gọi đúng skill và dừng lại chờ bạn duyệt ở những việc màu vàng.</p></div></div><div class="team">${doi.map(a => { const w = v.filter(t => t.agent === a.ten).sort((x, y) => x.den.localeCompare(y.den)); return `<article><h2 style="font-size:20px">${E(a.ten)}</h2><p style="margin:6px 0 10px">${E(a.viec)}</p>${a.skill.map(k => `<div class="${k.co ? 'ok' : 'no'}">${k.co ? 'Đã cài' : 'Chưa cài'}: ${E(k.ten)}</div>`).join('')}${a.goi ? `<p style="margin-top:10px">Gọi: <code>${E(a.goi)}</code></p>` : ''}${w.length ? '<p style="margin-top:12px"><b>Việc đang chờ</b></p>' + w.map(t => `<button class="ev ${t.agent === 'Bạn' ? 'ad' : ''}" data-muc="${E(t.m.id)}">${t.den < T ? '<b class="no">Quá hạn</b> ' : ''}${dm(t.den)}: ${E(t.ten)}, ${E(t.m.ten)}</button>`).join('') : ''}</article>`; }).join('')}</div>`; };
 
 // Đường dẫn ngắn: #ai, #ai/de-tai, #tin/3, #x, #google, #noi-dung. Không có gì sau # là bảng xếp hạng video gộp.
-const RIENG = ['noi-dung', 'ke-hoach', 'doi'], macDinh = ma => ma === 'tin-hot' ? '1' : 'kho';
-const NAV = [['video', 'Video', '', 'kho', 'player-play'], ['tin', 'Tin hot', 'tin-hot', '1', 'flame'], ['x', 'X', 'tin-hot', 'x', 'brand-x'], ['google', 'Google Trends', 'tin-hot', 'google', 'brand-google', 'Trends'], ['noi-dung', 'Trích xuất', null, 'noi-dung', 'file-text'], ...(WEB ? [] : [['ke-hoach', 'Kế hoạch', null, 'ke-hoach', 'calendar-event'], ['doi', 'Đội agent', null, 'doi', 'robot', 'Đội']])];
+const RIENG = ['noi-dung', 'ke-hoach', 'doi', 'top'], macDinh = ma => ma === 'tin-hot' ? '1' : 'kho';
+const NAV = [['video', 'Video', '', 'kho', 'player-play'], ['tin', 'Tin hot', 'tin-hot', '1', 'flame'], ['x', 'X', 'tin-hot', 'x', 'brand-x'], ['google', 'Google Trends', 'tin-hot', 'google', 'brand-google', 'Trends'], ['top', 'Top 10 mỗi ngày', null, 'top', 'trophy', 'Top 10'], ['noi-dung', 'Trích xuất', null, 'noi-dung', 'file-text'], ...(WEB ? [] : [['ke-hoach', 'Kế hoạch', null, 'ke-hoach', 'calendar-event'], ['doi', 'Đội agent', null, 'doi', 'robot', 'Đội']])];
 // Tên ngắn và icon của từng tab
 const TN = { kho: ['chart-bar', 'Xếp hạng'], 'tong-quan': ['align-left', 'Tổng quan'], 'xep-hang': ['flame', 'Viral 7 ngày'], 'de-tai': ['trending-up', 'Đang lên'], 'tam-ly': ['brain', 'Tâm lý'], 'cach-lam': ['movie', 'Cách làm'], 'co-hoi': ['bulb', 'Cơ hội'], 1: ['clock', '24 giờ'], 3: ['clock', '3 ngày'], 7: ['clock', '7 ngày'] };
 const LI = { mang: 'broadcast', nhom: 'category', vung: 'world', tg: 'calendar', dl: 'clock', min: 'heart' };
@@ -137,7 +163,7 @@ const NHOML = { tg: 'Ngày đăng' }, GON = ['dl', 'min']; // nhóm ít dùng: g
 let moNhom = {}; try { moNhom = JSON.parse(localStorage.moNhom || '{}'); } catch {}
 const muc = () => RIENG.includes(tab) || tab === 'x' || tab === 'google' ? tab : MA === 'tin-hot' ? 'tin' : 'video';
 const TABS = () => { const t = D.tab.filter(t => !t.x && !t.gg).map(t => [t.id, t.ten]), k = ['kho', MA === 'tin-hot' ? 'Video' : 'Xếp hạng video']; return !MA ? [] : MA === 'tin-hot' ? [...t.slice(0, 3), k, ...t.slice(3)] : [k, ...t]; };
-const dat = (ma, t) => { if (!KHO[ma]) ma = ''; if (ma !== MA) L.nhom = ''; MA = ma; D = MA ? KHO[MA].D : GOP; V = MA ? KHO[MA].V : GOP.V; tab = t === 'kho' || (RIENG.includes(t) && (!WEB || t === 'noi-dung')) || D.tab.some(x => x.id === t) ? t : macDinh(MA); };
+const dat = (ma, t) => { if (!KHO[ma]) ma = ''; if (ma !== MA) L.nhom = ''; MA = ma; D = MA ? KHO[MA].D : GOP; V = MA ? KHO[MA].V : GOP.V; tab = t === 'kho' || (RIENG.includes(t) && (!WEB || t === 'noi-dung' || t === 'top')) || D.tab.some(x => x.id === t) ? t : macDinh(MA); };
 const bam = () => tab === 'x' || tab === 'google' ? tab : RIENG.includes(tab) && (!MA || tab !== 'noi-dung') ? tab : [MA && KHO[MA].D.ngan, tab === macDinh(MA) ? '' : tab].filter(Boolean).join('/');
 const tuBam = () => { const h = decodeURIComponent(location.hash.slice(1)), [a, b] = h.split('/'), tim = n => Object.keys(KHO).find(k => KHO[k].D.ngan === n);
   if (!h || h === 'kho') return dat('', 'kho'); if (tim(a)) return dat(tim(a), b || macDinh(tim(a))); if (a === 'x' || a === 'google') return dat('tin-hot', a); if (RIENG.includes(a)) return dat('', a);
@@ -151,12 +177,12 @@ const benHtml = () => { const t = D.tab.find(x => x.id === tab), tin = t && (t.t
     + k.map(k => { const o = Object.entries(LOC[k][1]()).map(([x, n]) => [x, n, dem(k, x)]).filter(x => tin ? x[2] : co(k, x[0]) || L[k] === x[0]); const mo = L[k] ? true : moNhom[k] ?? !GON.includes(k); return o.length > 1 || L[k] ? `<section class="nhoml"><h3><button data-gap="${k}" aria-expanded="${mo}">${NHOML[k] || LOC[k][0]}${I('chevron-down')}</button></h3>${mo ? o.map(([x, n, s]) => `<button class="dong ${L[k] === x ? 'on' : ''}${s ? '' : ' khong'}" data-loc="${k}:${x}" aria-pressed="${L[k] === x}">${k === 'mang' ? I(MI[x]) : ''}<span>${E(k === 'tg' && x === '1' ? '24 giờ' : n)}</span><i>${s}</i></button>`).join('') : ''}</section>` : ''; }).join('')
     + '<button class="btn main xemkq" data-dongloc="1">Xem kết quả</button>'; };
 function ve() {
-  dung(); const m = muc(), t = D.tab.find(x => x.id === tab), ben = !['ke-hoach', 'doi', 'google'].includes(tab), s = RIENG.includes(tab) || m === 'x' || m === 'google' ? [] : TABS(), y = $('ben').scrollTop;
+  dung(); const m = muc(), t = D.tab.find(x => x.id === tab), ben = !['ke-hoach', 'doi', 'google', 'top'].includes(tab), s = RIENG.includes(tab) || m === 'x' || m === 'google' ? [] : TABS(), y = $('ben').scrollTop;
   $('nav').innerHTML = NAV.map(([k, n, , , ic, ng]) => `<button data-nav="${k}" aria-current="${k === m}" title="${n}" aria-label="${n}">${I(ic)}${k === 'x' ? '' : `<span>${ng || n}</span>`}</button>`).join('');
   $('khung').className = ben ? '' : 'rong'; $('ben').innerHTML = ben ? benHtml() : ''; $('ben').scrollTop = y; $('moloc').hidden = !ben;
   $('con').innerHTML = (s.length ? `<div class="tabs">${s.map(([k, n]) => `<button data-tab="${k}" aria-current="${k === tab}" title="${E(n)}">${TN[k] ? I(TN[k][0]) + TN[k][1] : E(n)}</button>`).join('')}</div>` : '')
     + (ben ? ((c => c.length || (MA && m === 'video') ? `<div class="chips">${MA && m === 'video' ? `<button data-ma="">${E(D.ten)}${I('x')}</button>` : ''}${c.map(([k, x]) => `<button data-loc="${k}:${x}">${I(LI[k])}${E(LOC[k][1]()[x])}${I('x')}</button>`).join('')}</div>` : '')(Object.entries(L).filter(x => x[1]))) : '');
-  $('main').innerHTML = t ? page(t) : tab === 'kho' ? kho() : tab === 'noi-dung' ? noidung() : tab === 'ke-hoach' ? kehoach() : doiHtml();
+  $('main').innerHTML = t ? page(t) : tab === 'kho' ? kho() : tab === 'top' ? topHtml() : tab === 'noi-dung' ? noidung() : tab === 'ke-hoach' ? kehoach() : doiHtml();
   document.title = (m === 'video' && !MA ? '' : (s.find(x => x[0] === tab) || NAV.find(x => x[0] === m))[m === 'video' || m === 'tin' ? (s.length ? 1 : 1) : 1] + ' | ') + 'Trend on lap';
 }
 document.addEventListener('error', e => { if (e.target.matches?.('.anh img')) e.target.remove(); }, true);
@@ -213,6 +239,7 @@ document.addEventListener('click', e => {
   else if (d.cop) copLink(link(VI[d.cop])).then(ok => { if (!ok) return prompt('Trình duyệt không cho copy tự động. Bạn copy link ở đây nhé:', link(VI[d.cop])); const cu = b.innerHTML; if (!b.classList.contains('xong')) { b.classList.add('xong'); b.innerHTML = I('check') + (b.classList.contains('btn') ? 'Đã copy' : ''); setTimeout(() => { b.innerHTML = cu; b.classList.remove('xong'); }, 1800); } toast('Đã copy link'); });
   else if (d.doc) docVideo(VI[d.doc]);
   else if (d.nguon) mo(`<h2>Nguồn tham khảo</h2><div class="f">${d.nguon.split(',').map(i => card(VI[i])).join('')}</div>`);
+  else if (d.ngaytop) { ngayTop = d.ngaytop; napTop(); }
   else if (d.kieu) { kieu = d.kieu; ve(); }
   else if (d.them) moMuc(moi(d.them)); else if (d.muc) moMuc(plan.muc.find(m => m.id === d.muc));
   else if (d.yt) { const c = plan.muc.find(m => m.ytuong === d.yt), y = yt(d.yt); moMuc(c || moi('Video', { ten: y.ten, ytuong: y.id, ghichu: 'Phải kiểm chứng: ' + y.kiem })); }
@@ -227,18 +254,20 @@ document.addEventListener('submit', e => { e.preventDefault(); const m = dang; f
 { const t = new URLSearchParams(location.search).get('toi'); let co = !WEB; try { if (t === '1') localStorage.toi = '1'; if (t === '0') localStorage.removeItem('toi'); co = co || localStorage.toi === '1'; } catch { co = co || t === '1'; } $('capnhat').innerHTML = I('rotate-clockwise') + '<span>Cập nhật</span>'; $('capnhat').hidden = !co; }
 document.addEventListener('click', e => { if (e.target.closest('#moduet')) copLink(LENH).then(ok => toast(ok ? 'Đã chép lệnh, dán vào Claude Duet' : 'Chưa chép được, hãy chép tay câu lệnh')); });
 $('dlg').addEventListener('close', () => { $('trong').innerHTML = ''; });
-document.addEventListener('change', e => { if (e.target.id === 'loc') { loc = e.target.value; ve(); } if (e.target.id === 'ky') { ky = e.target.value; ve(); } if (e.target.id === 'xep') { xep = e.target.value; ve(); } });
+document.addEventListener('change', e => { if (e.target.id === 'loc') { loc = e.target.value; ve(); } if (e.target.id === 'ky') { ky = e.target.value; ve(); } if (e.target.id === 'xep') { xep = e.target.value; ve(); } if (e.target.id === 'ngaytop') { ngayTop = e.target.value; napTop(); } });
 $('tim').addEventListener('input', ve);
 addEventListener('popstate', () => { if (DS.length) { tuBam(); ve(); } });
-let MOI = null; // du-lieu/moi.json: nội dung Claude Duet vừa đưa lên
+let MOI = null, CD = null; // du-lieu/moi.json: nội dung Claude Duet vừa đưa lên. du-lieu/cong-don.json: mọi video từng nhận, tin, X, Google Trends gần nhất
+const docCd = async () => { try { const r = await fetch('du-lieu/cong-don.json?z=' + Date.now(), { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch { return null; } };
 const docMoi = async () => { try { const r = await fetch('du-lieu/moi.json?z=' + Date.now(), { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch { return null; } };
 const xemMoi = async () => { if (document.hidden) return; const m = await docMoi(); if (m && m.cap && m.cap !== (MOI && MOI.cap)) { $('banmoi').innerHTML = I('rotate-clockwise') + 'Có nội dung mới, bấm để xem'; $('banmoi').hidden = false; } };
 const LENH = `Cập nhật Trend on lap cho mình. Đọc hướng dẫn ở https://andrewjameszipd01-coder.github.io/bang-xu-huong/CAP-NHAT.md rồi làm đúng theo đó: tìm tin nóng, Google Trends và video mới, sau đó mở một phiên Claude Code trên đám mây với kho andrewjameszipd01-coder/bang-xu-huong để đưa nội dung lên. Nền tảng nào mình đã đăng nhập trong trình duyệt của bạn thì dùng thêm, chỉ xem và tìm. Xong thì báo mình thêm được những gì.`;
-async function nap(ma) { const [d, x] = await Promise.all([api('chu-de/' + ma), api('noi-dung/' + ma)]); if (MOI) try { gopMoi(ma, d, MOI); } catch (e) { console.warn('Bỏ qua nội dung mới', ma, e.message); }
+async function nap(ma) { const [d, x] = await Promise.all([api('chu-de/' + ma), api('noi-dung/' + ma)]); if (CD) try { gopCongDon(ma, d, CD); } catch (e) { console.warn('Bỏ qua kho cộng dồn', ma, e.message); }
+  if (MOI) try { gopMoi(ma, d, MOI); } catch (e) { console.warn('Bỏ qua nội dung mới', ma, e.message); }
   const v = d.video.map(r => { const o = Object.fromEntries(d.cotVideo.map((k, i) => [k, r[i]])); return Object.assign(o, { ma, quet: d.ngayQuet, kv: (d.tenKenh || {})[o.kenh] || o.kenh, vg: (d.vungKenh || {})[o.kenh] || { tiktok: 'vn', youtube: 'qt' }[o.nguon] || 'tq', nt: d.nhom[o.nhom], tt: (d.tomTat || {})[o.id] || (d.phanTich || {})[o.id] || '', nd: x.noidung[o.id], an: (d.an || []).includes(o.id) }); });
   KHO[ma] = { D: d, TEP: x.tep, T: v, V: v.filter(o => !o.an) }; } // an = không có lời nói: không xếp hạng, chỉ còn là nguồn của kết luận cũ
 (async () => { try {
-  let c, _; [c, MOI] = await Promise.all([api('chu-de').then(a => a.map(x => x.ma)), WEB ? docMoi() : null]);
+  let c, _; [c, MOI, CD] = await Promise.all([api('chu-de').then(a => a.map(x => x.ma)), WEB ? docMoi() : null, WEB ? docCd() : null]);
   if (WEB) { setInterval(xemMoi, 120000); document.addEventListener('visibilitychange', xemMoi); }
   if (WEB) await Promise.all(c.map(nap)); else [plan, doi, gs, _] = await Promise.all([api('ke-hoach'), api('doi'), api('dong-bo'), Promise.all(c.map(nap))]);
   DS = c; for (const m of c) for (const v of KHO[m].T) if (!VI[v.id]) VI[v.id] = v; GOP.V = Object.values(VI).filter(v => !v.an); tuBam(); ve();

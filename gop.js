@@ -32,4 +32,13 @@ function gopMoi(ma, D, M) {
   if (D.gg && M.gg && typeof M.gg === 'object') for (const g of ['VN', 'US']) { const a = M.gg[g]; if (!a) continue; if (Array.isArray(a) && a.length >= 5 && a.every(x => Array.isArray(x) && CHUOI(x[0], 80) && CHUOI(x[1], 20) && typeof x[2] === 'string' && CHUOI(x[3], 80))) { D.gg[g] = a.slice(0, 20); kq.gg += a.length; } else loi.push(`gg.${g}: mỗi dòng là [tên tiếng Việt, lượt tìm, liên quan, từ khóa gốc], ít nhất 5 dòng`); }
   return kq;
 }
-if (typeof module !== 'undefined') module.exports = { gopMoi };
+// du-lieu/cong-don.json (GitHub ghi, xem luu-ngay.js): mọi video từng nhận, và danh sách tin, X, Google Trends nhận gần nhất kèm giờ quét của từng phần.
+// Trang gộp tệp này trước rồi mới gộp moi.json, nên một lần quét bỏ sót phần nào thì phần đó vẫn giữ bản gần nhất, không quay về dữ liệu gốc.
+function gopCongDon(ma, D, C) {
+  if (!C || typeof C !== 'object') return;
+  if (C.cap && Array.isArray(C.video) && C.video.length) gopMoi(ma, D, { cap: C.cap, video: C.video });
+  if (C.tin && C.tin.cap && Array.isArray(C.tin.ds)) gopMoi(ma, D, { cap: C.tin.cap, tin: C.tin.ds });
+  if (C.xhot && C.xhot.cap && Array.isArray(C.xhot.ds)) gopMoi(ma, D, { cap: C.xhot.cap, xhot: C.xhot.ds });
+  if (C.gg && C.gg.cap) gopMoi(ma, D, { cap: C.gg.cap, gg: { VN: C.gg.VN, US: C.gg.US } });
+}
+if (typeof module !== 'undefined') module.exports = { gopMoi, gopCongDon, loiVideo, loiTin, loiX };

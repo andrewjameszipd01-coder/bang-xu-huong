@@ -4,8 +4,10 @@ Hướng dẫn này do chủ trang viết cho Claude Duet và các phiên Claude
 
 ## Giới hạn
 - Chỉ sửa một tệp: `du-lieu/moi.json`. Không sửa tệp nào khác, trang tự gộp tệp này vào dữ liệu cũ.
+- Không sửa, không xóa `du-lieu/cong-don.json` và thư mục `du-lieu/lich-su/`. GitHub tự ghi thêm vào đó mỗi lần nhận `moi.json` (xem mục Lưu trữ).
 - YouTube, Google News, Google Trends: dùng bản công khai.
 - Douyin, Xiaohongshu, TikTok, X: chỉ dùng khi chủ trang đã tự đăng nhập trong trình duyệt của Claude Duet. Chưa đăng nhập thì bỏ qua nguồn đó và báo lại, không tự đăng nhập, không hỏi mật khẩu trong chat.
+- Lượt chạy tự động (lịch 7 giờ sáng, không có ai ngồi đó): bỏ hẳn Douyin, Xiaohongshu, TikTok bản đăng nhập và X, chỉ dùng nguồn công khai. Các nguồn đăng nhập chỉ dùng khi chủ trang tự nhờ cập nhật trong lúc đang trò chuyện.
 - Khi dùng tài khoản của chủ trang: chỉ xem và tìm. Không thích, bình luận, theo dõi, lưu, nhắn tin, không đổi cài đặt, không đọc thông báo hay tin nhắn. Mỗi lần mở một trang, nghỉ vài giây giữa hai trang, nhiều nhất 6 trang tìm kiếm mỗi nền tảng, mỗi nền tảng một lần một ngày.
 - Gặp captcha, cảnh báo hoặc yêu cầu xác minh: dừng nền tảng đó ngay, báo chủ trang, không tìm cách vượt qua.
 - Không đưa email, khóa, link riêng vào tệp. Kho này công khai.
@@ -53,11 +55,27 @@ Hướng dẫn này do chủ trang viết cho Claude Duet và các phiên Claude
 ```
 - `nguon` là `youtube`, `douyin`, `tiktok` hoặc `xhs`. `id` là mã trong link video.
 - `cap`: giờ cập nhật, giờ Việt Nam. `vung`: `tq` Trung Quốc, `qt` thế giới, `vn` Việt Nam. Mọi chữ hiển thị viết tiếng Việt.
-- `tin`, `gg` và `xhot` thay cả danh sách cũ, cần ít nhất 10 tin, 5 bài X. Phần nào không làm thì bỏ hẳn khỏi tệp, danh sách cũ được giữ.
-- `video` là danh sách thêm vào. Giữ lại các video đang có trong `moi.json`, chỉ thêm mới hoặc sửa số liệu.
+- `tin`, `gg` và `xhot` là danh sách mới nhất, thay danh sách đang hiện ở mục Tin hot, X, Google Trends. Cần ít nhất 10 tin, 5 bài X, 5 dòng Google Trends mỗi nước. Danh sách cũ không mất: nó vẫn nằm trong lịch sử ngày cũ. Phần nào không làm thì bỏ hẳn khỏi tệp, trang giữ bản gần nhất.
+- `video` chỉ cần các video quét được lần này (video mới, hoặc video cũ có số liệu mới). Video các lần trước đã nằm trong kho cộng dồn, bỏ ra khỏi `moi.json` cũng không mất. Cùng `id` thì số liệu mới thay số cũ.
+
+## Lưu trữ (chỉ ghi thêm, không xóa)
+GitHub chạy `luu-ngay.js` ngay sau khi nhận `moi.json`:
+- `du-lieu/cong-don.json`: mọi video từng nhận, cùng danh sách tin, X, Google Trends nhận gần nhất kèm giờ quét.
+- `du-lieu/lich-su/YYYY-MM-DD.json`: mọi thứ quét được trong ngày đó (giờ Việt Nam) và top 10 của từng chủ đề hôm đó. Quét nhiều lần một ngày thì gộp thêm vào cùng tệp. Tệp của ngày đã qua không bị sửa.
+- `du-lieu/lich-su/muc-luc.json`: danh sách các ngày, mới nhất trước.
+
+Top 10 của mỗi chủ đề video: 10 video được thích nhiều nhất trong số video đăng 7 ngày tính tới hôm đó (video không có lời nói thì không xếp). Tin: 10 tin nhiều báo đưa nhất trong 24 giờ. X: 10 bài nhiều thích nhất. Google Trends: 10 dòng đầu mỗi nước. Trang hiện ở mục Top 10, chọn được từng ngày.
+
+Mỗi tệp ngày khoảng 30 đến 90 KB, GitHub giữ được nhiều năm (giới hạn mềm của một kho là 1 GB).
 
 ## Đưa lên web
 1. Claude Duet: tìm và viết nội dung xong thì mở một phiên Claude Code trên đám mây với kho `andrewjameszipd01-coder/bang-xu-huong`, đưa nội dung cho phiên đó ghi tệp.
 2. Phiên Claude Code: ghi `du-lieu/moi.json`, chạy `node kiem-moi.js`, sửa tới khi hiện `Đạt`.
 3. Commit và đẩy lên nhánh `claude/...` của phiên. Không cần mở pull request. GitHub tự kiểm rồi đưa lên web trong vài phút.
 4. Báo chủ trang ngắn gọn bằng tiếng Việt: thêm mấy video, mấy tin, nguồn nào không lấy được.
+
+## Lượt chạy tự động mỗi sáng
+Làm như trên, chỉ với nguồn công khai, rồi thêm:
+1. Sau khi đẩy nhánh, chờ vài phút rồi chạy `git fetch origin main` và kiểm `git show origin/main:du-lieu/lich-su/YYYY-MM-DD.json` (ngày giờ Việt Nam của `cap`) có lần quét vừa rồi trong `lan`.
+2. Chép tệp ngày đó lên thư mục Google Drive của chủ trang, làm kho dữ liệu dự phòng. Link thư mục nằm trong lời dặn của lịch chạy, không ghi ở đây vì kho này công khai. Mỗi lần chạy tạo một tệp mới tên `trend-on-lap-YYYY-MM-DD-HHmm.json`. Không sửa, không xóa tệp nào đã có trong thư mục đó. Với công cụ Google Drive của Claude Duet: đặt tệp trong thư mục nhà của máy (ví dụ `/home/user/...`, không phải `/mnt/project-files`) rồi tải lên theo tham chiếu `sha256:<mã>:<đường dẫn>`, kiểu `application/json`, không đổi sang dạng Google.
+3. Trong lời báo, nói rõ nếu bước kiểm ở GitHub hỏng hoặc chưa chép được lên Drive.

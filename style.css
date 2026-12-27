@@ -177,3 +177,18 @@ html[data-mau=titan] .anh:not(.co){background:#24282d;color:#f3f4f5}
 #ben .nhoml{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}#ben .nhoml h3{margin:0 0 2px}
 #ben .nhoml h3 button{display:flex;align-items:center;width:100%;min-height:28px;padding:0 8px;border:0;background:none;font:inherit;font-size:12px;font-weight:600;color:var(--mut);cursor:pointer}#ben .nhoml h3 .i{width:14px;height:14px;margin-left:auto;transition:transform .15s}#ben .nhoml h3 [aria-expanded=false] .i{transform:rotate(-90deg)}#ben .nhoml h3 button:hover{color:var(--ink)}
 @media(max-width:860px){#ben .dong{min-height:44px;font-size:15px}#ben .nhoml h3 button{min-height:40px;font-size:13px}}
+/* Top 10 mỗi ngày */
+.ngayl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px}
+.ngayl .btn{min-height:34px}
+.topc{margin-top:30px}
+.topc>h2{display:flex;align-items:center;gap:8px}
+.topc>.note{margin:-6px 0 12px}
+.topl article{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.topl h3{font-size:15px;font-weight:600;margin:2px 0 4px;line-height:1.35}
+.topl p{font-size:14px;color:var(--ink2)}
+.topl .ngu{font-size:13px;color:var(--mut);margin-top:6px}
+.topl .ngu a{color:var(--ink2)}
+.topl .stt{color:var(--mut);font-weight:600;padding-top:3px}
+.topl strong{font-size:18px;font-weight:600;text-align:right;white-space:nowrap}
+.topl strong small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+.topc .ggl h3{font-size:15px;font-weight:600;margin-bottom:6px}
