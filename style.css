@@ -162,3 +162,5 @@ article.tin{display:grid;grid-template-columns:232px minmax(0,1fr) 200px;align-i
 .sao{width:40px;height:40px}.nutt{flex-wrap:wrap;gap:0}.nutt .chinh{flex:1 0 100%;min-height:40px}.nutt .sao{flex:1 0 30%}.dl{gap:4px 10px}
 .nd{grid-template-columns:120px minmax(0,1fr)}.nd .acts{grid-column:1/-1;flex-direction:row}.nd .btn{flex:1;justify-content:center;padding:0 6px;font-size:13px}.nd .anh .mg{display:none}article.tin{grid-template-columns:1fr}.tin .do{grid-column:auto}.dau.hai>div:first-child{flex:1 1 100%}.chonx{flex:1}.chonx select{width:100%}.xepb{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+html[data-mau=titan] .anh:not(.co){background:#24282d;color:#f3f4f5}
