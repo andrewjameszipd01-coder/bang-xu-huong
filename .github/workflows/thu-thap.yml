@@ -6,9 +6,6 @@ on:
   schedule:
     - cron: '17 21 * * *'   # 04:17 giờ VN; GitHub có thể chạy trễ vài chục phút
   workflow_dispatch:
-  push:   # TẠM để thử, bỏ trước khi gộp
-    branches: ['claude/thu-thap-tu-dong']
-    paths: ['thu-thap.py', '.github/workflows/thu-thap.yml']
 permissions:
   contents: write
 concurrency: thu-thap
