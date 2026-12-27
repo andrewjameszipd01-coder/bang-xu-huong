@@ -1,0 +1,48 @@
+{
+  "ghiChu": "Muốn đổi, chép tệp này sang thư mục riêng (mặc định C:\\Users\\<tên>\\bang-xu-huong-rieng\\cau-hinh.json) rồi sửa ở đó. Chỉ cần ghi những dòng muốn đổi.",
+  "nhanh": "claude/may-tinh",
+  "nenTang": [
+    "douyin",
+    "xhs",
+    "youtube",
+    "x",
+    "gg"
+  ],
+  "trangTimToiDa": 4,
+  "trangVideoToiDa": {
+    "douyin": 8,
+    "xhs": 6,
+    "youtube": 8
+  },
+  "nghiGiay": [
+    7,
+    16
+  ],
+  "tuKhoa": {
+    "douyin": {
+      "ai-the-gioi": "人工智能 最新消息",
+      "video-ke-chuyen-kinh-te": "商业故事",
+      "tam-ly-hoc": "心理学效应",
+      "khoa-hoc-quanh-ta": "科普冷知识"
+    },
+    "xhs": {
+      "ai-the-gioi": "AI新闻",
+      "video-ke-chuyen-kinh-te": "商业思维 故事",
+      "tam-ly-hoc": "心理学",
+      "khoa-hoc-quanh-ta": "科普 冷知识"
+    },
+    "youtube": {
+      "ai-the-gioi": "AI news this week",
+      "video-ke-chuyen-kinh-te": "business story explained",
+      "tam-ly-hoc": "psychology effect explained",
+      "khoa-hoc-quanh-ta": "everyday science explained"
+    },
+    "x": {
+      "thue": "(tariff OR tariffs) min_faves:10000",
+      "chien": "(war OR ceasefire OR missile) min_faves:20000",
+      "cn": "(AI OR OpenAI OR Nvidia) min_faves:20000"
+    }
+  },
+  "thuMucDrive": "",
+  "chayClaude": "claude"
+}
