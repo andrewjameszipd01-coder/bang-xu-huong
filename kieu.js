@@ -52,5 +52,5 @@ const ICON = {
 const I = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n] || ''}</svg>`;
 // Bộ màu: nhớ lựa chọn trên máy người xem. Link có ?mau=than hoặc ?mau=luc thì mở đúng bộ đó.
 const BOMAU = { titan: 'Titan', than: 'Than chì', luc: 'Lục sẫm' };
-const doiMau = m => { if (!BOMAU[m]) m = 'titan'; document.documentElement.dataset.mau = m; try { localStorage.mau = m; } catch {} document.querySelectorAll('[data-doimau]').forEach(b => b.setAttribute('aria-pressed', b.dataset.doimau === m)); };
-doiMau(new URLSearchParams(location.search).get('mau') || (() => { try { return localStorage.mau; } catch {} })());
+const doiMau = m => { if (!BOMAU[m]) m = 'titan'; document.documentElement.dataset.mau = m; try { localStorage.mau2 = m; } catch {} document.querySelectorAll('[data-doimau]').forEach(b => b.setAttribute('aria-pressed', b.dataset.doimau === m)); };
+doiMau(new URLSearchParams(location.search).get('mau') || (() => { try { return localStorage.mau2; } catch {} })());
