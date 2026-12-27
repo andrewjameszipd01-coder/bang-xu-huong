@@ -95,20 +95,21 @@ def google_news():
     thay = set()
     n_loi = 0
 
-    def them(nhom, ds):
+    def them(nhom, ds, tu):
         for d in ds:
+            d['tu'] = tu
             k = re.sub(r'\W+', '', d['ten'].lower())[:70]
             if k and k not in thay:
                 thay.add(k)
                 kq[nhom].append(d)
     try:
         for topic, nhom in CHU_DE_GN.items():
-            them(nhom, rss_gn(f'https://news.google.com/rss/headlines/section/topic/{topic}?hl=en-US&gl=US&ceid=US:en'))
+            them(nhom, rss_gn(f'https://news.google.com/rss/headlines/section/topic/{topic}?hl=en-US&gl=US&ceid=US:en'), 'tin chủ điểm ' + topic)
             nghi()
         for nhom, qs in TIN_TRUY_VAN.items():
             for q in qs:
                 try:
-                    them(nhom, rss_gn('https://news.google.com/rss/search?' + urllib.parse.urlencode({'q': q + ' when:7d', 'hl': 'en-US', 'gl': 'US', 'ceid': 'US:en'})))
+                    them(nhom, rss_gn('https://news.google.com/rss/search?' + urllib.parse.urlencode({'q': q + ' when:7d', 'hl': 'en-US', 'gl': 'US', 'ceid': 'US:en'})), 'tìm: ' + q)
                 except Exception as e:
                     n_loi += 1
                     print('google news', q, repr(e))
@@ -144,34 +145,6 @@ SP_TUAN_NAY_NHIEU_XEM = 'CAMSBAgDEAE='  # sắp theo lượt xem, đăng trong t
 LOI_CHAN = re.compile(r'sign in to confirm|not a bot|captcha|429|too many requests|verify', re.I)
 
 
-def loi_text(url, ydl):
-    """Lấy vài đoạn phụ đề (tự động hoặc có sẵn) để biết video có người nói và nói gì."""
-    data = ydl.urlopen(url).read().decode('utf-8', 'replace')
-    j = json.loads(data)
-    cau = []
-    for ev in j.get('events', []):
-        s = ''.join(x.get('utf8', '') for x in ev.get('segs', []) or []).strip()
-        if s:
-            cau.append(s)
-    return re.sub(r'\s+', ' ', ' '.join(cau)).strip()
-
-
-def chon_phu_de(info):
-    ngon = (info.get('language') or '').split('-')[0]
-    for nhom in ('subtitles', 'automatic_captions'):
-        d = info.get(nhom) or {}
-        keys = list(d)
-        uu = [k for k in keys if k.endswith('-orig')] + ([k for k in keys if k.split('-')[0] == ngon] if ngon else []) + \
-             [k for k in keys if k.split('-')[0] in ('en', 'zh', 'vi')]
-        if nhom == 'subtitles':
-            uu = keys[:1] + uu
-        for k in uu:
-            f = next((x for x in d.get(k, []) if x.get('ext') == 'json3'), None)
-            if f:
-                return nhom, k, f['url']
-    return None, None, None
-
-
 def youtube(da_co):
     try:
         import yt_dlp
@@ -200,7 +173,7 @@ def youtube(da_co):
                         continue
                     if vid not in ung or (e.get('view_count') or 0) > (ung[vid].get('xem') or 0):
                         ung[vid] = {'chuDe': chu_de, 'truyVan': q, 'nguon': 'youtube', 'id': vid, 'ten': e.get('title'),
-                                    'kenh': e.get('channel') or e.get('uploader'), 'giay': e.get('duration'), 'xem': e.get('view_count'),
+                                    'kenh': e.get('channel') or e.get('uploader'), 'kenhId': e.get('channel_id'), 'giay': e.get('duration'), 'xem': e.get('view_count'),
                                     'daCo': vid in da_co}
                 nghi()
             if chan:
@@ -208,51 +181,52 @@ def youtube(da_co):
     if chan and not ung:
         ghi_nguon('youtube', 'chan', 0, 'YouTube đòi xác minh, đã dừng: ' + chan)
         return []
-    # lấy chi tiết và phụ đề cho tối đa 8 video nhiều lượt xem nhất mỗi chủ đề, bỏ video quá ngắn
+    # Trang xem video trên máy GitHub hay bị YouTube đòi xác minh, nên không mở. Lấy ngày đăng, lượt xem, lượt thích từ RSS công khai của kênh.
     chon = []
     for chu_de in YT_TRUY_VAN:
         ds = sorted([v for v in ung.values() if v['chuDe'] == chu_de and not v['daCo'] and (v['giay'] or 60) >= 40],
                     key=lambda v: v['xem'] or 0, reverse=True)
-        chon += ds[:8]
-    n_ok = n_loi = 0
-    opt2 = {'quiet': True, 'no_warnings': True, 'skip_download': True, 'socket_timeout': 25, 'retries': 1}
-    with yt_dlp.YoutubeDL(opt2) as ydl:
-        for v in chon:
-            if chan:
-                break
+        chon += ds[:10]
+    ns = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015', 'media': 'http://search.yahoo.com/mrss/'}
+    kenh_da_doc, n_ok, n_loi = {}, 0, 0
+    for v in chon:
+        k = v.get('kenhId')
+        if not k:
+            continue
+        if k not in kenh_da_doc:
             try:
-                info = ydl.extract_info('https://www.youtube.com/watch?v=' + v['id'], download=False)
-                d = info.get('upload_date') or ''
-                v.update({'dang': f'{d[:4]}-{d[4:6]}-{d[6:]}' if len(d) == 8 else None, 'xem': info.get('view_count') or v['xem'],
-                          'thich': info.get('like_count'), 'binhluan': info.get('comment_count'), 'giay': info.get('duration') or v['giay'],
-                          'ngonNgu': info.get('language'), 'kenh': info.get('channel') or v['kenh'],
-                          'moTa': (info.get('description') or '')[:400]})
-                nhom, k, u = chon_phu_de(info)
-                v['phuDe'] = f'{nhom}:{k}' if k else None
-                if u:
-                    nghi()
-                    try:
-                        t = loi_text(u, ydl)
-                        v['loi'] = t[:1500]
-                        v['soChuLoi'] = len(t)
-                    except Exception as e:
-                        v['loi'] = None
-                        print('phụ đề', v['id'], repr(e)[:200])
-                        if LOI_CHAN.search(str(e)):
-                            v['phuDeBiChan'] = True
+                root = ET.fromstring(lay('https://www.youtube.com/feeds/videos.xml?channel_id=' + k))
+                m = {}
+                for en in root.findall('a:entry', ns):
+                    st = en.find('.//media:statistics', ns)
+                    rt = en.find('.//media:starRating', ns)
+                    m[en.findtext('yt:videoId', '', ns)] = {'dang': (en.findtext('a:published', '', ns) or '')[:10] or None,
+                                                          'xem': int(st.get('views')) if st is not None and st.get('views') else None,
+                                                          'thich': int(rt.get('count')) if rt is not None and rt.get('count') else None,
+                                                          'moTa': (en.findtext('.//media:description', '', ns) or '')[:300]}
+                kenh_da_doc[k] = m
                 n_ok += 1
             except Exception as e:
+                kenh_da_doc[k] = {}
                 n_loi += 1
-                v['chiTietLoi'] = repr(e)[:200]
-                print('youtube chi tiết', v['id'], repr(e)[:300])
+                print('rss kênh', k, repr(e)[:200])
                 if LOI_CHAN.search(str(e)):
                     chan = str(e)
+                    break
             nghi()
-    ds = sorted(ung.values(), key=lambda v: (v['chuDe'], -(v['xem'] or 0)))
-    co_loi = sum(1 for v in chon if v.get('loi'))
-    tt = 'chan' if chan and not n_ok else 'ok'
-    ghi_nguon('youtube', tt, len(ds), f'{len(chon)} video xem chi tiết, {n_ok} được, {n_loi} lỗi, {co_loi} có phụ đề lời nói'
-              + (f'; dừng vì YouTube đòi xác minh: {chan[:120]}' if chan else ''))
+        x = kenh_da_doc[k].get(v['id'])
+        if x:
+            v.update({kk: vv for kk, vv in x.items() if vv is not None})
+            v['soLieuTu'] = 'rss kênh (thích gần đúng)'
+    for v in ung.values():
+        v['kiemLoi'] = 'chưa'  # chưa kiểm có lời nói: lượt quét phải xem phụ đề hoặc bản chép lời trước khi đưa lên
+    ds = []
+    for chu_de in YT_TRUY_VAN:  # giữ 40 ứng viên nhiều xem nhất mỗi chủ đề
+        ds += sorted([v for v in ung.values() if v['chuDe'] == chu_de], key=lambda v: -(v['xem'] or 0))[:40]
+    co_ngay = sum(1 for v in chon if v.get('dang'))
+    ghi_nguon('youtube', 'ok' if ds else ('chan' if chan else 'loi'), len(ds),
+              f'tìm kiếm công khai được; {co_ngay}/{len(chon)} video đứng đầu có ngày đăng và lượt thích từ RSS kênh ({n_ok} kênh đọc được, {n_loi} lỗi); '
+              'chưa kiểm được lời nói vì trang xem video đòi xác minh trên máy GitHub' + (f'; dừng sớm: {chan[:120]}' if chan else ''))
     return ds
 
 
