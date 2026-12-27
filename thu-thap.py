@@ -231,7 +231,7 @@ def youtube(da_co):
                     m[en.findtext('yt:videoId', '', ns)] = {'dang': (en.findtext('a:published', '', ns) or '')[:10] or None,
                                                           'xem': int(st.get('views')) if st is not None and st.get('views') else None,
                                                           'thich': int(rt.get('count')) if rt is not None and rt.get('count') else None,
-                                                          'moTa': (en.findtext('.//media:description', '', ns) or '')[:300]}
+                                                          'moTa': re.sub(r'[\w.+-]+@[\w-]+\.[\w.]+', '[email]', en.findtext('.//media:description', '', ns) or '')[:300]}
                 kenh_da_doc[k] = m
                 n_ok += 1
             except Exception as e:
