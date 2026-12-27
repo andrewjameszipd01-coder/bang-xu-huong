@@ -89,3 +89,8 @@ Làm như trên, chỉ với nguồn công khai, bắt đầu từ tệp `du-lie
 1. Sau khi đẩy nhánh, chờ vài phút rồi chạy `git fetch origin main` và kiểm `git show origin/main:du-lieu/lich-su/YYYY-MM-DD.json` (ngày giờ Việt Nam của `cap`) có lần quét vừa rồi trong `lan`.
 2. Chép tệp ngày đó lên thư mục Google Drive của chủ trang, làm kho dữ liệu dự phòng. Link thư mục nằm trong lời dặn của lịch chạy, không ghi ở đây vì kho này công khai. Mỗi lần chạy tạo một tệp mới tên `trend-on-lap-YYYY-MM-DD-HHmm.json`. Không sửa, không xóa tệp nào đã có trong thư mục đó. Với công cụ Google Drive của Claude Duet: đặt tệp trong thư mục nhà của máy (ví dụ `/home/user/...`, không phải `/mnt/project-files`) rồi tải lên theo tham chiếu `sha256:<mã>:<đường dẫn>`, kiểu `application/json`, không đổi sang dạng Google.
 3. Trong lời báo, nói rõ nếu bước kiểm ở GitHub hỏng hoặc chưa chép được lên Drive.
+
+## Công cụ trên máy tính của chủ trang (10 giờ sáng)
+Thư mục `cong-cu-may-tinh/` là công cụ chủ trang tự cài và tự chạy trên máy Windows của mình, dùng trình duyệt chủ trang đã tự đăng nhập (Douyin, Xiaohongshu, X, YouTube). Cách cài nằm trong `cong-cu-may-tinh/README.md`.
+- Công cụ theo đúng các giới hạn ở trên (chỉ xem, ít trang, gặp xác minh thì dừng), chỉ ghi `du-lieu/moi.json` và đẩy lên nhánh `claude/may-tinh`, chỉ thêm video chưa có trong kho.
+- Các phiên Claude trên mây không đẩy lên nhánh `claude/may-tinh` và không sửa thư mục `cong-cu-may-tinh/` nếu chủ trang không nhờ.
