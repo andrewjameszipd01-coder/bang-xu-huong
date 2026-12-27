@@ -143,6 +143,6 @@ article.tin{display:grid;grid-template-columns:232px minmax(0,1fr) 216px;align-i
 /* Dạng danh sách: tên đã nằm cạnh bên nên ô màu chỉ giữ nút phát */
 .nd .anh:not(.youtube) .chu{display:none}
 .lead{margin-bottom:20px}.lead p{margin-top:8px}
-.chinh{white-space:nowrap}@media(max-width:600px){.nutt .sao{width:38px}}
+.chinh{white-space:nowrap}.nutt{display:grid;grid-template-columns:1fr 1fr}.nutt .sao{width:auto;height:36px;font-size:13px;white-space:nowrap}.nutt .chinh:nth-child(2)+a.sao{grid-column:1/-1}@media(max-width:600px){.nutt .chinh{font-size:13px;padding:0 4px}}
 .anh.douyin iframe.ro.san{pointer-events:auto;z-index:3}.anh.chay.han::after{content:none}.anh.douyin.chay:not(.han)::after{content:"Đang mở, hiện hình thì bấm phát";z-index:4;pointer-events:none}
 .dau.hai p{max-width:72ch}
