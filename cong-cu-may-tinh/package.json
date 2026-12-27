@@ -1,7 +1,0 @@
-{
-  "name": "cong-cu-may-tinh",
-  "private": true,
-  "description": "Công cụ quét Bảng xu hướng chạy trên máy của chủ trang lúc 10h sáng",
-  "scripts": { "dang-nhap": "node dang-nhap.js", "chay": "node chay.js", "thu": "node chay.js --khong-day" },
-  "dependencies": { "playwright": "^1.57.0" }
-}
