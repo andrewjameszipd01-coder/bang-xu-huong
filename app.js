@@ -6,7 +6,7 @@ const N = n => n == null ? '' : n >= 1e6 ? (n / 1e6).toLocaleString('vi', { maxi
 const P2 = n => String(n).padStart(2, '0'), iso = d => d.getFullYear() + '-' + P2(d.getMonth() + 1) + '-' + P2(d.getDate());
 const day = s => { const [y, m, d] = s.split('-'); return new Date(y, m - 1, d); }, add = (s, n) => { const d = day(s); d.setDate(d.getDate() + n); return iso(d); };
 const dm = s => /^\d{4}-/.test(s) ? s.slice(8, 10) + '/' + s.slice(5, 7) + (s.slice(0, 4) !== iso(new Date()).slice(0, 4) ? '/' + s.slice(0, 4) : '') : s;
-const diff = (a, b) => Math.round((day(b) - day(a)) / 864e5), phut = g => Math.floor(g / 60) + ' phút' + (g % 60 ? ' ' + g % 60 + ' giây' : '');
+const diff = (a, b) => Math.round((day(b) - day(a)) / 864e5), phut = g => [g >= 60 ? Math.floor(g / 60) + ' phút' : '', g % 60 ? g % 60 + ' giây' : ''].filter(Boolean).join(' ');
 const med = a => { a = [...a].sort((x, y) => x - y); const n = a.length; return n ? (n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2) : 0; };
 const MANG = { douyin: 'Douyin', xhs: 'Xiaohongshu', tiktok: 'TikTok', youtube: 'YouTube' }, TIN = { nhieu: 'Thấy ở nhiều nguồn', mau: 'Mẫu nhỏ, cần kiểm thêm' }, VUNG = { tq: 'Trung Quốc', vn: 'Việt Nam', qt: 'Thế giới' };
 const TT = ['Ý tưởng', 'Đang viết', 'Đang dựng', 'Chờ duyệt', 'Đã đăng'], LOAI = ['Video', 'Ảnh', 'Quảng cáo'];
