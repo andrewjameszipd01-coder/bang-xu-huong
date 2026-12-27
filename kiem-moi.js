@@ -1,16 +1,16 @@
 // node kiem-moi.js : kiểm du-lieu/moi.json trước khi đẩy lên. Mã thoát 1 là còn lỗi.
 const fs = require('fs'), { gopMoi } = require('./gop.js'), rd = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const s = fs.readFileSync('du-lieu/moi.json', 'utf8'); let M; try { M = JSON.parse(s); } catch (e) { console.error('moi.json không đọc được: ' + e.message); process.exit(1); }
-const loi = []; let video = 0, tin = 0, gg = 0, x = 0;
+const loi = []; let video = 0, tin = 0, gg = 0, x = 0, ig = 0, th = 0;
 if (s.length > 400000) loi.push('moi.json quá lớn');
 if (!M.cap || isNaN(Date.parse(M.cap))) loi.push('thiếu cap, ví dụ 2026-12-28T07:00:00+07:00'); else if (Date.parse(M.cap) > Date.now() + 36e5) loi.push('cap ở tương lai');
 if (/gh[opsu]_\w{20}|github_p[a]t_|AIza[\w-]{30}|sk-[\w-]{20}|[\w.]+@gmail\.com|docs\.google\.com/.test(s)) loi.push('có khóa, email hoặc link riêng');
 const ds = rd('du-lieu/chu-de.json').map(x => x.ma); for (const v of M.video || []) if (!ds.includes(v && v.chuDe)) loi.push(`${v && v.id}: chuDe phải là một trong: ${ds.join(', ')}`);
-for (const ma of ds) { const k = gopMoi(ma, rd(`du-lieu/chu-de-${ma}.json`), M); video += k.video; tin += k.tin; gg += k.gg; x += k.x; loi.push(...k.loi); }
+for (const ma of ds) { const k = gopMoi(ma, rd(`du-lieu/chu-de-${ma}.json`), M); video += k.video; tin += k.tin; gg += k.gg; x += k.x; ig += k.ighot; th += k.thhot; loi.push(...k.loi); }
 const vn = (M.video || []).filter(v => v && v.vung === 'vn').length; if (video >= 5 && vn / video > .3) loi.push(`video Việt Nam ${vn}/${video}, chỉ được tối đa 30%`);
-console.log(`Nhận ${video} video, ${tin} tin, ${gg} dòng Google Trends, ${x} bài X`); if (loi.length) { console.error('CÒN LỖI:\n- ' + loi.join('\n- ')); process.exit(1); }
+console.log(`Nhận ${video} video, ${tin} tin, ${gg} dòng Google Trends, ${x} bài X, ${ig} bài Instagram, ${th} bài Threads`); if (loi.length) { console.error('CÒN LỖI:\n- ' + loi.join('\n- ')); process.exit(1); }
 // Thử trước bước GitHub làm sau khi nhận tệp (luu-ngay.js), không ghi gì. Phần nào không có trong moi.json thì trang giữ bản gần nhất.
 let k; try { k = require('./luu-ngay.js').luuNgay(M, true); } catch (e) { console.error('CÒN LỖI: chưa lưu được lịch sử ngày: ' + e.message); process.exit(1); }
-const giu = [!M.tin && 'tin', !M.xhot && 'X', !M.gg && 'Google Trends'].filter(Boolean);
+const giu = [!M.tin && 'tin', !M.xhot && 'X', !M.gg && 'Google Trends', !M.ighot && 'Instagram', !M.thhot && 'Threads'].filter(Boolean);
 console.log(`GitHub sẽ ghi thêm vào lịch sử ngày ${k.ngay} (đã có ${k.H.lan.length - 1} lần quét trước trong ngày) và kho cộng dồn, không xóa gì cũ.${giu.length ? ' Giữ bản gần nhất của: ' + giu.join(', ') + '.' : ''}`);
 console.log('Đạt');
