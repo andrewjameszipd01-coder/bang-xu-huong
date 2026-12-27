@@ -6,8 +6,8 @@ Hướng dẫn này do chủ trang viết cho Claude Duet và các phiên Claude
 - Chỉ sửa một tệp: `du-lieu/moi.json`. Không sửa tệp nào khác, trang tự gộp tệp này vào dữ liệu cũ.
 - Không sửa, không xóa `du-lieu/cong-don.json`, thư mục `du-lieu/lich-su/` và thư mục `du-lieu/thu-thap/`. GitHub tự ghi thêm vào đó mỗi lần nhận `moi.json` (xem mục Lưu trữ).
 - YouTube, Google News, Google Trends: dùng bản công khai.
-- Douyin, Xiaohongshu, TikTok, X: chỉ dùng khi chủ trang đã tự đăng nhập trong trình duyệt của Claude Duet. Chưa đăng nhập thì bỏ qua nguồn đó và báo lại, không tự đăng nhập, không hỏi mật khẩu trong chat.
-- Lượt chạy tự động (lịch 7 giờ sáng, không có ai ngồi đó): bỏ hẳn Douyin, Xiaohongshu, TikTok bản đăng nhập và X, chỉ dùng nguồn công khai. Các nguồn đăng nhập chỉ dùng khi chủ trang tự nhờ cập nhật trong lúc đang trò chuyện.
+- Douyin, Xiaohongshu, TikTok, X, Instagram, Threads: chỉ dùng khi chủ trang đã tự đăng nhập trong trình duyệt của Claude Duet. Chưa đăng nhập thì bỏ qua nguồn đó và báo lại, không tự đăng nhập, không hỏi mật khẩu trong chat.
+- Lượt chạy tự động (lịch 7 giờ sáng, không có ai ngồi đó): bỏ hẳn Douyin, Xiaohongshu, TikTok bản đăng nhập, X, Instagram và Threads, chỉ dùng nguồn công khai. Các nguồn đăng nhập chỉ dùng khi chủ trang tự nhờ cập nhật trong lúc đang trò chuyện.
 - Khi dùng tài khoản của chủ trang: chỉ xem và tìm. Không thích, bình luận, theo dõi, lưu, nhắn tin, không đổi cài đặt, không đọc thông báo hay tin nhắn. Mỗi lần mở một trang, nghỉ vài giây giữa hai trang, nhiều nhất 6 trang tìm kiếm mỗi nền tảng, mỗi nền tảng một lần một ngày.
 - Gặp captcha, cảnh báo hoặc yêu cầu xác minh: dừng nền tảng đó ngay, báo chủ trang, không tìm cách vượt qua.
 - Không đưa email, khóa, link riêng vào tệp. Kho này công khai.
@@ -33,6 +33,9 @@ GitHub chạy `thu-thap.py` (việc "Thu thập nguồn công khai") trên máy 
    - Kiểm có tiếng nói bằng phụ đề hoặc bản chép lời của video. Không có thì nghe âm thanh nếu máy đang chạy có công cụ chép lời. Không kiểm được thì bỏ.
    - Tránh ảnh bìa có lời bịa hoặc chữ tục.
 4. **Bài nổi trên X** (`xhot`), chỉ khi X đã đăng nhập: 10 đến 20 bài nhiều lượt thích nhất tuần, cùng 3 nhóm với tin. Tóm ý bằng tiếng Việt, ghi đúng là lời người đăng.
+5. **Bài nổi trên Instagram** (`ighot`), chỉ khi Instagram đã đăng nhập: 10 đến 20 bài hoặc reel nhiều lượt thích nhất, đăng trong 7 ngày, **chỉ thế giới** (`vung` luôn là `qt`, không lấy tài khoản Việt Nam). Tìm ở trang Khám phá và trang tìm theo từ khóa của 6 nhóm bên dưới (ví dụ AI, economy, psychology, science, war, viral). Bỏ quảng cáo, bài tài trợ, bài chỉ có ảnh đẹp mà không có ý gì để kể.
+6. **Bài nổi trên Threads** (`thhot`), chỉ khi Threads đã đăng nhập (Threads dùng tài khoản Instagram): **thế giới** (`vung: "qt"`) 10 đến 15 bài và **Việt Nam** (`vung: "vn"`, bài tiếng Việt hoặc tài khoản Việt Nam) 5 đến 10 bài, nhiều lượt thích nhất trong 7 ngày. Tìm ở mục chủ đề đang nổi của trang tìm kiếm Threads và tìm theo từ khóa (tiếng Anh cho thế giới, tiếng Việt cho Việt Nam). Mỗi vùng cần ít nhất 3 bài, vùng nào chưa đủ thì bỏ vùng đó, trang giữ bản gần nhất.
+   - Instagram và Threads: không ghi link ảnh (link ảnh của Meta hết hạn sau vài ngày). Tóm ý bằng tiếng Việt trong `ten`, ghi đúng là lời người đăng. Số nào không thấy thì bỏ trống.
 
 ## Chủ đề và nhóm
 | chuDe | nhom |
@@ -42,6 +45,7 @@ GitHub chạy `thu-thap.py` (việc "Thu thập nguồn công khai") trên máy 
 | `tam-ly-hoc` | `hieuung` hiệu ứng có tên · `ke` kể chuyện · `quanhe` quan hệ · `doithuong` thói quen · `giang` bài giảng |
 | `khoa-hoc-quanh-ta` | `cothe` cơ thể · `thinghiem` thí nghiệm · `anuong` bếp núc · `kythuat` kỹ thuật · `tunhien` tự nhiên |
 | tin (`tin`) và X (`xhot`) | `thue` · `chien` · `cn` |
+| Instagram (`ighot`) và Threads (`thhot`) | `cn` công nghệ, AI · `thue` kinh tế, tiền bạc · `chien` chiến tranh, thời sự · `tamly` tâm lý, đời sống · `khoahoc` khoa học, sức khỏe · `giaitri` giải trí, văn hóa |
 
 ## Dạng tệp
 ```json
@@ -60,21 +64,30 @@ GitHub chạy `thu-thap.py` (việc "Thu thập nguồn công khai") trên máy 
     { "id": "mã số của bài", "kenh": "tên tài khoản, không có @", "dang": "2026-12-27", "nhom": "cn", "thich": 55000, "dl": 11000, "tl": 3000,
       "ten": "Ý chính bằng tiếng Việt", "ava": "https://pbs.twimg.com/...", "anh": "https://pbs.twimg.com/..." }
   ],
+  "ighot": [
+    { "id": "mã bài trong link instagram.com/p/<mã>/ hoặc /reel/<mã>/", "kenh": "tên tài khoản, không có @", "dang": "2026-12-27", "nhom": "cn", "vung": "qt",
+      "loai": "reel", "thich": 250000, "bl": 3100, "xem": 4200000, "ten": "Ý chính bằng tiếng Việt" }
+  ],
+  "thhot": [
+    { "id": "mã bài trong link threads.com/@tên/post/<mã>", "kenh": "tên tài khoản", "dang": "2026-12-27", "nhom": "tamly", "vung": "vn",
+      "loai": "bai", "thich": 12000, "bl": 800, "dl": 450, "ten": "Ý chính bằng tiếng Việt" }
+  ],
   "gg": { "VN": [["Tên hiển thị", "50.000+", "từ khóa liên quan", "từ khóa gốc"]], "US": [["...", "...", "...", "..."]] }
 }
 ```
 - `nguon` là `youtube`, `douyin`, `tiktok` hoặc `xhs`. `id` là mã trong link video.
 - `cap`: giờ cập nhật, giờ Việt Nam. `vung`: `tq` Trung Quốc, `qt` thế giới, `vn` Việt Nam. Mọi chữ hiển thị viết tiếng Việt.
+- `ighot`, `thhot`: `loai` là `reel`, `anh` hoặc `bai`; `bl` bình luận, `xem` lượt xem reel, `dl` đăng lại (Threads); số nào không thấy thì bỏ. Mỗi lần gửi thay danh sách của vùng có từ 3 bài đúng trở lên, vùng không gửi giữ nguyên.
 - `tin`, `gg` và `xhot` là danh sách mới nhất, thay danh sách đang hiện ở mục Tin hot, X, Google Trends. Cần ít nhất 10 tin, 5 bài X, 5 dòng Google Trends mỗi nước. Danh sách cũ không mất: nó vẫn nằm trong lịch sử ngày cũ. Phần nào không làm thì bỏ hẳn khỏi tệp, trang giữ bản gần nhất.
 - `video` chỉ cần các video quét được lần này (video mới, hoặc video cũ có số liệu mới). Video các lần trước đã nằm trong kho cộng dồn, bỏ ra khỏi `moi.json` cũng không mất. Cùng `id` thì số liệu mới thay số cũ.
 
 ## Lưu trữ (chỉ ghi thêm, không xóa)
 GitHub chạy `luu-ngay.js` ngay sau khi nhận `moi.json`:
-- `du-lieu/cong-don.json`: mọi video từng nhận, cùng danh sách tin, X, Google Trends nhận gần nhất kèm giờ quét.
+- `du-lieu/cong-don.json`: mọi video từng nhận, cùng danh sách tin, X, Instagram, Threads, Google Trends nhận gần nhất kèm giờ quét.
 - `du-lieu/lich-su/YYYY-MM-DD.json`: mọi thứ quét được trong ngày đó (giờ Việt Nam) và top 10 của từng chủ đề hôm đó. Quét nhiều lần một ngày thì gộp thêm vào cùng tệp. Tệp của ngày đã qua không bị sửa.
 - `du-lieu/lich-su/muc-luc.json`: danh sách các ngày, mới nhất trước.
 
-Top 10 của mỗi chủ đề video: 10 video được thích nhiều nhất trong số video đăng 7 ngày tính tới hôm đó (video không có lời nói thì không xếp). Tin: 10 tin nhiều báo đưa nhất trong 24 giờ. X: 10 bài nhiều thích nhất. Google Trends: 10 dòng đầu mỗi nước. Trang hiện ở mục Top 10, chọn được từng ngày.
+Top 10 của mỗi chủ đề video: 10 video được thích nhiều nhất trong số video đăng 7 ngày tính tới hôm đó (video không có lời nói thì không xếp). Tin: 10 tin nhiều báo đưa nhất trong 24 giờ. X: 10 bài nhiều thích nhất. Instagram: 10 bài nhiều thích nhất. Threads: 10 bài nhiều thích nhất mỗi vùng (thế giới, Việt Nam). Google Trends: 10 dòng đầu mỗi nước. Trang hiện ở mục Top 10, chọn được từng ngày.
 
 Mỗi tệp ngày khoảng 30 đến 90 KB, GitHub giữ được nhiều năm (giới hạn mềm của một kho là 1 GB).
 
@@ -82,7 +95,7 @@ Mỗi tệp ngày khoảng 30 đến 90 KB, GitHub giữ được nhiều năm (
 1. Claude Duet: tìm và viết nội dung xong thì mở một phiên Claude Code trên đám mây với kho `andrewjameszipd01-coder/bang-xu-huong`, đưa nội dung cho phiên đó ghi tệp.
 2. Phiên Claude Code: ghi `du-lieu/moi.json`, chạy `node kiem-moi.js`, sửa tới khi hiện `Đạt`.
 3. Commit và đẩy lên nhánh `claude/...` của phiên. Không cần mở pull request. GitHub tự kiểm rồi đưa lên web trong vài phút.
-4. Báo chủ trang ngắn gọn bằng tiếng Việt: thêm mấy video, mấy tin, nguồn nào không lấy được.
+4. Báo chủ trang ngắn gọn bằng tiếng Việt: thêm mấy video, mấy tin, mấy bài X, Instagram, Threads, nguồn nào không lấy được.
 
 ## Lượt chạy tự động mỗi sáng
 Làm như trên, chỉ với nguồn công khai, bắt đầu từ tệp `du-lieu/thu-thap/` mới nhất (xem mục Ứng viên thu thập sẵn), rồi thêm:
