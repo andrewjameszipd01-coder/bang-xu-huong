@@ -269,7 +269,7 @@ const LENH = `Cập nhật Trend on lap cho mình. Đọc hướng dẫn ở htt
 // thêm v.cd = chủ đề lớn và v.nh = chủ đề nhỏ để hiện và lọc. Các tab phân tích cũ đi theo, chỉ hiện khi chọn đúng chủ đề nhỏ đó.
 const gopCua = ma => (CDS.find(x => x.ma === ma) || {}).gopVao ? dichGop(CDS, ma, '') : null;
 function gopCu() { for (const x of CDS) { const k = KHO[x.ma], g = gopCua(x.ma); if (!k || !g || !KHO[g.ma]) continue;
-  for (const v of k.T) { const d = dichGop(CDS, x.ma, v.nhom), t = d && KHO[d.ma]; if (!t) continue; v.cd = d.ma; v.nh = d.nhom; v.nt = t.D.nhom[d.nhom] || v.nt; t.T.push(v); if (!v.an) t.V.push(v); }
+  for (const v of k.T) { const d = dichGop(CDS, x.ma, v.nhom), t = d && KHO[d.ma]; if (!t || CDS.some(y => y.ma !== x.ma && y.ma !== 'tin-hot' && !y.gopVao && KHO[y.ma] && KHO[y.ma].T.some(o => o.id === v.id))) continue; v.cd = d.ma; v.nh = d.nhom; v.nt = t.D.nhom[d.nhom] || v.nt; t.T.push(v); if (!v.an) t.V.push(v); }
   for (const tb of k.D.tab) KHO[g.ma].D.tab.push(Object.assign({}, tb, { id: k.D.ngan + '-' + tb.id, idGoc: tb.id, tuMa: x.ma, chiNhom: g.nhom })); }
   // Video tin nóng cũng hiện trong chủ đề lớn hợp với nó (xepVao trong chu-de-tin-hot.json), để tổng các chủ đề bằng đúng số ở dòng Tất cả
   const h = KHO['tin-hot'], q = h && h.D.xepVao; if (q) for (const v of h.V) { const [m, n] = (q[v.id] || q[v.nhom] || '').split('/'), t = KHO[m]; if (!t || !t.D.nhom[n] || Object.values(KHO).some(k => k !== h && k.T.some(o => o.id === v.id))) continue; const o = Object.assign({}, v, { cd: m, nh: n, nt: t.D.nhom[n] }); t.T.push(o); t.V.push(o); } }
