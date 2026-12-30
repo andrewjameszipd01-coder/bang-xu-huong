@@ -97,6 +97,40 @@ Mỗi tệp ngày khoảng 30 đến 90 KB, GitHub giữ được nhiều năm (
 3. Commit và đẩy lên nhánh `claude/...` của phiên. Không cần mở pull request. GitHub tự kiểm rồi đưa lên web trong vài phút.
 4. Báo chủ trang ngắn gọn bằng tiếng Việt: thêm mấy video, mấy tin, nguồn nào không lấy được.
 
+## Quét nhanh trên trình duyệt đám mây (nút "Quét có đăng nhập")
+Rút từ lượt 30/12/2026. Mục tiêu: ít trang, ít chữ phải đọc, video nào lên trang cũng đã kiểm có lời nói.
+
+**Thứ tự một lượt** (mỗi bước xong mới sang bước sau):
+1. `git fetch` rồi dựng nhánh từ `origin/main`. Đọc `du-lieu/chu-de.json`, tệp `thu-thap` mới nhất và `lich-su` mới nhất (chủ đề nào thiếu video 7 ngày thì quét trước).
+2. Nếu lượt 6:44 các sáng trước không đẩy được (lịch sử ngày đó không có `lan` buổi sáng): dựng lại `tin` và `gg` của từng ngày từ `du-lieu/thu-thap/YYYY-MM-DD.json`, mỗi ngày một `moi.json` với `cap` của ngày đó, đẩy lần lượt (đợi việc "Nhận nội dung mới" xong mới đẩy ngày sau, vì việc chờ mới hơn sẽ thay việc chờ cũ). Không cần tải tệp trên Drive: chúng dựng từ cùng nguồn. Chỉ lấy tin có `baoDem`, bỏ tin chủ điểm lạc đề và trang xem lậu.
+3. Quét video theo ngân sách dưới đây. **Trước khi mở trang video nào, chạy `node kiem-trung.js <các mã>`** và bỏ mã đã có.
+4. Viết `moi.json` bằng một đoạn mã nhỏ (không gõ tay JSON), chạy `node kiem-trung.js` và `node kiem-moi.js` tới khi "Đạt", đẩy lên `claude/noi-dung-moi` (được `push -f`, nhánh này chỉ chứa `moi.json`).
+5. Kiểm `git show origin/main:du-lieu/lich-su/<ngày>.json` có `cap` vừa rồi trong `lan`, rồi chép tệp ngày đó lên Drive.
+
+**Ngân sách mỗi lượt**: Douyin 3 trang tìm + tối đa 5 trang video; X 2 trang tìm; YouTube tối đa 3 video lấy từ `thu-thap`; Xiaohongshu xem mục riêng. Khoảng 15 lần mở trang.
+
+**Đọc trang cho tiết kiệm** (công cụ trình duyệt của Claude):
+- Mở trang (`navigate`) đã trả về cả cây trang. Không gọi `wait_for` (trả về cả phần thay đổi, rất dài). Sau khi mở, đọc đúng một phần bằng `snapshot` với `ref` + `depth`, hoặc `find`.
+- Bấm (`click`) cũng trả về phần thay đổi; chỉ bấm khi bắt buộc.
+
+**Douyin**
+- Tìm: `https://www.douyin.com/search/<từ khóa>?type=video&publish_time=7&sort_type=1` (video trong 7 ngày, xếp theo thích). Đọc danh sách: `snapshot ref=<list> depth=3` cho ra tên, số thích, "x天前" và mã video trong `/video/<mã>`.
+- Mở video: `https://www.douyin.com/jingxuan?modal_id=<mã>` (trang `/video/<mã>` hay không tải). Có khung **章节要点** (tóm tắt chương lấy từ lời nói) = có người nói, và đoạn tóm tắt đó đủ để viết `tomTat`. Không có 章节要点 thì bỏ.
+- Số liệu nằm cạnh nút "Listen Video", theo thứ tự: thích, bình luận, lưu, chia sẻ. "x天前" tính lùi từ giờ Việt Nam ra `dang`.
+
+**X** (mục `xhot`)
+- Tìm: `https://x.com/search?q=(từ1 OR từ2) min_faves:15000 since:YYYY-MM-DD lang:en -filter:replies&f=top`.
+- Mã bài: `snapshot find="/status/"`. Chữ và số: `snapshot ref=<khung dòng thời gian> depth=1` (tên mỗi `article` có đủ người đăng, ngày, nội dung, số trả lời, đăng lại, thích).
+- Bỏ quảng cáo, ảnh chế, bài có ghi chú cộng đồng nói sai. Tin chưa kiểm chứng thì ghi rõ là lời người đăng, chưa kiểm chứng. `ava`, `anh` để trống nếu không lấy được link `pbs.twimg.com`.
+
+**YouTube**
+- Lấy ứng viên từ `thu-thap` (đã có `dang`, `xem`, `giay`). Chạy `kiem-trung.js` với các mã trước.
+- Mở `watch?v=<mã>`, `snapshot find="lượt xem"` để lấy khung mô tả, bấm vào khung đó một lần: phần mở ra có **Bản chép lời** (có = có lời nói), Ngày, Lượt xem, Lượt thích đúng số.
+
+**Xiaohongshu**
+- `xiaohongshu.com` trong trình duyệt đám mây chưa đăng nhập (hiện bảng đăng nhập): không đăng nhập. Tài khoản đăng nhập nằm ở `rednote.com`.
+- Trang tìm của rednote mặc định trộn bài ảnh cũ, chưa tìm ra cách lọc video trong tuần và cách kiểm lời nói gọn: lượt trên mây bỏ qua Xiaohongshu cho tới khi có cách, để Antigravity trên máy chủ trang quét.
+
 ## Lượt chạy tự động mỗi sáng
 Làm như trên, chỉ với nguồn công khai, bắt đầu từ tệp `du-lieu/thu-thap/` mới nhất (xem mục Ứng viên thu thập sẵn), rồi thêm:
 1. Sau khi đẩy nhánh, chờ vài phút rồi chạy `git fetch origin main` và kiểm `git show origin/main:du-lieu/lich-su/YYYY-MM-DD.json` (ngày giờ Việt Nam của `cap`) có lần quét vừa rồi trong `lan`.
