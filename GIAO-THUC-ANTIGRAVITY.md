@@ -4,6 +4,8 @@ Chủ trang viết giao thức này cho Antigravity chạy trên máy tính củ
 
 Giao thức này đi kèm `CAP-NHAT.md`. Mọi giới hạn, định dạng tệp và cách lưu trữ trong `CAP-NHAT.md` vẫn giữ nguyên. Chỗ nào hai tệp khác nhau thì làm theo bên chặt hơn.
 
+Trước mỗi lượt: đọc `AGENTS.md` (luật chung, giống `CLAUDE.md`), `git log --oneline -15 origin/main` và `NHAT-KY.md`. Mức tối thiểu mỗi ngày, cách lưu ảnh bìa vào `bia/` và mục "Cải tiến liên tục" nằm ở `CAP-NHAT.md`, mục "Quét nhanh". Antigravity có ảnh bìa ngay trong trình duyệt của chủ trang: lưu ảnh bìa mỗi video vào `bia/<mã>.webp` và ghi `"bia"` trong `moi.json`.
+
 ## 0. Quy tắc cứng (đọc trước, không bỏ qua)
 1. **Chỉ ghi một tệp: `du-lieu/moi.json`.** Không sửa mã trang, không sửa tệp nào khác, không xóa gì. Không đẩy lên `main`.
 2. **Chỉ xem, không tương tác.** Trên Douyin, Xiaohongshu, X, YouTube: không thích, không bình luận, không theo dõi, không lưu, không chia sẻ, không nhắn tin, không đăng gì, không đổi cài đặt, không mở thông báo hay hộp thư.

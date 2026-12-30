@@ -2,7 +2,7 @@
 
 Hướng dẫn này do chủ trang viết cho Claude Duet và các phiên Claude Code trên đám mây. Trang: https://andrewjameszipd01-coder.github.io/bang-xu-huong/
 
-Quét bằng Antigravity trên máy tính của chủ trang: làm theo `GIAO-THUC-ANTIGRAVITY.md` (dùng chung các giới hạn dưới đây).
+Mọi phiên (mây, desktop, Antigravity) đọc `CLAUDE.md` và `NHAT-KY.md` trước. Quét bằng Antigravity trên máy tính của chủ trang: làm theo `GIAO-THUC-ANTIGRAVITY.md` (dùng chung các giới hạn dưới đây).
 
 ## Giới hạn
 - Chỉ sửa một tệp: `du-lieu/moi.json`. Không sửa tệp nào khác, trang tự gộp tệp này vào dữ liệu cũ.
@@ -101,13 +101,36 @@ Mỗi tệp ngày khoảng 30 đến 90 KB, GitHub giữ được nhiều năm (
 Rút từ lượt 30/12/2026. Mục tiêu: ít trang, ít chữ phải đọc, video nào lên trang cũng đã kiểm có lời nói.
 
 **Thứ tự một lượt** (mỗi bước xong mới sang bước sau):
+0. Đọc `CLAUDE.md`, `git log --oneline -15 origin/main` và `NHAT-KY.md` (bản desktop có thể vừa sửa). Đếm số mục hiện có (video, bài X, tin, ảnh bìa trong `cong-don.json` và tệp lịch sử hôm nay) để so sau khi đẩy.
 1. `git fetch` rồi dựng nhánh từ `origin/main`. Đọc `du-lieu/chu-de.json`, tệp `thu-thap` mới nhất và `lich-su` mới nhất (chủ đề nào thiếu video 7 ngày thì quét trước).
 2. Nếu lượt 6:44 các sáng trước không đẩy được (lịch sử ngày đó không có `lan` buổi sáng): dựng lại `tin` và `gg` của từng ngày từ `du-lieu/thu-thap/YYYY-MM-DD.json`, mỗi ngày một `moi.json` với `cap` của ngày đó, đẩy lần lượt (đợi việc "Nhận nội dung mới" xong mới đẩy ngày sau, vì việc chờ mới hơn sẽ thay việc chờ cũ). Không cần tải tệp trên Drive: chúng dựng từ cùng nguồn. Chỉ lấy tin có `baoDem`, bỏ tin chủ điểm lạc đề và trang xem lậu.
 3. Quét video theo ngân sách dưới đây. **Trước khi mở trang video nào, chạy `node kiem-trung.js <các mã>`** và bỏ mã đã có.
 4. Viết `moi.json` bằng một đoạn mã nhỏ (không gõ tay JSON), chạy `node kiem-trung.js` và `node kiem-moi.js` tới khi "Đạt", đẩy lên `claude/noi-dung-moi` (được `push -f`, nhánh này chỉ chứa `moi.json`).
-5. Kiểm `git show origin/main:du-lieu/lich-su/<ngày>.json` có `cap` vừa rồi trong `lan`, rồi chép tệp ngày đó lên Drive.
+5. Kiểm `git show origin/main:du-lieu/lich-su/<ngày>.json` có `cap` vừa rồi trong `lan`, đếm lại số mục (không số nào được giảm), rồi chép tệp ngày đó lên Drive.
+6. Chạy `node kho-x.js > x-luu-tru.json` và chép lên Drive (xem "Bài X: giữ 50 ngày").
+7. Ghi vào báo cáo: số mục mỗi nền tảng, mức tối thiểu nào chưa đạt và vì sao, và mục "Cải tiến liên tục".
 
-**Ngân sách mỗi lượt**: Douyin 3 trang tìm + tối đa 5 trang video; X 2 trang tìm; YouTube tối đa 3 video lấy từ `thu-thap`; Xiaohongshu xem mục riêng. Khoảng 15 lần mở trang.
+**Mức tối thiểu mỗi ngày** (chủ trang đặt 30/12/2026)
+- X: ít nhất 10 bài trong 24 giờ, 20 bài trong 3 ngày, 30 bài trong 7 ngày (tính cả bài cũ còn giữ).
+- Douyin và X: mỗi ngày thêm ít nhất 10 video mới có lời nói.
+- Thiếu thì vẫn đẩy phần đã có và báo rõ nền tảng nào thiếu bao nhiêu, vì sao.
+- Cách lấy nhiều bài X ít tốn: tìm theo các tài khoản tin lớn, ví dụ `(from:Reuters OR from:AP OR from:BBCWorld OR from:business OR from:WSJ OR from:CNBC OR from:nytimes OR from:spectatorindex OR from:TheEconomist OR from:AJEnglish) min_faves:300 since:<hôm qua>`, thêm một lượt `since:<7 ngày trước> until:<2 ngày trước> min_faves:1500` cho khung 3–7 ngày. Bấm phím End 1–2 lần rồi đọc `snapshot ref=<dòng thời gian> depth=2`; mã bài lấy bằng `find="trước\""` hoặc `find="thg 12\""` với `depth=1`.
+
+**Ảnh bìa (thumbnail)**
+- Ảnh bìa Douyin, Xiaohongshu, TikTok không lấy được qua link (trang chặn). Cách làm: trên trang danh sách tìm kiếm, chụp ảnh đúng khung bìa (`take_screenshot` với `target=<ref khung bìa>`), đổi sang `bia/<mã>.webp` (dưới 150 KB) và thêm `"bia": {"<mã>": 2}` vào `moi.json` (1 là ảnh dọc, 2 là ảnh ngang). GitHub chép ảnh mới, không ghi đè ảnh có sẵn.
+- Mỗi lượt quét: gặp mục cũ chưa có ảnh bìa (`du-lieu/cong-don.json` không có trong `bia`) thì chụp thêm, ghi thêm.
+- Không có ảnh bìa thì vẫn ghi mục đó và quét tiếp, không dừng.
+
+**Bài X: giữ 50 ngày** (chủ trang chốt 30/12/2026)
+- X cộng dồn, không thay cả danh sách. Trang hiện bài trong 7 ngày (nhóm 24 giờ, 1–3 ngày, 3–7 ngày). Bài cũ hơn vẫn nằm trong `du-lieu/lich-su/` và không bị xóa.
+- Bản lưu đủ 50 ngày đặt trên Drive (thư mục chép bản sao): mỗi lượt chạy `node kho-x.js > x-luu-tru.json`, chép lên Drive tên `x-luu-tru-50-ngay-YYYY-MM-DD-HHMM.json`. Bài quá 50 ngày chỉ không còn trong bản Drive mới; không xóa gì khỏi kho.
+- Muốn bỏ hẳn bài quá 50 ngày khỏi kho hay khỏi trang thì hỏi chủ trang trước.
+
+**Cải tiến liên tục**
+- Cuối mỗi lượt ghi trong báo cáo: bước nào chậm hoặc tốn, cái gì còn thiếu, và 1–3 đề xuất làm tốt hơn kèm lý do.
+- Đề xuất đổi quy trình thì để chủ trang chọn, không tự áp dụng. Chủ trang đồng ý thì sửa tệp này và ghi `NHAT-KY.md`.
+
+**Ngân sách mỗi lượt**: Douyin tới 6 trang tìm + các trang video cần để đủ mức tối thiểu; X 3–4 trang tìm; YouTube tối đa 3 video lấy từ `thu-thap`; Xiaohongshu xem mục riêng. Khoảng 15 lần mở trang.
 
 **Đọc trang cho tiết kiệm** (công cụ trình duyệt của Claude):
 - Mở trang (`navigate`) đã trả về cả cây trang. Không gọi `wait_for` (trả về cả phần thay đổi, rất dài). Sau khi mở, đọc đúng một phần bằng `snapshot` với `ref` + `depth`, hoặc `find`.
