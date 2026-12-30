@@ -4,7 +4,7 @@
 // 2. du-lieu/lich-su/YYYY-MM-DD.json: những gì quét được trong ngày đó (giờ Việt Nam) và top 10 của từng chủ đề hôm đó.
 //    Quét nhiều lần một ngày thì gộp thêm vào cùng tệp. Tệp của ngày trước không bị sửa nữa.
 // 3. du-lieu/lich-su/muc-luc.json: danh sách các ngày đã lưu, mới nhất trước.
-const fs = require('fs'), path = require('path'), { gopCongDon, loiVideo, loiTin, loiX, dichGop, hopX, X_MAX } = require('./gop.js');
+const fs = require('fs'), path = require('path'), { gopCongDon, loiVideo, loiTin, loiX, loiMxh, dichGop, hopX, X_MAX, MXH } = require('./gop.js');
 const GOC = path.join(__dirname, 'du-lieu'), LS = path.join(GOC, 'lich-su');
 const rd = (f, mac) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { if (mac !== undefined && e.code === 'ENOENT') return mac; throw e; } };
 // Mỗi mục một dòng cho dễ xem thay đổi trên GitHub
@@ -29,10 +29,11 @@ function locMoi(M) {
   const video = (Array.isArray(M.video) ? M.video : []).filter(v => v && D[v.chuDe] && !loiVideo(v, D[v.chuDe]));
   const tin = tinHot && Array.isArray(M.tin) ? M.tin.filter(x => !loiTin(x, tinHot)) : [];
   const xhot = tinHot && Array.isArray(M.xhot) ? M.xhot.filter(x => !loiX(x, tinHot)) : [];
+  const mxh = Object.fromEntries(Object.keys(MXH).map(k => [k, tinHot && Array.isArray(M[k]) ? M[k].filter(x => !loiMxh(x, tinHot, k)) : []]));
   // Ảnh bìa: chỉ nhận mã có tệp bia/<id>.webp thật, giá trị 1 (dọc) hoặc 2 (ngang)
   const bia = {}; if (M.bia && typeof M.bia === 'object') for (const [id, k] of Object.entries(M.bia)) if (/^[\w-]{11,24}$/.test(id) && [1, 2].includes(k) && fs.existsSync(path.join(__dirname, 'bia', id + '.webp'))) bia[id] = k;
   const gg = {}; for (const g of ['VN', 'US']) { const a = M.gg && M.gg[g]; if (Array.isArray(a) && a.length >= 5 && a.every(x => Array.isArray(x) && x.length >= 4 && typeof x[0] === 'string' && typeof x[3] === 'string')) gg[g] = a.slice(0, 20); }
-  return { video, tin, xhot, gg, bia };
+  return { video, tin, xhot, gg, bia, ...mxh };
 }
 
 // Top 10 của từng chủ đề vào ngày `ngay`: video đăng trong 7 ngày tính tới hôm đó, xếp theo lượt thích (nền tảng nào cũng có số này).
@@ -55,13 +56,17 @@ function top10(ngay, C, H) {
   }
   top['tin-hot'] = [...H.tin].sort((p, q) => q.bao[0] - p.bao[0] || q.bao[1] - p.bao[1] || q.bao[2] - p.bao[2]).slice(0, 10);
   top.x = [...H.xhot].sort((p, q) => q.thich - p.thich).slice(0, 10);
+  const xep = (a, g) => [...(a || [])].filter(x => x.vung === g).sort((p, q) => q.thich - p.thich).slice(0, 10);
+  top.ig = { qt: xep(H.ighot, 'qt'), vn: xep(H.ighot, 'vn') };
+  top.th = { qt: xep(H.thhot, 'qt'), vn: xep(H.thhot, 'vn') };
+  top.fb = { qt: xep(H.fbhot, 'qt'), vn: xep(H.fbhot, 'vn') };
   top.gg = { VN: (H.gg.VN || []).slice(0, 10), US: (H.gg.US || []).slice(0, 10) };
   return top;
 }
 
 function mucLuc() {
   const a = fs.existsSync(LS) ? fs.readdirSync(LS).filter(f => /^\d{4}-\d\d-\d\d\.json$/.test(f)).sort().reverse() : [];
-  return a.map(f => { const H = rd(path.join(LS, f)), t = H.top || {}; return { ngay: H.ngay, lan: (H.lan || []).length, video: (H.video || []).length, tin: (H.tin || []).length, x: (H.xhot || []).length, gg: ((H.gg || {}).VN || []).length + ((H.gg || {}).US || []).length, top: Object.fromEntries(Object.entries(t).map(([k, v]) => [k, Array.isArray(v) ? v.length : (v.VN || []).length + (v.US || []).length])) }; });
+  return a.map(f => { const H = rd(path.join(LS, f)), t = H.top || {}; return { ngay: H.ngay, lan: (H.lan || []).length, video: (H.video || []).length, tin: (H.tin || []).length, x: (H.xhot || []).length, ig: (H.ighot || []).length, th: (H.thhot || []).length, fb: (H.fbhot || []).length, gg: ((H.gg || {}).VN || []).length + ((H.gg || {}).US || []).length, top: Object.fromEntries(Object.entries(t).map(([k, v]) => [k, Array.isArray(v) ? v.length : Object.values(v || {}).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0)])) }; });
 }
 
 // M theo dạng moi.json. thu = true: chỉ tính, không ghi tệp (kiem-moi.js dùng). Trả về ngày và tên các tệp.
@@ -74,12 +79,14 @@ function luuNgay(M, thu) {
   const moiHon = phan => !C[phan] || !C[phan].cap || M.cap >= C[phan].cap;
   if (m.tin.length >= 10 && moiHon('tin')) C.tin = { cap: M.cap, ds: m.tin.slice(0, 40) };
   if (m.xhot.length >= 5) { const moiNhat = moiHon('xhot'), cap = moiNhat ? M.cap : C.xhot.cap; C.xhot = { cap, ds: hopX((C.xhot || {}).ds, m.xhot, ngayVN(cap)) }; } // ghi thêm, giữ bài cũ còn trong 7 ngày
+  for (const k of Object.keys(MXH)) if (m[k].length >= 3) { const moiNhat = moiHon(k), cap = moiNhat ? M.cap : C[k].cap; C[k] = { cap, ds: hopX((C[k] || {}).ds, m[k], ngayVN(cap)) }; }
   for (const [id, k] of Object.entries(m.bia)) if (!(C.bia ||= {})[id]) C.bia[id] = k; // ảnh bìa: chỉ thêm, không đè
   if ((m.gg.VN || m.gg.US) && moiHon('gg')) C.gg = { cap: M.cap, VN: m.gg.VN || (C.gg || {}).VN, US: m.gg.US || (C.gg || {}).US };
   // 2. Ngày hôm đó
   const H = rd(fH, { ngay, lan: [], video: [], tin: [], xhot: [], gg: {} });
   if (!H.lan.includes(M.cap)) H.lan.push(M.cap); H.lan.sort();
   H.video = hop(H.video, m.video, v => v.id); H.tin = hop(H.tin, m.tin, x => x.ten); H.xhot = hop(H.xhot, m.xhot, x => x.id);
+  for (const k of Object.keys(MXH)) if (m[k].length) H[k] = hop(H[k], m[k], x => x.id);
   for (const g of ['VN', 'US']) if (m.gg[g]) H.gg[g] = hopGg(H.gg[g], m.gg[g]);
   H.top = top10(ngay, C, H);
   if (!thu) { ghi(fCd, C); ghi(fH, H); ghi(path.join(LS, 'muc-luc.json'), mucLuc()); }
@@ -88,6 +95,6 @@ function luuNgay(M, thu) {
 
 if (require.main === module) {
   const f = process.argv[2] || path.join(GOC, 'moi.json'), k = luuNgay(rd(f));
-  console.log(`Đã lưu ngày ${k.ngay}: ${k.m.video.length} video, ${k.m.tin.length} tin, ${k.m.xhot.length} bài X, ${Object.keys(k.m.bia).length} ảnh bìa, ${(k.m.gg.VN || []).length + (k.m.gg.US || []).length} dòng Google Trends. Tệp: ${k.tep.join(', ')}`);
+  console.log(`Đã lưu ngày ${k.ngay}: ${k.m.video.length} video, ${k.m.tin.length} tin, ${k.m.xhot.length} bài X, ${k.m.ighot.length} bài Instagram, ${k.m.thhot.length} bài Threads, ${k.m.fbhot.length} bài Facebook, ${Object.keys(k.m.bia).length} ảnh bìa, ${(k.m.gg.VN || []).length + (k.m.gg.US || []).length} dòng Google Trends. Tệp: ${k.tep.join(', ')}`);
 }
 module.exports = { luuNgay, top10, ngayVN };
