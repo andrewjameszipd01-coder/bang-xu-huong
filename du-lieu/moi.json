@@ -1,1 +1,421 @@
-{"cap":"2026-12-28T05:31:09+07:00","video":[{"chuDe":"xa-hoi-hoc","nhom":"hientuong","nguon":"douyin","id":"7723785367426397519","kenh":"二磊在山东","vung":"tq","dang":"2026-12-27","giay":177,"xem":null,"thich":2353,"binhluan":null,"ten":"Lỡ làm xước xe sang, người mẹ nhất quyết ở lại đền","goc":"#社会百态 #你怎么看 #正能量 #好人一生平安 #内容过于真实","tomTat":"Phim ngắn tình huống. Một người mẹ đi cùng con làm xước chiếc xe hơn hai triệu tệ. Người đứng cạnh giục cô bỏ đi vì không có camera và cô không đền nổi, nhưng cô muốn ở lại để có lời với chủ xe."}]}
+{
+ "cap": "2026-12-28T06:55:00+07:00",
+ "tin": [
+  {
+   "nhom": "thue",
+   "ten": "Mỹ và Trung Quốc gia hạn đình chiến thương mại tới tháng 7/2027",
+   "tom": "Theo The Indian Panorama, hai nước tránh được một vòng thuế quan mới và kéo dài thỏa thuận đình chiến. Yahoo đưa tin các chuyên gia đang đánh giá tác động kinh tế của thỏa thuận này.",
+   "bao": [
+    1,
+    7,
+    43
+   ],
+   "moi": "2026-12-28",
+   "video": "",
+   "nguon": [
+    [
+     "The Indian Panorama",
+     "https://news.google.com/rss/articles/CBMipAFBVV95cUxOR2hWRF9zcnFIRE15ZHFWemdNTktvWVhyT08zdmpjdWFPQl9iOC04Q0tSM25OVno4Nkg4UUp2Z0JGZU5tSDdjUHQ0d1VrUWlqQUhHZFlKRlY0OHl6Z2dka3RZSjZxY1BSemc3SHEzQm1mc2pzblBNWUM3ZFJhUUdnM1c4ZFhYcmhMZGNkOHhIbU5STTFhMnh3aVhMcTU0UmsxMDFucA?oc=5",
+     "2026-12-28"
+    ],
+    [
+     "Yahoo",
+     "https://news.google.com/rss/articles/CBMijAFBVV95cUxNMGNKZEdWVHRnR2VOS0hDcjJhYWxvc2x5RnZ5WGFxZDkxbS1QdWFyeEhNOHB5UmZqMmdqWlpQemV0MUpOak5ndTdDOURyOWVBdlBqY1ZwZ1IwMHdlRVZLRmpVdUVIMXpHN0J6anQ5ZVBmU1ppLU9TUmlOX3JrNWFuQlhpLTNVOW9MTUVsRQ?oc=5",
+     "2026-12-27"
+    ]
+   ]
+  },
+  {
+   "nhom": "thue",
+   "ten": "Thẩm phán Mỹ bác yêu cầu hoàn tiền thuế quan của người mua PS5",
+   "tom": "Theo Mashable, một thẩm phán Mỹ không chấp nhận yêu cầu hoàn tiền cho khách mua PlayStation 5 liên quan tới các khoản thuế quan bị cho là trái luật.",
+   "bao": [
+    1,
+    1,
+    12
+   ],
+   "moi": "2026-12-28",
+   "video": "",
+   "nguon": [
+    [
+     "Mashable",
+     "https://news.google.com/rss/articles/CBMikAFBVV95cUxNNkdnZ1otUHFLekhPZTRLZnBub0xzcU1lWnRLaVVsMDBsUG5NMmh4QWtzc0dVWXdTUm5reldQSVN3RUZ3LWZGbUd6MFF1b2VaUjNzMDEtSWp4TFlUalBGYjdiR2EyNUhwOV9UVHpOamFPODIyc1JwSm5WVTFRRlRqTkhBeDU5TjFmcjlwaXpRdEU?oc=5",
+     "2026-12-28"
+    ]
+   ]
+  },
+  {
+   "nhom": "cn",
+   "ten": "Tin tặc Triều Tiên bị cáo buộc dùng AI của Mỹ để đánh cắp dữ liệu",
+   "tom": "Theo WSJ, tin tặc Triều Tiên đã dùng công cụ AI của Mỹ để lấy cắp khuôn mặt, tệp tin và tiền mã hóa. Đây là thông tin từ bài điều tra của báo, chưa có kết luận chính thức được nêu trong tiêu đề.",
+   "bao": [
+    21,
+    53,
+    63
+   ],
+   "moi": "2026-12-27",
+   "video": "",
+   "nguon": [
+    [
+     "WSJ",
+     "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNU3hOdmxSVHF6T053clNvbVRVT3VNTmNaRlBLWkx1ZkIxOWN1WkphVUtzSVF1WGhrMVMydEFwckhmb0NLMlRJTktQZUdvTmhRejBzendRcnRQWGh2amM5RTR1VTd1c2MtYTZ2NlhQLTBSeGdYRjAyRW40TVZPOUpWQmNDVU83aXdqMjlFVGJnZVdxMEJ1ZXpLN0VTVFMteWZIWldkOU9DbktUNWFTWFIyU24xREFoVlZT?oc=5",
+     "2026-12-27"
+    ]
+   ]
+  },
+  {
+   "nhom": "chien",
+   "ten": "Israel tăng không kích nhắm vào Hezbollah ở Lebanon",
+   "tom": "The Guardian đưa tin Israel leo thang hành động quân sự ở Lebanon bằng các đợt không kích nhắm vào Hezbollah. Bloomberg đưa tin Israel đã tiêu diệt một chỉ huy Hezbollah.",
+   "bao": [
+    42,
+    47,
+    52
+   ],
+   "moi": "2026-12-28",
+   "video": "",
+   "nguon": [
+    [
+     "The Guardian",
+     "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOSlRZd0cwTm9lRFNKVUI2cDY4ZnYtQ3EtLXFDR09YdnFYRy1kSjdHUHRYVG1kYW5qdWNmVXMwSUFMNnBsUC1BT2g0TF81RHBEdGVHa2dBYjNzaDljdXhiX19UYk0xS1NLUHNfSldwanM3ak9rTnp4M0lhMld1SjIwaGRoNVZCOVBkWFJ3YUxSUGtDaDdMR0FWd1RBd21BTVQyX3JrdWlaSXMtTEMzT29xQ2tDSGJUcnRsemllUThRY1AzUQ?oc=5",
+     "2026-12-28"
+    ],
+    [
+     "Bloomberg.com",
+     "https://news.google.com/rss/articles/CBMitAFBVV95cUxQMXpXLVpOQjhnQlBjdlFRdHNSQ0xfeGV0RkRwVER5c1NSS3hzYWZ1RHFtYmV6Q1ZpTkhxUU4zRTg4aVcwSXd6X1NVTnpUanJBYUFFWUZLaXlpY3ZMZ2NFX1FWMDNMWHJCZzk5VldNYjhENjF0cnNBYXpEeVAxNEJldGw5Wi1Ya1FnMEpLN09CYjRNZDVCUHN1MEtPelNiVS03ckhhZHM3OUJwVFp2ZURFaEVvXzk?oc=5",
+     "2026-12-28"
+    ]
+   ]
+  },
+  {
+   "nhom": "chien",
+   "ten": "Nghiên cứu mật của Không quân Mỹ: chiến tranh Iran lộ điểm yếu trước Trung Quốc",
+   "tom": "Theo The Hill và The Independent dẫn một báo cáo, nghiên cứu nội bộ của Không quân Mỹ cho rằng cuộc chiến với Iran làm lộ các điểm yếu quân sự nếu đối đầu Trung Quốc. Lầu Năm Góc chưa xác nhận nội dung này trong các bài báo.",
+   "bao": [
+    43,
+    45,
+    53
+   ],
+   "moi": "2026-12-28",
+   "video": "",
+   "nguon": [
+    [
+     "The Hill",
+     "https://news.google.com/rss/articles/CBMikwFBVV95cUxOanl4MmNTTkRjNXNtcldNWVEwVnpYUWNkS3l6dldSMGZPZzNlZE8xM3JHMkE0Z1I3SWZjZWtJQldzdGt4Q2hYVHBRalpYY1otZjAyMTYwQmpEeFBmc1d2enExS29ZdkY4ZkxGZXpCem15ZU85bGRMN0FPRnprOHpjaUc2eVotQVBkYTVVaG9zbncwQ0XSAZgBQVVfeXFMUHFsYXdTYkhuWDNBRUxBRy1KOERSX0NCT3BycWRNQ0syUmpnSGNrZzFjb0RKSWt4bFowbEFDTUtncURCZWpjaHBpRDlsOFVpY2V1NGxsd3BiSWh5eERaTWNOZXJSWUlfSndRem5GbVNSU0E1RE52WGRVNGJCdnJLYURDbkd3N3RnSEdfT2xDX003RHJ3N05Ed1c?oc=5",
+     "2026-12-28"
+    ],
+    [
+     "The Independent",
+     "https://news.google.com/rss/articles/CBMisgFBVV95cUxNTVpERVJuNG9aNDdOLUhqLUxGY29Kc2tHellweEhJS0U1OUlZMUVqa0VncS1MalhSQjN2azN2M2hvbXhnUk8xSUF0bGVnbllPcHdObmRmejdIaDFlaGVfOWt5dHVtQmRUTm1JdXFoX0pXUWpBSjVGNExHUEsxVm5sQ2JqdGtJd1dETTFFMHlHcHhfS3RFTG9zdjkwcWhTRGxLN2F4RF9pOFgzdms1SkpLR1F3?oc=5",
+     "2026-12-28"
+    ]
+   ]
+  },
+  {
+   "nhom": "chien",
+   "ten": "Nghị sĩ Mỹ cảnh báo ông Trump không tấn công Cuba",
+   "tom": "Reuters đưa tin các nghị sĩ Dân chủ và một số nghị sĩ Cộng hòa phản đối khả năng Mỹ tấn công Cuba. Financial Times cho biết Mỹ đang tăng hiện diện quân sự gần Cuba.",
+   "bao": [
+    25,
+    31,
+    38
+   ],
+   "moi": "2026-12-28",
+   "video": "",
+   "nguon": [
+    [
+     "Reuters",
+     "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPaEcxNjRUNGtmeW1Hc3pBMFZNV29hQlU3Vk1XSW92SmFaS2R3QVZCN0ZFRDJNbGlZQTZzZ3ZfSDdSWGxKMlhNS2s4UEpXVEZXOFFwOVlTelJWRERybDEzRXVoWWZFX0pINVBiNVQ3cHJEY3hIMXI0dzhyZTMxWGpfZWctd3NVQ0Jva0Jpb191dkp2UE0zSkI4SVZxVXpWX25MMllBRnNzTVY?oc=5",
+     "2026-12-28"
+    ],
+    [
+     "Financial Times",
+     "https://news.google.com/rss/articles/CBMihAFBVV95cUxQa1NOTVRNVEhFaGswWWN0LU1MMEdhbjdjSm9zZWFQS0lMUVpUWjYya3hDeW8wNGhEUVhKMm1JNUcteHgwNEM1Z29lc0xpaUR0cnJRWHRJWGl0d0R5UzJVS1ZnNXA2eDNSWGRGcE8xQm11VTEyS05YNDg1cEZGU0YwcmdGUDQ?oc=5",
+     "2026-12-28"
+    ]
+   ]
+  },
+  {
+   "nhom": "chien",
+   "ten": "Các nước Caribe phản đối Mỹ dùng vũ lực với Cuba, đề nghị làm trung gian",
+   "tom": "Theo Miami Herald, gần như toàn bộ lãnh đạo khối CARICOM cảnh báo Mỹ không hành động quân sự với Cuba. The Guardian đưa tin các nước Caribe đề nghị làm trung gian đàm phán giữa Cuba và Mỹ.",
+   "bao": [
+    19,
+    20,
+    21
+   ],
+   "moi": "2026-12-28",
+   "video": "",
+   "nguon": [
+    [
+     "Miami Herald",
+     "https://news.google.com/rss/articles/CBMikAFBVV95cUxPaWVEY0xvazdtYlFlZ2pmVmloUWlGWVgycHdnUWtXcFJTb0N4UVJRaUVCcXVhai1IUmFWVU9Ka3d3MElFNFFTT25YeGpQbzI0UHItZ20wZlhaV0x3b0ZOQmpBUlVlMWpyZ1QzaHJXNGtnN1NaaGNTcVZMODY4NVkwejdNeDVoV2FGY0hBVTZlTXDSAZABQVVfeXFMT05hVEM4VmJBLVppQ2Nqekd6THN5aEVoUGtWYl9iM1BJeDJOODNkWklYSTFSNWRSbERBSklya1M1eG9yQk42ODQxVjYxOW1VdWRSd25zVzNWVEFHc1BNVGtZMmhEZVhPYXNuR0tSTnB0NWZmTV9pdG5wUXE2bV9HTjd4MW9xNVoxZUJSZUMwal85?oc=5",
+     "2026-12-28"
+    ],
+    [
+     "The Guardian",
+     "https://news.google.com/rss/articles/CBMikAFBVV95cUxNWHphd0d2X2I4Vm1pOEVYenRKcTJrdEduRU8wWEpJVVg5b1dSdlk5bC13WVVOWDhmc3YyN0FYS0FqWl8tVDIxdjNocE1FcS1jc21pSUZjSzh5WmJtNDZOVlpvY3JDMFI2X0d3dGlIcExMSDhzRlFHSVpteU12X3pObTlYdG1KZGVtZllZc1NDRUg?oc=5",
+     "2026-12-28"
+    ]
+   ]
+  },
+  {
+   "nhom": "chien",
+   "ten": "Nga tấn công khiến ít nhất 13 người chết khắp Ukraine",
+   "tom": "Al Jazeera đưa tin các đợt tấn công của Nga làm ít nhất 13 người thiệt mạng ở nhiều nơi tại Ukraine. The New York Times đưa tin Ukraine gọi việc dùng tên lửa đạn đạo tự sản xuất là một cột mốc.",
+   "bao": [
+    11,
+    38,
+    61
+   ],
+   "moi": "2026-12-28",
+   "video": "",
+   "nguon": [
+    [
+     "Al Jazeera",
+     "https://news.google.com/rss/articles/CBMikwFBVV95cUxPekF1NlFTeGNuaGJnWi1wU0VoOWRMMWRUZEhQakJXVThZa2VMU1lHTEpTRFBQczczNDdxUHNYMjR5cVdIWHRTWWc3bmNRRUpjLThzbGtsWUM4TnRGZDBabVVvblhZYWloZkN5RXA1dVVIbWxTZldwZ2ZJcmdPLTBUSHotYkhEZ2JoTXhlOVpqRUtKMTTSAZgBQVVfeXFMUFlRdGFhd2xlbGgzemZVMzZqVkM3TWNGMDBvenFDd1d0Zk9XbVJpZm5nb1drbHN5ZFg2UmFVeGoxNjdfVV9nS3FqMjJ6NDVBakxEeXRUemZjX1BWQjNjWXdwUjFGUlhEbFB5Y1ZNMnc1OW1DU1BXaW02YzdkYWNTTDBWYWhfeDlZeWVJVmpxeExUTFBmVUhzZmw?oc=5",
+     "2026-12-28"
+    ],
+    [
+     "The New York Times",
+     "https://news.google.com/rss/articles/CBMihgFBVV95cUxPbDFPN1g1QnpmNHhKUlNaRE8xZ0NDUXpjZ2F3T1dkWlBXVllFZ1BkNlBsUmNwdFJ4Z29tSU5keU1XemNCV1J0VXdlRUpjTHBmT0JHVGQ2V1dSQkdOdVVYdHBPcDUwbGQyVXZ5Q0V0TWtMOEJPTVQ2WDIwTFl0RFJVTWM5dkd0dw?oc=5",
+     "2026-12-28"
+    ]
+   ]
+  },
+  {
+   "nhom": "chien",
+   "ten": "Sudan tuyên bố Ethiopia là quốc gia xâm lược",
+   "tom": "Theo Al Jazeera, Sudan coi Ethiopia là nước xâm lược trong khi hàng nghìn người chạy khỏi khu vực Gallabat.",
+   "bao": [
+    7,
+    7,
+    7
+   ],
+   "moi": "2026-12-28",
+   "video": "",
+   "nguon": [
+    [
+     "Al Jazeera",
+     "https://news.google.com/rss/articles/CBMisgFBVV95cUxPQjNkeWJDSGtBZmplSXdjLVk2el9VOXFna0YxTXExNE5NR2ZRbjJST2hyYWIzTEZwN3hzYi1sVjlJY3JMZzVkZkRfYk5TSTM4NnhrRE1Cb2RNb0NwQV9MTEVYbnRERElyUmdROVFFUHF2VFdrQS1GLUhKeXpXTHpCVGVJc0tTTVFLdWNZMzdROEQ2WUZYQi1ISzI0X1YwZzFWUW1YZzdWemVXV1hMZEg4TUJn0gG3AUFVX3lxTE5Qa2pGaV95MXZyNjJWR043SlVsV1RuQ2UxR1FMZXc2ckl1T0FWdmxaMHBXaUpjRWI4ZFdHem1DOGMtaWNFREFhUkt1QUVTUlRMaGxLUUhMczBvNXZIZzZkMnZMeDNpejZoZ2ZRNGNFdzhuNnBPSWp1VklLUEVfMjhHSVhGU3VLYmFWVng0MWQ2MnVVRXBlTnRiVkF3Y19udDF2Yy1NdENHRTJXaVBVaHN0dFhrOTg3QQ?oc=5",
+     "2026-12-28"
+    ]
+   ]
+  },
+  {
+   "nhom": "chien",
+   "ten": "Ấn Độ hứa bảo vệ bà Sheikh Hasina, Bangladesh muốn bắt bà",
+   "tom": "Reuters đưa tin bang Tây Bengal của Ấn Độ cam kết bảo đảm an ninh cho cựu thủ tướng Bangladesh Sheikh Hasina, trong khi Bangladesh tuyên bố sẽ bắt bà.",
+   "bao": [
+    16,
+    16,
+    16
+   ],
+   "moi": "2026-12-28",
+   "video": "",
+   "nguon": [
+    [
+     "Reuters",
+     "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNXBOU2Q1NnZGZHJXTlVJMWxVMnF0YWlvaDU5VFhLaWI5elhlN0ZlYm51TUVlcjFLMkxiR0F4ZGZvNXgydmdYY1ZIRnRvbnpxMXdaUkZBa2xYWXUtVWZ4WUFtdDJfT0NTeTROVVo0NE1CbXAyQmIwRW1ZQ1c0X3U4YS15MzZoall5OVo4cjVzRWdIRUxpN2d5WVhkYWRybS1EaGMzSlFYN3gwWEpjR2FqSTdwU05Zd3IxQlIwR0l4djZ2dGFT?oc=5",
+     "2026-12-28"
+    ]
+   ]
+  },
+  {
+   "nhom": "cn",
+   "ten": "Card GTX 1080 Ti chạy DOOM: The Dark Ages ở 64 khung hình/giây",
+   "tom": "Theo VideoCardz, chiếc card đồ họa đời cũ vẫn chạy được trò chơi mới ở 64 FPS dù không đạt cấu hình tối thiểu.",
+   "bao": [
+    10,
+    15,
+    19
+   ],
+   "moi": "2026-12-27",
+   "video": "",
+   "nguon": [
+    [
+     "VideoCardz.com",
+     "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMlY1dmQtbVkwdS1EVThqa0JPaHBzRG1nc0xsMzhwUDBnR21wTnFtTlB5RUVhek95S3ZCODhNU2QxRVg0c1BaU1M4dGxaWmd0MmZkNk5mRmNLT2NXMDVBOHBENTN6cXI1U1NSMUhpeGd5bTB3cGJHUlBERnV0bVdsZHI2d3dEdmUtcWVjX0hNQUxQV3JhSXZwdUx0aThHTVJTWGRTWmRSY29iS0dwRVNGZC1hSi1jWkYxMGR6dGFuYw?oc=5",
+     "2026-12-27"
+    ]
+   ]
+  },
+  {
+   "nhom": "cn",
+   "ten": "iPhone 18 có thể ra mắt tháng 3/2027 với thiết kế mới",
+   "tom": "Forbes dẫn một báo cáo về thời điểm ra mắt và thiết kế mới của iPhone 18. Apple chưa công bố chính thức.",
+   "bao": [
+    1,
+    5,
+    8
+   ],
+   "moi": "2026-12-28",
+   "video": "",
+   "nguon": [
+    [
+     "Forbes",
+     "https://news.google.com/rss/articles/CBMizAFBVV95cUxPY1FBamdWbUZBT0IzSFRRb3JGR2ZleEg5WUVBRlNqb3QzVERDN1BQdDZ5NnBsLWlxYW1uSnhLbmdMLTNVSEVodDRpODZ1UXhmRDlCaUduM042bl9uQTdqQ3Zsdmg0S3o5X0NLNFMyNGl5T3R1VE9wb1VpYURNUlhDV3NsNGxvWmF0ZDBlQXBoZ0FXNU1UT1NYRkRoam5HNUdVRXlTQWFzaVlrbFp5VUg3R3diTFc3ZV85YlpxUHZhUGVzdDROQjRxbm40b2o?oc=5",
+     "2026-12-28"
+    ]
+   ]
+  },
+  {
+   "nhom": "cn",
+   "ten": "Trình giả lập Dolphin bị người dùng phản đối vì thêm tác tử AI",
+   "tom": "Theo Time Extension, bản cập nhật mới của trình giả lập Dolphin có tính năng dùng tác tử AI và bị cộng đồng người hâm mộ chỉ trích.",
+   "bao": [
+    2,
+    2,
+    2
+   ],
+   "moi": "2026-12-27",
+   "video": "",
+   "nguon": [
+    [
+     "Time Extension",
+     "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQeGZwdXdRVTNiZHVSTDZzNVphMGQwRFBzSmE0QXR0RDgwMmVmZE1KalpyNGMyR0RfbFdhYVZCc05Fd2NRTFBCUHV1eGhrbm5FWjA0YnZKUURtX3RFbXh3ZWkwYldtcXpCc3ZMSDJHVjJBdmowUjFMZWYzMXJfRXRYQnVydU8tNlBCTTM5dGtpU2xSMHdsOU1tN0VjVEgzbWFmdERUMzBxSzh0QkdhVFhUMDBsMzBPZjI3Wmhz?oc=5",
+     "2026-12-27"
+    ]
+   ]
+  },
+  {
+   "nhom": "cn",
+   "ten": "Hình ảnh và chữ do AI tạo vẫn cần con người giám sát",
+   "tom": "Bài trên The Guardian cho rằng nội dung do AI tạo ra vẫn cần con người kiểm tra. Đây là quan điểm của bài viết.",
+   "bao": [
+    3,
+    4,
+    6
+   ],
+   "moi": "2026-12-27",
+   "video": "",
+   "nguon": [
+    [
+     "The Guardian",
+     "https://news.google.com/rss/articles/CBMirwFBVV95cUxPaWlPTHV4ZEpwMl9EMzV2QjVpcTdmaC0xMjdzUEtBRDZrMUxuQUdvVFlUMFd3V3k5TE50N280bnY3aGRLNWdhWV9JbEp5Y2gtTjdOeFg4aFluOEhDc3pXbm9jblhyMFg5eW1jTWI2eUZmVVNHV3cyUGJUUXB3RUVWOW1vZE9VREM4WlB2eHN1bms0eHVxZnk1bUV3MXQ4WnRLeTZ1bnFlTTBMTGVzdDJZ?oc=5",
+     "2026-12-27"
+    ]
+   ]
+  }
+ ],
+ "gg": {
+  "VN": [
+   [
+    "Kết quả bóng đá Anh",
+    "100+",
+    "Ipswich, Brentford",
+    "kết quả bóng đá anh"
+   ],
+   [
+    "BXH Anh",
+    "200+",
+    "Man City, Aston Villa",
+    "bxh anh"
+   ],
+   [
+    "B52",
+    "1000+",
+    "Anh hùng Nguyễn Quang Hùng",
+    "b52"
+   ],
+   [
+    "Crystal Palace – Arsenal",
+    "5000+",
+    "Ngoại hạng Anh",
+    "crystal palace – arsenal"
+   ],
+   [
+    "BXH Ngoại hạng Anh",
+    "200+",
+    "Arsenal, tuyến giữa",
+    "bxh ngoại hạng anh"
+   ],
+   [
+    "Bảng xếp hạng bóng đá",
+    "1000+",
+    "Man City, M.U",
+    "bảng xếp hạng bóng đá"
+   ],
+   [
+    "Lịch thi đấu Ngoại hạng Anh",
+    "500+",
+    "MU, Arsenal",
+    "lịch thi đấu ngoại hạng anh"
+   ],
+   [
+    "Al Nassr gặp Al Wasl",
+    "20000+",
+    "Cúp C1 châu Á",
+    "thứ hạng của al-nassr gặp al wasl"
+   ],
+   [
+    "Crystal Palace đấu với Arsenal",
+    "20000+",
+    "Nhận định trận đấu",
+    "crystal palace đấu với arsenal"
+   ],
+   [
+    "Marcus Rashford",
+    "200+",
+    "Bayern Munich, MU",
+    "marcus rashford"
+   ]
+  ],
+  "US": [
+   [
+    "Cục diện playoff AFC",
+    "20000+",
+    "NFL, vé vào vòng loại",
+    "afc playoff picture"
+   ],
+   [
+    "Rangers – Blues",
+    "1000+",
+    "Khúc côn cầu NHL",
+    "rangers vs blues"
+   ],
+   [
+    "Grant Delpit",
+    "500+",
+    "Cleveland Browns",
+    "grant delpit"
+   ],
+   [
+    "Elic Ayomanor",
+    "200+",
+    "NFL fantasy tuần 16",
+    "elic ayomanor"
+   ],
+   [
+    "Thành tích Steelers",
+    "1000+",
+    "Payton Wilson",
+    "steelers record"
+   ],
+   [
+    "Nintendo Everything",
+    "200+",
+    "eShop giảm giá năm mới",
+    "nintendo everything"
+   ],
+   [
+    "Juliet Mills",
+    "200+",
+    "Maxwell Caulfield",
+    "juliet mills"
+   ],
+   [
+    "NFL mock draft",
+    "2000+",
+    "Jeremiah Smith, 2027",
+    "nfl mock draft"
+   ],
+   [
+    "Avengers: Secret Wars",
+    "200+",
+    "Các vùng Battleworld",
+    "avengers secret wars battleworld regions"
+   ]
+  ]
+ }
+}
