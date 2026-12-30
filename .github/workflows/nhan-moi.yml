@@ -21,12 +21,14 @@ jobs:
         run: |
           git fetch -q --depth 1 origin "$NHANH"
           git show "$NHANH:du-lieu/moi.json" > du-lieu/moi.json
+          # Ảnh bìa mới (bia/<mã>.webp) đi cùng moi.json: chỉ chép tệp chưa có, không đè ảnh cũ
+          for f in $(git ls-tree --name-only "$NHANH" bia/ | grep -E '^bia/[A-Za-z0-9_-]{11,24}\.webp$'); do [ -e "$f" ] || git show "$NHANH:$f" > "$f"; done
           node kiem-moi.js
           node luu-ngay.js
       - name: Đưa lên web
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          git add du-lieu/moi.json du-lieu/cong-don.json du-lieu/lich-su
+          git add du-lieu/moi.json du-lieu/cong-don.json du-lieu/lich-su bia
           git diff --cached --quiet && { echo "Không có gì mới"; exit 0; }
           git -c user.name=claude-duet -c user.email=noreply@anthropic.com commit -q -m "Nội dung mới từ Claude Duet"
           git push -q origin HEAD:main || { git pull -q --rebase origin main && git push -q origin HEAD:main; }

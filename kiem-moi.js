@@ -8,6 +8,7 @@ if (/gh[opsu]_\w{20}|github_p[a]t_|AIza[\w-]{30}|sk-[\w-]{20}|[\w.]+@gmail\.com|
 const CDS = rd('du-lieu/chu-de.json'), ds = CDS.map(x => x.ma), dung = CDS.filter(x => !x.gopVao && x.ma !== 'tin-hot').map(x => x.ma); // chủ đề có gopVao đã gộp vào chủ đề lớn: chỉ còn để đọc dữ liệu cũ
 for (const v of M.video || []) if (!dung.includes(v && v.chuDe)) loi.push(`${v && v.id}: chuDe phải là một trong: ${dung.join(', ')}`);
 for (const ma of ds) { const k = gopMoi(ma, rd(`du-lieu/chu-de-${ma}.json`), M); video += k.video; tin += k.tin; gg += k.gg; x += k.x; loi.push(...k.loi); }
+if (M.bia != null) { if (typeof M.bia !== 'object' || Array.isArray(M.bia)) loi.push('bia phải là { mã video: 1 hoặc 2 }'); else for (const [id, k] of Object.entries(M.bia)) { const f = `bia/${id}.webp`; if (!/^[\w-]{11,24}$/.test(id)) loi.push(`bia / ${id}: mã không đúng dạng`); else if (![1, 2].includes(k)) loi.push(`bia / ${id}: 1 là ảnh dọc, 2 là ảnh ngang`); else if (!fs.existsSync(f)) loi.push(`bia / ${id}: chưa có tệp ${f}`); else if (fs.statSync(f).size > 150000) loi.push(`bia / ${id}: ảnh quá 150 KB`); } }
 const vn = (M.video || []).filter(v => v && v.vung === 'vn').length; if (video >= 5 && vn / video > .3) loi.push(`video Việt Nam ${vn}/${video}, chỉ được tối đa 30%`);
 console.log(`Nhận ${video} video, ${tin} tin, ${gg} dòng Google Trends, ${x} bài X`); if (loi.length) { console.error('CÒN LỖI:\n- ' + loi.join('\n- ')); process.exit(1); }
 // Thử trước bước GitHub làm sau khi nhận tệp (luu-ngay.js), không ghi gì. Phần nào không có trong moi.json thì trang giữ bản gần nhất.
