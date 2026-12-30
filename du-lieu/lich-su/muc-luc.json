@@ -1,12 +1,15 @@
 [
  {
   "ngay": "2026-12-30",
-  "lan": 7,
+  "lan": 8,
   "video": 86,
   "tin": 14,
   "x": 29,
+  "ig": 6,
+  "th": 6,
+  "fb": 6,
   "gg": 18,
-  "top": {"kinh-te-hoc":10,"kinh-doanh":10,"tam-ly-hoc":10,"xa-hoi-hoc":10,"khoa-hoc-cong-nghe":10,"lich-su-dia-chinh-tri":10,"triet-hoc-tu-duy":10,"goc-khuat-the-gioi":10,"suc-khoe-y-hoc":10,"du-lich-kham-pha":8,"dia-ly-thien-nhien":10,"kien-truc-cong-trinh":10,"sieu-du-an":10,"sang-tao-phat-minh":3,"chinh-phuc-gioi-han":10,"tin-hot":10,"x":10,"gg":18}
+  "top": {"kinh-te-hoc":10,"kinh-doanh":10,"tam-ly-hoc":10,"xa-hoi-hoc":10,"khoa-hoc-cong-nghe":10,"lich-su-dia-chinh-tri":10,"triet-hoc-tu-duy":10,"goc-khuat-the-gioi":10,"suc-khoe-y-hoc":10,"du-lich-kham-pha":8,"dia-ly-thien-nhien":10,"kien-truc-cong-trinh":10,"sieu-du-an":10,"sang-tao-phat-minh":3,"chinh-phuc-gioi-han":10,"tin-hot":10,"x":10,"ig":6,"th":6,"fb":6,"gg":18}
  },
  {
   "ngay": "2026-12-29",
@@ -14,6 +17,9 @@
   "video": 0,
   "tin": 13,
   "x": 0,
+  "ig": 0,
+  "th": 0,
+  "fb": 0,
   "gg": 18,
   "top": {"kinh-te-hoc":10,"kinh-doanh":10,"tam-ly-hoc":10,"xa-hoi-hoc":10,"khoa-hoc-cong-nghe":10,"lich-su-dia-chinh-tri":10,"triet-hoc-tu-duy":10,"goc-khuat-the-gioi":10,"tin-hot":10,"x":0,"gg":18}
  },
@@ -23,6 +29,9 @@
   "video": 252,
   "tin": 14,
   "x": 0,
+  "ig": 0,
+  "th": 0,
+  "fb": 0,
   "gg": 32,
   "top": {"kinh-te-hoc":10,"kinh-doanh":10,"tam-ly-hoc":10,"xa-hoi-hoc":10,"khoa-hoc-cong-nghe":10,"lich-su-dia-chinh-tri":10,"triet-hoc-tu-duy":10,"goc-khuat-the-gioi":10,"tin-hot":10,"x":0,"gg":20}
  },
@@ -32,6 +41,9 @@
   "video": 0,
   "tin": 30,
   "x": 16,
+  "ig": 0,
+  "th": 0,
+  "fb": 0,
   "gg": 28,
   "top": {"ai-the-gioi":10,"video-ke-chuyen-kinh-te":10,"tam-ly-hoc":3,"khoa-hoc-quanh-ta":7,"tin-hot":10,"x":10,"gg":20}
  }
