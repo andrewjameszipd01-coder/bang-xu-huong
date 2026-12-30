@@ -8,7 +8,9 @@ const loiTin = (x, D) => !x || typeof x !== 'object' ? 'không phải mục tin'
   : !(Array.isArray(x.nguon) && x.nguon.length > 0 && x.nguon.every(n => Array.isArray(n) && CHUOI(n[0], 60) && /^https:\/\/[^\s"<>]+$/.test(n[1]))) ? 'nguon cần ít nhất một [tên báo, link https]' : '';
 const ANHX = s => !s || (typeof s === 'string' && /^https:\/\/pbs\.twimg\.com\/[^\s"<>]+$/.test(s));
 const loiX = (x, D) => !x || typeof x !== 'object' ? 'không phải bài X' : !/^\d{15,20}$/.test(x.id) ? 'id không đúng dạng' : !/^\w{1,15}$/.test(x.kenh) ? 'kenh là tên tài khoản, không có @' : !NGAY(x.dang) ? 'dang phải dạng 2026-12-28' : !D.nhom[x.nhom] ? 'nhom phải là một trong: ' + Object.keys(D.nhom).join(', ') : !CHUOI(x.ten, 200) ? 'thiếu ten' : !Number.isFinite(x.thich) || x.thich < 0 || !SO(x.dl) || !SO(x.tl) ? 'thich phải là số, dl và tl là số hoặc bỏ trống' : !ANHX(x.ava) || !ANHX(x.anh) ? 'ava, anh phải là link https://pbs.twimg.com/' : '';
-const X_IT = 5, TIN_IT = 10; // ít hơn thì giữ danh sách tin cũ
+const X_IT = 5, TIN_IT = 10, X_MAX = 90, X_NGAY = 7; // ít hơn thì giữ danh sách tin cũ. X: ghi thêm, giữ bài cũ còn trong 7 ngày, nhiều nhất 90 bài
+// Gộp bài X mới vào danh sách cũ: cùng id thì số mới thay số cũ, bài cũ quá 7 ngày (tính tới hom) thì thôi hiện, không bài nào bị thay cả danh sách
+const hopX = (cu, moi, hom) => { const tu = new Date(Date.parse(hom) - X_NGAY * 864e5).toISOString().slice(0, 10), m = new Map(); for (const x of [...(cu || []), ...(moi || [])]) if (x && x.id) m.set(x.id, { ...(m.get(x.id) || {}), ...Object.fromEntries(Object.entries(x).filter(([, v]) => v != null && v !== '')) }); return [...m.values()].filter(x => !x.dang || x.dang >= tu).sort((p, q) => q.thich - p.thich).slice(0, X_MAX); };
 function gopMoi(ma, D, M) {
   const loi = [], kq = { video: 0, tin: 0, gg: 0, x: 0, loi };
   if (!M || !M.cap || isNaN(Date.parse(M.cap))) return kq;
@@ -26,8 +28,8 @@ function gopMoi(ma, D, M) {
     else { D.tin = a; D.ngayQuet = hom; kq.tin = a.length; for (const t of D.tab) if (t.tin != null) { t.mo = (t.tin === 0 ? `Tính tới ${ngay.slice(11, 16)} ngày ${dm(hom)}` : `Từ ${lui(t.tin === 1 ? 3 : 7)} đến ${dm(hom)}`) + '. Xếp theo số tòa báo cùng đưa tin.'; t.cau = `${Math.min(t.top, a.length)} tin nóng nhất ${['24 giờ', '3 ngày', '7 ngày'][t.tin]} qua`; } }
   }
   if (D.xhot && Array.isArray(M.xhot) && M.xhot.length) {
-    const a = M.xhot.filter(x => { const l = loiX(x, D); if (l) loi.push(`xhot / ${x && x.id}: ${l}`); return !l; }).slice(0, 30).map(({ id, kenh, dang, thich, dl, tl, nhom, ten, ava, anh }) => ({ id, kenh, dang, thich, dl: dl ?? null, tl: tl ?? null, nhom, ten, ava: ava || '', anh: anh || '' }));
-    if (a.length < X_IT) loi.push(`xhot: cần ít nhất ${X_IT} bài đúng, mới có ${a.length}`); else { D.xhot = a.sort((p, q) => q.thich - p.thich); kq.x = a.length; }
+    const a = M.xhot.filter(x => { const l = loiX(x, D); if (l) loi.push(`xhot / ${x && x.id}: ${l}`); return !l; }).slice(0, X_MAX).map(({ id, kenh, dang, thich, dl, tl, nhom, ten, ava, anh }) => ({ id, kenh, dang, thich, dl: dl ?? null, tl: tl ?? null, nhom, ten, ava: ava || '', anh: anh || '' }));
+    if (a.length < X_IT) loi.push(`xhot: cần ít nhất ${X_IT} bài đúng, mới có ${a.length}`); else { D.xhot = hopX(D.xhot, a, hom); kq.x = a.length; }
   }
   if (D.gg && M.gg && typeof M.gg === 'object') for (const g of ['VN', 'US']) { const a = M.gg[g]; if (!a) continue; if (Array.isArray(a) && a.length >= 5 && a.every(x => Array.isArray(x) && CHUOI(x[0], 80) && CHUOI(x[1], 20) && typeof x[2] === 'string' && CHUOI(x[3], 80))) { D.gg[g] = a.slice(0, 20); kq.gg += a.length; } else loi.push(`gg.${g}: mỗi dòng là [tên tiếng Việt, lượt tìm, liên quan, từ khóa gốc], ít nhất 5 dòng`); }
   return kq;
@@ -40,8 +42,10 @@ function gopCongDon(ma, D, C) {
   if (C.tin && C.tin.cap && Array.isArray(C.tin.ds)) gopMoi(ma, D, { cap: C.tin.cap, tin: C.tin.ds });
   if (C.xhot && C.xhot.cap && Array.isArray(C.xhot.ds)) gopMoi(ma, D, { cap: C.xhot.cap, xhot: C.xhot.ds });
   if (C.gg && C.gg.cap) gopMoi(ma, D, { cap: C.gg.cap, gg: { VN: C.gg.VN, US: C.gg.US } });
+  // Ảnh bìa thêm sau (bia/<id>.webp, ghi trong C.bia): chỉ điền chỗ còn thiếu, không đè ảnh đã có
+  if (C.bia && typeof C.bia === 'object' && Array.isArray(D.video)) { const b = D.bia ||= {}; for (const r of D.video) if (!b[r[0]] && [1, 2].includes(C.bia[r[0]])) b[r[0]] = C.bia[r[0]]; }
 }
 // Chủ đề cũ đã gộp vào một chủ đề lớn (du-lieu/chu-de.json, trường gopVao): dữ liệu cũ giữ nguyên tệp, trang và Top 10 hiện nó trong chủ đề lớn.
 // gopVao = { nhóm cũ: 'chủ-đề-lớn/chủ-đề-nhỏ', '*': mặc định }. Trả về { ma, nhom } hoặc null nếu chủ đề không bị gộp.
 const dichGop = (ds, ma, nhom) => { const g = ((ds || []).find(x => x.ma === ma) || {}).gopVao, s = g && (g[nhom] || g['*']); if (!s) return null; const [m, n] = s.split('/'); return { ma: m, nhom: n }; };
-if (typeof module !== 'undefined') module.exports = { gopMoi, gopCongDon, loiVideo, loiTin, loiX, dichGop };
+if (typeof module !== 'undefined') module.exports = { gopMoi, gopCongDon, loiVideo, loiTin, loiX, dichGop, hopX, X_MAX };
