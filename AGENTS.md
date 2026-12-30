@@ -1,6 +1,6 @@
 # Luật chung cho mọi phiên làm việc với kho này
 
-Kho này có nhiều nơi cùng sửa: Claude Duet (trên mây), Claude Code trên máy chủ trang (bản desktop), Antigravity. Đọc hết mục này trước khi làm gì. Chi tiết nằm ở `CAP-NHAT.md`.
+Kho này có nhiều nơi cùng sửa: Claude Duet (trên mây), Claude Code trên máy chủ trang (bản desktop), Antigravity. Đọc hết mục này trước khi làm gì. Chi tiết nằm ở `CAP-NHAT.md`. Việc đang dở và bàn giao cho Antigravity: `GIAO-THUC-ANTIGRAVITY.md` mục A.
 
 ## Trước khi làm
 1. `git fetch` rồi làm từ `origin/main` mới nhất. Không làm tiếp trên bản cũ.
