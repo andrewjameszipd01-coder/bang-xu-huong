@@ -39,6 +39,11 @@ Rồi đọc, theo thứ tự:
 | Google Trends | RSS `https://trends.google.com/trending/rss?geo=VN` và `geo=US`, hoặc mục `gg` của tệp thu thập | | |
 | Google News | RSS `https://news.google.com/rss/search?q=...`, hoặc mục `tin` của tệp thu thập | | |
 
+Mẹo đã thử trên trình duyệt (30/12/2026), xem thêm mục "Quét nhanh" trong `CAP-NHAT.md`:
+- Chạy `node kiem-trung.js <các mã>` **trước khi mở** trang video, bỏ mã đã có.
+- Douyin: tìm bằng `douyin.com/search/<từ khóa>?type=video&publish_time=7&sort_type=1`; mở video bằng `douyin.com/jingxuan?modal_id=<mã>`; khung 章节要点 là bằng chứng có lời nói và là sẵn bản tóm tắt.
+- Xiaohongshu: nếu `xiaohongshu.com` đòi đăng nhập, thử `rednote.com` (cùng tài khoản); vẫn đòi đăng nhập thì bỏ nền tảng đó.
+
 Với mỗi video định lấy:
 - Đăng trong 7 ngày gần nhất, đang lên (nhiều thích, xem so với kênh).
 - **Phải có người nói về một chủ đề.** Kiểm bằng phụ đề hoặc bản chép lời trên trang video. Không kiểm được thì bỏ. Bỏ video chỉ có nhạc, chữ chạy, cảnh ghép.
