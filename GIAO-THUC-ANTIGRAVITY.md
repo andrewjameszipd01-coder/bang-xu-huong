@@ -8,16 +8,16 @@ Trang: https://andrewjameszipd01-coder.github.io/bang-xu-huong/ · Kho: https://
 Cập nhật 31/12/2026 12:30 (Claude Duet, đối chiếu kho với báo cáo 30/12 11:40 của Antigravity):
 1. **Xong (30/12, Claude Duet):** thêm 7 chủ đề lớn 9–15 và chủ đề nhỏ (bảng ở mục D) vào `du-lieu/chu-de.json`, tệp `chu-de-<mã>.json`, `noi-dung-<mã>.json`, biểu tượng, câu tìm YouTube trong `thu-thap.py`. Đã kiểm: tệp `du-lieu/thu-thap/2026-12-31.json` có ứng viên YouTube cho đủ 15 chủ đề (mỗi chủ đề 40).
 2. **Còn thiếu (Antigravity làm tiếp):** 7 chủ đề mới hiện có trong `cong-don.json`: `suc-khoe-y-hoc` 14, `dia-ly-thien-nhien` 17, `kien-truc-cong-trinh` 14, `sieu-du-an` 11, `chinh-phuc-gioi-han` 10, **`du-lich-kham-pha` 8 (thiếu 2)**, **`sang-tao-phat-minh` 3 (thiếu 7)**. Tổng kho 338 video (YouTube 107, Douyin 110, Xiaohongshu 115, TikTok 6). Xem lại số: `node -e "const c=require('./du-lieu/cong-don.json');const m={};for(const v of c.video)m[v.chuDe]=(m[v.chuDe]||0)+1;console.log(m)"`.
-3. **Còn thiếu (Antigravity làm tiếp):** ảnh bìa TikTok và Douyin đã đủ. Còn **109 video Xiaohongshu cũ** chưa có ảnh bìa (lệnh liệt kê ở mục F). Link trần `/explore/<id>` bị RedNote trả `/404` (`error_code=300031`), nên chỉ bù được bằng cách tìm theo tên gốc `goc` trên `rednote.com` (tính vào hạn 6 trang tìm/ngày). Video XHS mới thì chụp ảnh bìa ngay lúc quét. Thiếu ảnh bìa không chặn cập nhật dữ liệu.
+3. **Còn thiếu (Antigravity làm tiếp):** ảnh bìa TikTok và Douyin đã đủ. Còn **109 video Xiaohongshu cũ** chưa có ảnh bìa, trong đó **59 video còn trong 7 ngày**. Từ 31/12 chủ trang chốt: chỉ bù ảnh cho video còn trong 7 ngày (`node dem.js --thieu-bia`), video cũ hơn bỏ qua. Link trần `/explore/<id>` bị RedNote trả `/404` (`error_code=300031`), nên chỉ bù được bằng cách tìm theo tên gốc `goc` trên `rednote.com` (tính vào hạn 6 trang tìm/ngày). Video XHS mới thì chụp ảnh bìa ngay lúc quét. Thiếu ảnh bìa không chặn cập nhật dữ liệu.
 4. **Xong (30/12, Antigravity):** PR #15 đã gộp vào `main` 30/12 14:52: bộ lọc `Nền tảng` & `Vùng` luôn hiện; mục `Instagram` (`ighot`), `Threads` (`thhot`), `Facebook` (`fbhot`) cộng dồn 7 ngày như X. Lượt 30/12 15:53 đã đưa lên trang 6 bài mỗi mạng và 24 bài X. Cách ghi ba mục này: `CAP-NHAT.md`, phần "Dạng tệp".
 5. **Mức tối thiểu X chưa đạt (31/12 sáng):** trong kho có 6 bài X trong 24 giờ (cần 10), 18 bài trong 3 ngày (cần 20), 29 bài trong 7 ngày (cần 30). Lượt quét có đăng nhập tiếp theo bù phần này.
-6. **Lượt 6:44 sáng của Claude Duet không đẩy được lên kho** (phiên lịch chạy không có quyền vào kho), chỉ chép được bản sao lên Drive. Phiên Claude Duet trong lúc trò chuyện dựng lại tin và Google Trends từ `du-lieu/thu-thap/` (đã làm cho 28, 29, 30 và 31/12). Antigravity không cần làm phần này.
+6. **Lượt 6:44 sáng của Claude Duet không đẩy được lên kho** (phiên lịch chạy không có quyền vào kho), chỉ chép được bản sao lên Drive. Từ 31/12 lượt bấm "Quét có đăng nhập" lúc 7 giờ trên Claude Duet đẩy tin và Google Trends sáng đó trước tiên (`CAP-NHAT.md`, Quét nhanh, bước 2; đã làm cho 28, 29, 30 và 31/12). Antigravity không cần làm phần này.
 
 Khi làm xong một phần: sửa mục A này (ghi ngày, ai làm, còn gì), thêm một dòng vào `NHAT-KY.md`, đẩy theo mục H (sửa tài liệu là sửa mã, đi nhánh riêng + PR, không đi nhánh `claude/antigravity`).
 
 ## B. Luật cứng
 1. Dữ liệu **chỉ ghi thêm**: chỉ viết `du-lieu/moi.json` (và ảnh mới trong `bia/`). Không sửa, không xóa `du-lieu/cong-don.json`, `du-lieu/lich-su/`, `du-lieu/thu-thap/`, ảnh có sẵn trong `bia/`. Muốn bỏ gì khỏi trang thì hỏi chủ trang trước.
-2. Đếm số mục trước và sau mỗi lần đẩy (video, bài X, Instagram, Threads, Facebook, tin, ảnh bìa trong `cong-don.json` và tệp lịch sử hôm nay). Số sau không được nhỏ hơn.
+2. Đếm số mục trước và sau mỗi lần đẩy (video, bài X, Instagram, Threads, Facebook, tin, ảnh bìa trong `cong-don.json` và tệp lịch sử hôm nay): `node dem.js --luu` trước, `node dem.js --so` sau. Số sau không được nhỏ hơn.
 3. Trên tài khoản của chủ trang **chỉ xem và tìm**: không thích, bình luận, theo dõi, lưu, chia sẻ, nhắn tin, đổi cài đặt, mở thông báo hay hộp thư.
 4. Đi chậm: nghỉ 5–15 giây giữa hai trang, nhiều nhất 6 trang tìm kiếm mỗi nền tảng mỗi ngày, không mở hàng loạt thẻ, không tải lại liên tục.
 5. Gặp captcha, cảnh báo, xác minh hay trang đăng nhập: dừng nền tảng đó, báo chủ trang. Không tự đăng nhập, không gõ mật khẩu hay mã.
@@ -31,7 +31,7 @@ Khi làm xong một phần: sửa mục A này (ghi ngày, ai làm, còn gì), t
 - `du-lieu/chu-de-<mã>.json`: tên chủ đề, `nhom` (chủ đề nhỏ), video gốc. `du-lieu/noi-dung-<mã>.json`: nội dung trích xuất (đa số rỗng).
 - `du-lieu/moi.json`: tệp duy nhất phiên quét viết. GitHub (việc "Nhận nội dung mới") kiểm, gộp vào `cong-don.json` và `lich-su/<ngày>.json`, đưa lên web trong vài phút.
 - `du-lieu/thu-thap/<ngày>.json`: ứng viên công khai GitHub gom lúc 4:17 sáng (Google Trends, Google News, YouTube theo chủ đề, bảng nóng Trung Quốc). Video ở đây `kiemLoi: "chưa"`: phải tự kiểm lời nói.
-- `bia/<mã>.webp`: ảnh bìa. `kiem-trung.js` (kiểm trùng, chỉ đọc), `kiem-moi.js` (kiểm `moi.json`), `kho-x.js` (gom bài X 50 ngày), `NHAT-KY.md` (nhật ký thay đổi).
+- `bia/<mã>.webp`: ảnh bìa. `kiem-trung.js` (kiểm trùng, chỉ đọc), `kiem-moi.js` (kiểm `moi.json`), `kho-x.js` (gom bài X 50 ngày), `dem.js` (đếm nhanh, chỉ đọc; lưu số đếm vào thư mục tạm của máy, không tạo tệp trong kho), `NHAT-KY.md` (nhật ký thay đổi).
 
 ## D. 15 chủ đề và mã
 | # | chuDe | Tên | nhom |
@@ -74,7 +74,7 @@ Thêm chủ đề mới sau này: làm như PR thêm 9–15 (mục chủ đề t
    git checkout -B claude/antigravity origin/main
    git log --oneline -15 origin/main
    ```
-   Đọc `NHAT-KY.md` và mục A. Có thay đổi chưa lưu ngoài `du-lieu/moi.json` thì dừng, hỏi chủ trang. Ghi lại số mục hiện có (luật B2).
+   Đọc `NHAT-KY.md` và mục A. Có thay đổi chưa lưu ngoài `du-lieu/moi.json` thì dừng, hỏi chủ trang. Chạy `node dem.js --luu` (luật B2): nó cũng cho biết chủ đề nào thiếu video, X còn thiếu bao nhiêu bài, ảnh bìa nào cần bù.
 2. Chọn chủ đề: chủ đề đang ít video trong 7 ngày (xem `du-lieu/lich-su/` ngày mới nhất, phần `top`) làm trước. Lúc này là 7 chủ đề mới.
 3. Lấy ứng viên: YouTube từ tệp `du-lieu/thu-thap/` mới nhất (đã có lượt xem, ngày) hoặc tìm YouTube lọc "Tuần này"; Douyin, Xiaohongshu tìm bằng tiếng Trung (từ khóa trong `tuKhoa` của `chu-de-<mã>.json`).
 4. **Trước khi mở trang video nào:** `node kiem-trung.js <mã1> <mã2> ...`, bỏ mã đã có.
@@ -103,7 +103,7 @@ Thêm chủ đề mới sau này: làm như PR thêm 9–15 (mục chủ đề t
    git push -f origin claude/antigravity
    ```
    `git status` chỉ được có `moi.json` và ảnh mới trong `bia/`.
-10. Sau 3–5 phút: `git fetch origin main`, xem `git show origin/main:du-lieu/lich-su/<ngày>.json` có `cap` vừa rồi trong `lan`, đếm lại số mục (không số nào giảm). Hỏng thì xem tab Actions, việc "Nhận nội dung mới".
+10. Sau 3–5 phút: `git fetch origin main`, xem `git show origin/main:du-lieu/lich-su/<ngày>.json` có `cap` vừa rồi trong `lan`, `git pull` rồi chạy `node dem.js --so` (không số nào giảm). Hỏng thì xem tab Actions, việc "Nhận nội dung mới".
 11. Lưu dự phòng lên Drive của chủ trang (thư mục chủ trang đưa trong câu lệnh mở đầu, không ghi link vào kho): tệp `du-lieu/lich-su/<ngày>.json` thành `trend-on-lap-YYYY-MM-DD-HHMM.json`; nếu có quét X thì `node kho-x.js > x-luu-tru.json` thành `x-luu-tru-50-ngay-YYYY-MM-DD-HHMM.json`. Chỉ tạo tệp mới, không sửa, không xóa tệp cũ.
 
 **Mức tối thiểu mỗi ngày** (chủ trang đặt 30/12/2026): X ít nhất 10 bài trong 24 giờ, 20 trong 3 ngày, 30 trong 7 ngày (tính cả bài cũ còn giữ). Douyin và X: mỗi ngày thêm ít nhất 10 video mới có lời nói. Thiếu thì vẫn đẩy phần có, báo thiếu bao nhiêu và vì sao.
@@ -112,8 +112,7 @@ Thêm chủ đề mới sau này: làm như PR thêm 9–15 (mục chủ đề t
 
 ## F. Ảnh bìa
 - Mỗi video mới: lưu ảnh bìa thành `bia/<mã>.webp`, dưới 150 KB, và thêm `"bia": {"<mã>": 1}` (1 ảnh dọc, 2 ảnh ngang) vào `moi.json`. GitHub chép ảnh chưa có, không đè ảnh cũ.
-- Bù ảnh cũ: liệt kê video chưa có ảnh bằng
-  `node -e "const c=require('./du-lieu/cong-don.json'),fs=require('fs');for(const v of c.video)if(v.nguon!=='youtube'&&!fs.existsSync('bia/'+v.id+'.webp'))console.log(v.nguon,v.id)"`
+- Bù ảnh cũ: chỉ bù video còn đăng trong 7 ngày (chủ trang chốt 31/12/2026); video cũ hơn bỏ qua. Liệt kê bằng `node dem.js --thieu-bia` (in nền tảng, mã, ngày đăng, tên gốc)
   rồi mở trang của từng mục (Xiaohongshu `https://www.xiaohongshu.com/explore/<id>`, Douyin `https://www.douyin.com/jingxuan?modal_id=<id>`), chụp đúng khung ảnh bìa, đổi sang webp. Đi chậm theo luật B4; mỗi lượt bù một ít (ví dụ 20–30 ảnh). Lượt chỉ bù ảnh vẫn cần `cap` và có thể để `video` rỗng hoặc bỏ.
 - YouTube không cần: trang tự lấy ảnh từ YouTube.
 - Không có ảnh bìa thì vẫn ghi video và quét tiếp.
