@@ -9,7 +9,7 @@ Kho này có nhiều nơi cùng sửa: Claude Duet (trên mây), Claude Code tr�
 ## Dữ liệu: chỉ ghi thêm
 - Dữ liệu mới chỉ ghi vào `du-lieu/moi.json`, đẩy lên nhánh `claude/noi-dung-moi` (Antigravity: `claude/antigravity`). GitHub tự gộp vào trang.
 - Không sửa, không xóa `du-lieu/cong-don.json`, `du-lieu/lich-su/`, `du-lieu/thu-thap/`, `bia/` có sẵn. Không ghi đè, không xóa dữ liệu cũ.
-- Đếm số mục trước và sau mỗi lần đẩy (video, bài X, Instagram, Threads, Facebook, tin, ảnh bìa trong `cong-don.json` và tệp lịch sử ngày). Số sau không được nhỏ hơn số trước.
+- Đếm số mục trước và sau mỗi lần đẩy (video, bài X, Instagram, Threads, Facebook, tin, ảnh bìa trong `cong-don.json` và tệp lịch sử ngày): `node dem.js --luu` trước, `node dem.js --so` sau. Số sau không được nhỏ hơn số trước.
 - Chạy `node kiem-trung.js` và `node kiem-moi.js` tới khi "Đạt" rồi mới đẩy. Không bịa số liệu (không biết thì `null`).
 
 ## Mã nguồn

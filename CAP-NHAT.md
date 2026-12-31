@@ -118,12 +118,12 @@ Mỗi tệp ngày khoảng 30 đến 90 KB, GitHub giữ được nhiều năm (
 Rút từ lượt 30/12/2026. Mục tiêu: ít trang, ít chữ phải đọc, video nào lên trang cũng đã kiểm có lời nói.
 
 **Thứ tự một lượt** (mỗi bước xong mới sang bước sau):
-0. Đọc `CLAUDE.md`, `git log --oneline -15 origin/main` và `NHAT-KY.md` (bản desktop có thể vừa sửa). Đếm số mục hiện có (video, bài X, Instagram, Threads, Facebook, tin, ảnh bìa trong `cong-don.json` và tệp lịch sử hôm nay) để so sau khi đẩy.
+0. Đọc `CLAUDE.md`, `git log --oneline -15 origin/main` và `NHAT-KY.md` (bản desktop có thể vừa sửa). Chạy `node dem.js --luu`: in số mục (video, bài X, Instagram, Threads, Facebook, tin, ảnh bìa, ngày lịch sử), chủ đề thiếu video, mức tối thiểu X, ảnh bìa còn thiếu, và lưu số đếm vào thư mục tạm của máy (không nằm trong kho) để so sau khi đẩy.
 1. `git fetch` rồi dựng nhánh từ `origin/main`. Đọc `du-lieu/chu-de.json`, tệp `thu-thap` mới nhất và `lich-su` mới nhất (chủ đề nào thiếu video 7 ngày thì quét trước).
-2. Nếu lượt 6:44 các sáng trước không đẩy được (lịch sử ngày đó không có `lan` buổi sáng): dựng lại `tin` và `gg` của từng ngày từ `du-lieu/thu-thap/YYYY-MM-DD.json`, mỗi ngày một `moi.json` với `cap` của ngày đó, đẩy lần lượt (đợi việc "Nhận nội dung mới" xong mới đẩy ngày sau, vì việc chờ mới hơn sẽ thay việc chờ cũ). Không cần tải tệp trên Drive: chúng dựng từ cùng nguồn. Chỉ lấy tin có `baoDem`, bỏ tin chủ điểm lạc đề và trang xem lậu.
+2. **Tin buổi sáng làm trước tiên** (chủ trang chốt 31/12/2026): lượt 6:44 không đẩy được lên kho, nên mỗi lượt bấm "Quét có đăng nhập" (lời nhắc 7 giờ) mở đầu bằng việc này. `node dem.js` báo "Hôm nay chưa có lần quét nào" (hoặc lịch sử hôm nay không có `lan` buổi sáng) thì dựng `tin` và `gg` hôm nay từ `du-lieu/thu-thap/<hôm nay>.json`, `cap` là giờ quét lúc đó, đẩy riêng một lần và đợi việc "Nhận nội dung mới" xong rồi mới quét video. Ngày trước cũng thiếu thì dựng lại `tin` và `gg` của từng ngày từ `du-lieu/thu-thap/YYYY-MM-DD.json`, mỗi ngày một `moi.json` với `cap` của ngày đó, đẩy lần lượt (đợi việc "Nhận nội dung mới" xong mới đẩy ngày sau, vì việc chờ mới hơn sẽ thay việc chờ cũ). Không cần tải tệp trên Drive: chúng dựng từ cùng nguồn. Chỉ lấy tin có `baoDem`, bỏ tin chủ điểm lạc đề và trang xem lậu.
 3. Quét video theo ngân sách dưới đây. **Trước khi mở trang video nào, chạy `node kiem-trung.js <các mã>`** và bỏ mã đã có.
 4. Viết `moi.json` bằng một đoạn mã nhỏ (không gõ tay JSON), chạy `node kiem-trung.js` và `node kiem-moi.js` tới khi "Đạt", đẩy lên `claude/noi-dung-moi` (được `push -f`, nhánh này chỉ chứa `moi.json`).
-5. Kiểm `git show origin/main:du-lieu/lich-su/<ngày>.json` có `cap` vừa rồi trong `lan`, đếm lại số mục (không số nào được giảm), rồi chép tệp ngày đó lên Drive.
+5. Kiểm `git show origin/main:du-lieu/lich-su/<ngày>.json` có `cap` vừa rồi trong `lan`, `git pull` rồi chạy `node dem.js --so` (báo lỗi nếu số nào giảm), rồi chép tệp ngày đó lên Drive.
 6. Chạy `node kho-x.js > x-luu-tru.json` và chép lên Drive (xem "Bài X: giữ 50 ngày").
 7. Ghi vào báo cáo: số mục mỗi nền tảng, mức tối thiểu nào chưa đạt và vì sao, và mục "Cải tiến liên tục".
 
@@ -135,7 +135,7 @@ Rút từ lượt 30/12/2026. Mục tiêu: ít trang, ít chữ phải đọc, v
 
 **Ảnh bìa (thumbnail)**
 - Ảnh bìa Douyin, Xiaohongshu, TikTok không lấy được qua link (trang chặn). Cách làm: trên trang danh sách tìm kiếm, chụp ảnh đúng khung bìa (`take_screenshot` với `target=<ref khung bìa>`), đổi sang `bia/<mã>.webp` (dưới 150 KB) và thêm `"bia": {"<mã>": 2}` vào `moi.json` (1 là ảnh dọc, 2 là ảnh ngang). GitHub chép ảnh mới, không ghi đè ảnh có sẵn.
-- Mỗi lượt quét: gặp mục cũ chưa có ảnh bìa (`du-lieu/cong-don.json` không có trong `bia`) thì chụp thêm, ghi thêm.
+- Bù ảnh bìa cũ: chỉ bù video còn đăng trong 7 ngày (chủ trang chốt 31/12/2026), vì trang chủ yếu hiện video 7 ngày. Danh sách: `node dem.js --thieu-bia`. Video cũ hơn chưa có ảnh thì bỏ qua, không mất lượt tìm cho chúng.
 - Không có ảnh bìa thì vẫn ghi mục đó và quét tiếp, không dừng.
 
 **Bài X: giữ 50 ngày** (chủ trang chốt 30/12/2026)
@@ -172,7 +172,7 @@ Rút từ lượt 30/12/2026. Mục tiêu: ít trang, ít chữ phải đọc, v
 - Trang tìm của rednote mặc định trộn bài ảnh cũ, chưa tìm ra cách lọc video trong tuần và cách kiểm lời nói gọn: lượt trên mây bỏ qua Xiaohongshu cho tới khi có cách, để Antigravity trên máy chủ trang quét.
 
 ## Lượt chạy tự động mỗi sáng
-Ghi chú 31/12/2026: từ 28/12 lượt 6:44 không đẩy được lên kho vì phiên lịch chạy không có quyền vào kho, chỉ chép được bản sao lên Drive. Phiên Claude Duet kế tiếp có quyền vào kho thì dựng lại tin và Google Trends của các sáng thiếu theo bước 2 của "Quét nhanh".
+Ghi chú 31/12/2026: từ 28/12 lượt 6:44 không đẩy được lên kho vì phiên lịch chạy không có quyền vào kho, chỉ chép được bản sao lên Drive. Lượt bấm "Quét có đăng nhập" lúc 7 giờ đẩy tin và Google Trends sáng đó trước tiên (bước 2 của "Quét nhanh"); phiên Claude Duet nào có quyền vào kho mà thấy sáng nay còn thiếu cũng làm như vậy.
 
 Làm như trên, chỉ với nguồn công khai, bắt đầu từ tệp `du-lieu/thu-thap/` mới nhất (xem mục Ứng viên thu thập sẵn), rồi thêm:
 1. Sau khi đẩy nhánh, chờ vài phút rồi chạy `git fetch origin main` và kiểm `git show origin/main:du-lieu/lich-su/YYYY-MM-DD.json` (ngày giờ Việt Nam của `cap`) có lần quét vừa rồi trong `lan`.
