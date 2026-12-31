@@ -5,10 +5,10 @@ Hướng dẫn này do chủ trang viết cho Claude Duet và các phiên Claude
 Mọi phiên (mây, desktop, Antigravity) đọc `CLAUDE.md` và `NHAT-KY.md` trước. Quét bằng Antigravity trên máy tính của chủ trang: làm theo `GIAO-THUC-ANTIGRAVITY.md` (dùng chung các giới hạn dưới đây).
 
 ## Giới hạn
-- Chỉ sửa một tệp: `du-lieu/moi.json`. Không sửa tệp nào khác, trang tự gộp tệp này vào dữ liệu cũ.
+- Chỉ sửa một tệp: `du-lieu/moi.json` (kèm ảnh bìa mới trong `bia/`, xem mục Ảnh bìa). Không sửa tệp nào khác, trang tự gộp tệp này vào dữ liệu cũ.
 - Không sửa, không xóa `du-lieu/cong-don.json`, thư mục `du-lieu/lich-su/` và thư mục `du-lieu/thu-thap/`. GitHub tự ghi thêm vào đó mỗi lần nhận `moi.json` (xem mục Lưu trữ).
 - YouTube, Google News, Google Trends: dùng bản công khai.
-- Douyin, Xiaohongshu, TikTok, X: chỉ dùng khi chủ trang đã tự đăng nhập trong trình duyệt của Claude Duet. Chưa đăng nhập thì bỏ qua nguồn đó và báo lại, không tự đăng nhập, không hỏi mật khẩu trong chat.
+- Douyin, Xiaohongshu, TikTok, X, Instagram, Threads, Facebook: chỉ dùng khi chủ trang đã tự đăng nhập trong trình duyệt đang dùng (trình duyệt của Claude Duet, hoặc trình duyệt trên máy chủ trang khi chạy Antigravity). Trình duyệt trên mây của Claude Duet chưa đăng nhập Instagram, Threads, Facebook (Instagram từng hỏi captcha liên tục), nên ba mạng này để Antigravity quét. Chưa đăng nhập thì bỏ qua nguồn đó và báo lại, không tự đăng nhập, không hỏi mật khẩu trong chat.
 - Lượt chạy tự động (lịch 7 giờ sáng, không có ai ngồi đó): bỏ hẳn Douyin, Xiaohongshu, TikTok bản đăng nhập và X, chỉ dùng nguồn công khai. Các nguồn đăng nhập chỉ dùng khi chủ trang tự nhờ cập nhật trong lúc đang trò chuyện.
 - Khi dùng tài khoản của chủ trang: chỉ xem và tìm. Không thích, bình luận, theo dõi, lưu, nhắn tin, không đổi cài đặt, không đọc thông báo hay tin nhắn. Mỗi lần mở một trang, nghỉ vài giây giữa hai trang, nhiều nhất 6 trang tìm kiếm mỗi nền tảng, mỗi nền tảng một lần một ngày.
 - Gặp captcha, cảnh báo hoặc yêu cầu xác minh: dừng nền tảng đó ngay, báo chủ trang, không tìm cách vượt qua.
@@ -36,6 +36,7 @@ GitHub chạy `thu-thap.py` (việc "Thu thập nguồn công khai") trên máy 
    - Kiểm có tiếng nói bằng phụ đề hoặc bản chép lời của video. Không có thì nghe âm thanh nếu máy đang chạy có công cụ chép lời. Không kiểm được thì bỏ.
    - Tránh ảnh bìa có lời bịa hoặc chữ tục.
 4. **Bài nổi trên X** (`xhot`), chỉ khi X đã đăng nhập: 10 đến 20 bài nhiều lượt thích nhất tuần, cùng 3 nhóm với tin. Tóm ý bằng tiếng Việt, ghi đúng là lời người đăng.
+5. **Bài nổi trên Instagram, Threads, Facebook** (`ighot`, `thhot`, `fbhot`, thêm 30/12/2026, PR #15), chỉ khi mạng đó đã đăng nhập: bài nhiều lượt thích trong 7 ngày, thế giới (`qt`) và Việt Nam (`vn`), mỗi mạng ít nhất 3 bài mỗi lượt. Cộng dồn và giữ 7 ngày như X. Tóm ý bằng tiếng Việt, ghi đúng là lời người đăng.
 
 ## Chủ đề và nhóm
 | chuDe | nhom |
@@ -56,6 +57,7 @@ GitHub chạy `thu-thap.py` (việc "Thu thập nguồn công khai") trên máy 
 | `sang-tao-phat-minh` | `sanpham` sản phẩm · `phatminh` phát minh · `nghethuat` tác phẩm nghệ thuật · `bieutuong` biểu tượng văn hóa |
 | `chinh-phuc-gioi-han` | `vutru` khám phá vũ trụ · `everest` chinh phục Everest · `daybien` thám hiểm đáy biển · `sinhton` sinh tồn phi thường · `kyluc` kỷ lục · `thanhtuu` thành tựu tưởng chừng bất khả thi |
 | tin (`tin`) và X (`xhot`) | `thue` · `chien` · `cn` |
+| Instagram, Threads, Facebook (`ighot`, `thhot`, `fbhot`) | `cn` công nghệ, AI · `thue` kinh tế, tiền bạc · `chien` chiến tranh, thời sự · `tamly` tâm lý, đời sống · `khoahoc` khoa học, sức khỏe · `giaitri` giải trí, văn hóa (đọc từ `nhomMxh` trong `du-lieu/chu-de-tin-hot.json`) |
 
 Thứ tự trên trang theo đúng danh sách của chủ trang: Kinh tế học, Kinh doanh, Tâm lý học, Xã hội học, Khoa học & Công nghệ, Lịch sử & Địa chính trị, Triết học & Tư duy, Góc khuất thế giới, rồi (thêm 30/12/2026) Sức khỏe & Y học, Du lịch & Khám phá, Địa lý & Thiên nhiên, Kiến trúc & Công trình biểu tượng, Siêu dự án & Kỳ tích kỹ thuật, Hành trình sáng tạo & Phát minh vĩ đại, Chinh phục giới hạn con người. Cách phân biệt chủ đề dễ lẫn: `GIAO-THUC-ANTIGRAVITY.md` mục D.
 
@@ -80,11 +82,19 @@ Một video chỉ thuộc một chủ đề. AI, robot, khoa học đời thư�
     { "id": "mã số của bài", "kenh": "tên tài khoản, không có @", "dang": "2026-12-27", "nhom": "cn", "thich": 55000, "dl": 11000, "tl": 3000,
       "ten": "Ý chính bằng tiếng Việt", "ava": "https://pbs.twimg.com/...", "anh": "https://pbs.twimg.com/..." }
   ],
+  "ighot": [
+    { "id": "mã trong link /p/<mã> hoặc /reel/<mã>", "kenh": "tên tài khoản, không có @", "dang": "2026-12-29", "nhom": "giaitri", "vung": "vn",
+      "loai": "reel", "thich": 164000, "bl": 749, "xem": null, "ten": "Ý chính bằng tiếng Việt" }
+  ],
+  "thhot": [ { "id": "mã trong link /post/<mã>", "kenh": "...", "dang": "2026-12-29", "nhom": "tamly", "vung": "qt", "thich": 4000, "ten": "..." } ],
+  "fbhot": [ { "id": "mã bài (ví dụ pfbid...)", "url": "https://www.facebook.com/...", "kenh": "Tên trang", "dang": "2026-12-29", "nhom": "giaitri",
+      "vung": "qt", "loai": "anh", "thich": 44200, "bl": 1482, "dl": 369, "ten": "..." } ],
   "gg": { "VN": [["Tên hiển thị", "50.000+", "từ khóa liên quan", "từ khóa gốc"]], "US": [["...", "...", "...", "..."]] }
 }
 ```
 - `nguon` là `youtube`, `douyin`, `tiktok` hoặc `xhs`. `id` là mã trong link video.
 - `cap`: giờ cập nhật, giờ Việt Nam. `vung`: `tq` Trung Quốc, `qt` thế giới, `vn` Việt Nam. Mọi chữ hiển thị viết tiếng Việt.
+- `ighot`, `thhot`, `fbhot`: `vung` chỉ `qt` hoặc `vn`; `loai` là `reel`, `anh`, `bai`, `video` hoặc bỏ; `bl` (bình luận), `xem`, `dl` (chia sẻ) là số hoặc `null`; `fbhot` bắt buộc có `url` link `https://www.facebook.com/...`. Không ghi link ảnh của Meta (hết hạn nhanh). Mỗi mạng ít nhất 3 bài, cộng dồn và giữ 7 ngày như X.
 - `tin`, `gg` và `xhot` là danh sách mới nhất, thay danh sách đang hiện ở mục Tin hot, X, Google Trends. Cần ít nhất 10 tin, 5 bài X, 5 dòng Google Trends mỗi nước. Danh sách cũ không mất: nó vẫn nằm trong lịch sử ngày cũ. Phần nào không làm thì bỏ hẳn khỏi tệp, trang giữ bản gần nhất.
 - `video` chỉ cần các video quét được lần này (video mới, hoặc video cũ có số liệu mới). Video các lần trước đã nằm trong kho cộng dồn, bỏ ra khỏi `moi.json` cũng không mất. Cùng `id` thì số liệu mới thay số cũ.
 
@@ -101,14 +111,14 @@ Mỗi tệp ngày khoảng 30 đến 90 KB, GitHub giữ được nhiều năm (
 ## Đưa lên web
 1. Claude Duet: tìm và viết nội dung xong thì mở một phiên Claude Code trên đám mây với kho `andrewjameszipd01-coder/bang-xu-huong`, đưa nội dung cho phiên đó ghi tệp.
 2. Phiên Claude Code: ghi `du-lieu/moi.json`, chạy `node kiem-moi.js`, sửa tới khi hiện `Đạt`.
-3. Commit và đẩy lên nhánh `claude/...` của phiên. Không cần mở pull request. GitHub tự kiểm rồi đưa lên web trong vài phút.
+3. Commit và đẩy lên nhánh `claude/noi-dung-moi` (Antigravity: `claude/antigravity`; việc "Nhận nội dung mới" nhận mọi nhánh `claude/...` có đổi `moi.json`). Không cần mở pull request. GitHub tự kiểm rồi đưa lên web trong vài phút.
 4. Báo chủ trang ngắn gọn bằng tiếng Việt: thêm mấy video, mấy tin, nguồn nào không lấy được.
 
 ## Quét nhanh trên trình duyệt đám mây (nút "Quét có đăng nhập")
 Rút từ lượt 30/12/2026. Mục tiêu: ít trang, ít chữ phải đọc, video nào lên trang cũng đã kiểm có lời nói.
 
 **Thứ tự một lượt** (mỗi bước xong mới sang bước sau):
-0. Đọc `CLAUDE.md`, `git log --oneline -15 origin/main` và `NHAT-KY.md` (bản desktop có thể vừa sửa). Đếm số mục hiện có (video, bài X, tin, ảnh bìa trong `cong-don.json` và tệp lịch sử hôm nay) để so sau khi đẩy.
+0. Đọc `CLAUDE.md`, `git log --oneline -15 origin/main` và `NHAT-KY.md` (bản desktop có thể vừa sửa). Đếm số mục hiện có (video, bài X, Instagram, Threads, Facebook, tin, ảnh bìa trong `cong-don.json` và tệp lịch sử hôm nay) để so sau khi đẩy.
 1. `git fetch` rồi dựng nhánh từ `origin/main`. Đọc `du-lieu/chu-de.json`, tệp `thu-thap` mới nhất và `lich-su` mới nhất (chủ đề nào thiếu video 7 ngày thì quét trước).
 2. Nếu lượt 6:44 các sáng trước không đẩy được (lịch sử ngày đó không có `lan` buổi sáng): dựng lại `tin` và `gg` của từng ngày từ `du-lieu/thu-thap/YYYY-MM-DD.json`, mỗi ngày một `moi.json` với `cap` của ngày đó, đẩy lần lượt (đợi việc "Nhận nội dung mới" xong mới đẩy ngày sau, vì việc chờ mới hơn sẽ thay việc chờ cũ). Không cần tải tệp trên Drive: chúng dựng từ cùng nguồn. Chỉ lấy tin có `baoDem`, bỏ tin chủ điểm lạc đề và trang xem lậu.
 3. Quét video theo ngân sách dưới đây. **Trước khi mở trang video nào, chạy `node kiem-trung.js <các mã>`** và bỏ mã đã có.
@@ -162,6 +172,8 @@ Rút từ lượt 30/12/2026. Mục tiêu: ít trang, ít chữ phải đọc, v
 - Trang tìm của rednote mặc định trộn bài ảnh cũ, chưa tìm ra cách lọc video trong tuần và cách kiểm lời nói gọn: lượt trên mây bỏ qua Xiaohongshu cho tới khi có cách, để Antigravity trên máy chủ trang quét.
 
 ## Lượt chạy tự động mỗi sáng
+Ghi chú 31/12/2026: từ 28/12 lượt 6:44 không đẩy được lên kho vì phiên lịch chạy không có quyền vào kho, chỉ chép được bản sao lên Drive. Phiên Claude Duet kế tiếp có quyền vào kho thì dựng lại tin và Google Trends của các sáng thiếu theo bước 2 của "Quét nhanh".
+
 Làm như trên, chỉ với nguồn công khai, bắt đầu từ tệp `du-lieu/thu-thap/` mới nhất (xem mục Ứng viên thu thập sẵn), rồi thêm:
 1. Sau khi đẩy nhánh, chờ vài phút rồi chạy `git fetch origin main` và kiểm `git show origin/main:du-lieu/lich-su/YYYY-MM-DD.json` (ngày giờ Việt Nam của `cap`) có lần quét vừa rồi trong `lan`.
 2. Chép tệp ngày đó lên thư mục Google Drive của chủ trang, làm kho dữ liệu dự phòng. Link thư mục nằm trong lời dặn của lịch chạy, không ghi ở đây vì kho này công khai. Mỗi lần chạy tạo một tệp mới tên `trend-on-lap-YYYY-MM-DD-HHmm.json`. Không sửa, không xóa tệp nào đã có trong thư mục đó. Với công cụ Google Drive của Claude Duet: đặt tệp trong thư mục nhà của máy (ví dụ `/home/user/...`, không phải `/mnt/project-files`) rồi tải lên theo tham chiếu `sha256:<mã>:<đường dẫn>`, kiểu `application/json`, không đổi sang dạng Google.

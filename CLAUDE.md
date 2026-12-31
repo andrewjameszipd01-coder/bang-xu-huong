@@ -9,11 +9,11 @@ Kho này có nhiều nơi cùng sửa: Claude Duet (trên mây), Claude Code tr�
 ## Dữ liệu: chỉ ghi thêm
 - Dữ liệu mới chỉ ghi vào `du-lieu/moi.json`, đẩy lên nhánh `claude/noi-dung-moi` (Antigravity: `claude/antigravity`). GitHub tự gộp vào trang.
 - Không sửa, không xóa `du-lieu/cong-don.json`, `du-lieu/lich-su/`, `du-lieu/thu-thap/`, `bia/` có sẵn. Không ghi đè, không xóa dữ liệu cũ.
-- Đếm số mục trước và sau mỗi lần đẩy (video, bài X, tin, ảnh bìa trong `cong-don.json` và tệp lịch sử ngày). Số sau không được nhỏ hơn số trước.
+- Đếm số mục trước và sau mỗi lần đẩy (video, bài X, Instagram, Threads, Facebook, tin, ảnh bìa trong `cong-don.json` và tệp lịch sử ngày). Số sau không được nhỏ hơn số trước.
 - Chạy `node kiem-trung.js` và `node kiem-moi.js` tới khi "Đạt" rồi mới đẩy. Không bịa số liệu (không biết thì `null`).
 
 ## Mã nguồn
-- Sửa mã trên nhánh `claude/<việc>` riêng, mở pull request. Không đẩy thẳng lên `main`.
+- Sửa mã trên nhánh `claude/<việc>` riêng, mở pull request. Không đẩy thẳng lên `main`. Chủ trang đã cho phép gộp pull request đổi mã hoặc luật trang mà chủ trang yêu cầu, sau khi sửa xong; đổi quy trình chưa được yêu cầu thì để chủ trang chọn.
 - Mỗi thay đổi quy trình hoặc mã: ghi một dòng vào `NHAT-KY.md` (ngày, nơi sửa, đổi gì, PR số mấy).
 
 ## Quét

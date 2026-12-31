@@ -5,17 +5,19 @@ Antigravity chạy trên máy của chủ trang, dùng trình duyệt chủ tran
 Trang: https://andrewjameszipd01-coder.github.io/bang-xu-huong/ · Kho: https://github.com/andrewjameszipd01-coder/bang-xu-huong
 
 ## A. Việc đang dở (đọc trước, cập nhật mục này khi xong một phần)
-Cập nhật 30/12/2026 11:40 (Antigravity):
-1. **Xong (30/12, Claude Duet):** thêm 7 chủ đề lớn 9–15 và chủ đề nhỏ (bảng ở mục D) vào `du-lieu/chu-de.json`, tạo `du-lieu/chu-de-<mã>.json` và `noi-dung-<mã>.json` rỗng, biểu tượng ở thanh bên, câu tìm YouTube cho 7 chủ đề trong `thu-thap.py` (từ sáng 31/12 tệp `du-lieu/thu-thap/` có ứng viên cho cả 15 chủ đề).
-2. **Đang hoàn tất (30/12, Antigravity):** cả **7/7 chủ đề mới** đã có video có lời nói (tổng thêm hôm nay **77 video mới**: 47 YouTube + 18 Douyin + 6 TikTok + 6 Xiaohongshu; `cong-don.json` tăng 261 → 338 video, `bia` 5 → 44, đã sao lưu Drive): `suc-khoe-y-hoc` **14**, `dia-ly-thien-nhien` **17**, `kien-truc-cong-trinh` **14**, `sieu-du-an` **11**, `chinh-phuc-gioi-han` **10** (5 TikTok, 5 XHS), `du-lich-kham-pha` **8** (thiếu 2), `sang-tao-phat-minh` **3** (thiếu 7). Xem số hiện có: `node -e "const c=require('./du-lieu/cong-don.json');const m={};for(const v of c.video)m[v.chuDe]=(m[v.chuDe]||0)+1;console.log(m)"`.
-3. **Đang làm dở (30/12, Antigravity):** đã bù **xong 100% ảnh bìa thiếu của TikTok (4/4) và Douyin (5/5)** (tổng thêm 39 ảnh `.webp` mới gồm 30 ảnh video mới + 9 ảnh bù cũ; thiếu ảnh bìa không bao giờ chặn cập nhật dữ liệu). **Còn lại duy nhất 115 video Xiaohongshu cũ:** thử mở link trần `/explore/<id>` không có tham số xác thực phiên bị RedNote trả `/404` (`error_code=300031`), nên chỉ bù được bằng cách tìm theo tên gốc `goc` trên `rednote.com` (chậm theo hạn mức 6 trang tìm/ngày) trong khi mọi video XHS mới chụp ảnh bìa ngay lúc quét để không phát sinh thêm.
-4. **Đã sẵn sàng trên web (30/12, Antigravity):** nhánh PR này sửa `app.js` để luôn hiện bộ lọc `Nền tảng` & `Vùng` khi chủ đề có video, đồng thời bật lại mục `Instagram` (`ighot`), `Threads` (`thhot`) và thêm `Facebook` (`fbhot`) cộng dồn 7 ngày giống X (không đụng `AGENTS.md`, `CLAUDE.md`, `CAP-NHAT.md`).
+Cập nhật 31/12/2026 12:30 (Claude Duet, đối chiếu kho với báo cáo 30/12 11:40 của Antigravity):
+1. **Xong (30/12, Claude Duet):** thêm 7 chủ đề lớn 9–15 và chủ đề nhỏ (bảng ở mục D) vào `du-lieu/chu-de.json`, tệp `chu-de-<mã>.json`, `noi-dung-<mã>.json`, biểu tượng, câu tìm YouTube trong `thu-thap.py`. Đã kiểm: tệp `du-lieu/thu-thap/2026-12-31.json` có ứng viên YouTube cho đủ 15 chủ đề (mỗi chủ đề 40).
+2. **Còn thiếu (Antigravity làm tiếp):** 7 chủ đề mới hiện có trong `cong-don.json`: `suc-khoe-y-hoc` 14, `dia-ly-thien-nhien` 17, `kien-truc-cong-trinh` 14, `sieu-du-an` 11, `chinh-phuc-gioi-han` 10, **`du-lich-kham-pha` 8 (thiếu 2)**, **`sang-tao-phat-minh` 3 (thiếu 7)**. Tổng kho 338 video (YouTube 107, Douyin 110, Xiaohongshu 115, TikTok 6). Xem lại số: `node -e "const c=require('./du-lieu/cong-don.json');const m={};for(const v of c.video)m[v.chuDe]=(m[v.chuDe]||0)+1;console.log(m)"`.
+3. **Còn thiếu (Antigravity làm tiếp):** ảnh bìa TikTok và Douyin đã đủ. Còn **109 video Xiaohongshu cũ** chưa có ảnh bìa (lệnh liệt kê ở mục F). Link trần `/explore/<id>` bị RedNote trả `/404` (`error_code=300031`), nên chỉ bù được bằng cách tìm theo tên gốc `goc` trên `rednote.com` (tính vào hạn 6 trang tìm/ngày). Video XHS mới thì chụp ảnh bìa ngay lúc quét. Thiếu ảnh bìa không chặn cập nhật dữ liệu.
+4. **Xong (30/12, Antigravity):** PR #15 đã gộp vào `main` 30/12 14:52: bộ lọc `Nền tảng` & `Vùng` luôn hiện; mục `Instagram` (`ighot`), `Threads` (`thhot`), `Facebook` (`fbhot`) cộng dồn 7 ngày như X. Lượt 30/12 15:53 đã đưa lên trang 6 bài mỗi mạng và 24 bài X. Cách ghi ba mục này: `CAP-NHAT.md`, phần "Dạng tệp".
+5. **Mức tối thiểu X chưa đạt (31/12 sáng):** trong kho có 6 bài X trong 24 giờ (cần 10), 18 bài trong 3 ngày (cần 20), 29 bài trong 7 ngày (cần 30). Lượt quét có đăng nhập tiếp theo bù phần này.
+6. **Lượt 6:44 sáng của Claude Duet không đẩy được lên kho** (phiên lịch chạy không có quyền vào kho), chỉ chép được bản sao lên Drive. Phiên Claude Duet trong lúc trò chuyện dựng lại tin và Google Trends từ `du-lieu/thu-thap/` (đã làm cho 28, 29, 30 và 31/12). Antigravity không cần làm phần này.
 
 Khi làm xong một phần: sửa mục A này (ghi ngày, ai làm, còn gì), thêm một dòng vào `NHAT-KY.md`, đẩy theo mục H (sửa tài liệu là sửa mã, đi nhánh riêng + PR, không đi nhánh `claude/antigravity`).
 
 ## B. Luật cứng
 1. Dữ liệu **chỉ ghi thêm**: chỉ viết `du-lieu/moi.json` (và ảnh mới trong `bia/`). Không sửa, không xóa `du-lieu/cong-don.json`, `du-lieu/lich-su/`, `du-lieu/thu-thap/`, ảnh có sẵn trong `bia/`. Muốn bỏ gì khỏi trang thì hỏi chủ trang trước.
-2. Đếm số mục trước và sau mỗi lần đẩy (video, bài X, tin, ảnh bìa trong `cong-don.json` và tệp lịch sử hôm nay). Số sau không được nhỏ hơn.
+2. Đếm số mục trước và sau mỗi lần đẩy (video, bài X, Instagram, Threads, Facebook, tin, ảnh bìa trong `cong-don.json` và tệp lịch sử hôm nay). Số sau không được nhỏ hơn.
 3. Trên tài khoản của chủ trang **chỉ xem và tìm**: không thích, bình luận, theo dõi, lưu, chia sẻ, nhắn tin, đổi cài đặt, mở thông báo hay hộp thư.
 4. Đi chậm: nghỉ 5–15 giây giữa hai trang, nhiều nhất 6 trang tìm kiếm mỗi nền tảng mỗi ngày, không mở hàng loạt thẻ, không tải lại liên tục.
 5. Gặp captcha, cảnh báo, xác minh hay trang đăng nhập: dừng nền tảng đó, báo chủ trang. Không tự đăng nhập, không gõ mật khẩu hay mã.
@@ -81,6 +83,7 @@ Thêm chủ đề mới sau này: làm như PR thêm 9–15 (mục chủ đề t
    - Douyin: `https://www.douyin.com/search/<từ khóa>?type=video&publish_time=7&sort_type=1`; mở video bằng `https://www.douyin.com/jingxuan?modal_id=<mã>`. Số liệu cạnh nút nghe: thích, bình luận, lưu, chia sẻ. "x天前" tính ra `dang`.
    - YouTube: trang `watch?v=<mã>`, mở khung mô tả: có "Bản chép lời" = có lời nói; lấy ngày, lượt xem, lượt thích.
    - Xiaohongshu: tìm rồi lọc ghi chú video; `id` là 24 ký tự trong `/explore/<id>`, bỏ phần `?xsec_token=`. Đòi đăng nhập thì thử `rednote.com`, vẫn đòi thì bỏ.
+   - Instagram (`ighot`), Threads (`thhot`), Facebook (`fbhot`): bài nổi trong 7 ngày, mỗi mạng ít nhất 3 bài mỗi lượt (ít hơn thì trang giữ danh sách cũ). `nhom` theo `nhomMxh` trong `du-lieu/chu-de-tin-hot.json`, `vung` là `qt` hoặc `vn`. Không ghi link ảnh của Meta (hết hạn nhanh). Dạng tệp: `CAP-NHAT.md`.
    - X (`xhot`): `(from:Reuters OR from:AP OR from:BBCWorld OR from:business OR from:WSJ OR from:CNBC OR from:nytimes OR from:spectatorindex OR from:TheEconomist OR from:AJEnglish) min_faves:300 since:<hôm qua>` và một lượt `since:<7 ngày trước> until:<2 ngày trước> min_faves:1500`.
 7. Viết `du-lieu/moi.json` lại từ đầu bằng một đoạn mã nhỏ (không gõ tay JSON), dạng ở mục "Dạng tệp" của `CAP-NHAT.md`. Ví dụ một video:
    ```json
@@ -90,7 +93,7 @@ Thêm chủ đề mới sau này: làm như PR thêm 9–15 (mục chủ đề t
        "tomTat": "2 đến 4 câu tiếng Việt: video nói gì, vì sao đáng xem." } ],
      "bia": { "mã video": 1 } }
    ```
-   `cap` là giờ Việt Nam lúc quét, không ở tương lai. Phần không làm (tin, xhot, gg) thì bỏ hẳn khóa.
+   `cap` là giờ Việt Nam lúc quét, không ở tương lai. Phần không làm (tin, xhot, ighot, thhot, fbhot, gg) thì bỏ hẳn khóa.
 8. Kiểm: `node kiem-trung.js` tới khi "Không trùng", `node kiem-moi.js` tới khi dòng cuối "Đạt". Không sửa hai tệp này cho qua.
 9. Đẩy:
    ```
