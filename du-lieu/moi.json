@@ -1,467 +1,910 @@
 {
- "cap": "2026-12-31T06:50:00+07:00",
- "tin": [
-  {
-   "nhom": "thue",
-   "ten": "Giá dầu giảm vì tồn kho Mỹ tăng",
-   "tom": "WSJ và CNBC đưa tin giá dầu giảm hơn 2% do tồn kho dầu thô của Mỹ tăng. Rủi ro tấn công tàu ở Trung Đông vẫn được thị trường theo dõi, theo Bloomberg.",
-   "bao": [
-    31,
-    36,
-    40
-   ],
-   "moi": "2026-12-31",
-   "video": "",
-   "nguon": [
-    [
-     "WSJ",
-     "https://news.google.com/rss/articles/CBMimAFBVV95cUxQa19sQUhwdjdkc0RNTVlETnFNM2g2UUhrT1RfekpsSjVDSzNFQ3hCajRlTFM1MEQ5NGt5RkZJZko2LWQyNXdRbUM2MFhwMnV5S09lYnQ5YmJwQUg4NEdEY21PNWNNX3lVVkt3N3RqMW9GcjM2YVFmQzhFLWFlWlk0VDQ5bDFEZXlHUGY1UjFkQ0JIdXhTZUg4cQ?oc=5",
-     "2026-12-31"
-    ]
-   ]
-  },
-  {
-   "nhom": "thue",
-   "ten": "Biên bản họp Fed tháng 12 nghiêng về tăng lãi suất tiếp",
-   "tom": "Reuters cho biết biên bản cuộc họp tháng 12 của Fed cho thấy nhiều quan chức nghiêng về tăng lãi suất thêm và lo ngại lạm phát. Thị trường chứng khoán Mỹ giảm sau khi biên bản được công bố.",
-   "bao": [
-    21,
-    23,
-    29
-   ],
-   "moi": "2026-12-31",
-   "video": "",
-   "nguon": [
-    [
-     "Reuters",
-     "https://news.google.com/rss/articles/CBMitAFBVV95cUxNOEVIUWxKaG53UXROWGlEUllCOU5lZWZiX1JVbGFTZHVxN21rNGRUR0gxd0g3c3hHWEUtcmU3SWFEQi16VUNJNmJQSWFCSllxRFdrTmRRekhsd0xwRWM0THo2RUgwaTJzSVJwa2FyTWc0WC1kSTB5LTJpZEZQS19iR0I0TFE2Q1E1TTNUNTVCMlg0OE5VbV9iSkplY3dlczVqdVdOaGMwbUtYVjdhNHB4NHZGMlk?oc=5",
-     "2026-12-31"
-    ]
-   ]
-  },
-  {
-   "nhom": "thue",
-   "ten": "Dow mất gần 500 điểm, phiên giảm thứ ba liên tiếp",
-   "tom": "CNBC và MarketWatch đưa tin Dow Jones giảm gần 500 điểm, S&P 500 và Nasdaq cũng giảm. Các báo nêu lý do là cổ phiếu công nghệ yếu và biên bản Fed hé lộ khả năng tăng lãi suất.",
-   "bao": [
-    1,
-    2,
-    3
-   ],
-   "moi": "2026-12-31",
-   "video": "",
-   "nguon": [
-    [
-     "CNBC",
-     "https://news.google.com/rss/articles/CBMid0FVX3lxTE5wRFlpMDN5Q0ZJX250ODVUa3hIV0ZMTzNPMU1neGFVMXJrNG5WWVZ2ejBIN2I0cXBmbmpRTjhtc2JNQ18xNmxDbXkyRlk3VGRLbDk4MW0wdlVQcG9zazhCbFNTeUp1RFJPckZYcWE5NW1FSm52a2Zr0gF8QVVfeXFMTVpIREVQYXhDYlBYeU52dEZER2x2c0VvYjU4SkZnUDhUYVhrWVZmaHJDYUU4cmF6UWd4dVRSR0U5VHhNNmhLZXVuN0N0RkZydHpqb0xsSDJpa1MwMjF3UnkzenRmLWt3T01USlpIUkdIQTJieEJjMTlvcmdoVg?oc=5",
-     "2026-12-31"
-    ]
-   ]
-  },
-  {
-   "nhom": "thue",
-   "ten": "Gucci bị chỉ trích sau phát ngôn \"vắt sữa khách như bò\"",
-   "tom": "ABC News và The Guardian đưa tin lãnh đạo tập đoàn Kering bị chỉ trích vì nói khách chi tiêu lớn của Gucci bị \"vắt như bò\". CEO Kering đã xin lỗi, theo NBC4.",
-   "bao": [
-    20,
-    23,
-    26
-   ],
-   "moi": "2026-12-31",
-   "video": "",
-   "nguon": [
-    [
-     "ABC News - Breaking News, Latest News and Videos",
-     "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNM2FkczJFUXVSbjFSbVAtTEdzS3ExWFJZQ3pkRFdBSzBJZ0REWk1vbWNsRlRmME1yV2laVktmcEpUMlpqQjBpLVk0NzViOFBrMXgxS0FFRENxd09pOE5LRllMbTl6U2NmQVpidzBTQXJ3SlN5VVgwYUg2cmYyTkRXRldaR3AyOVVZbnpXbmdIb1ZnNGR6a1lXR3pzemh1bDFuaGRwcWZ0SzdDSFHSAbABQVVfeXFMTmtWVUpsQk9lQURFV3NyMTZCZGw0N0lXbTRJcWRnSjVlcXJxR0NCNXVWREVJdEk3d2FkM0FnalpSU2tLUjFEeHgwZlFZN2Y5N3FwYjFMLTFDb3FZSTR4R1M5RTJXLXVjeWZSb0VJaWZrcmlnbGRmbndiR1dhRUZqTWgwaTR0eFgtNjFNYm1VWlczTGRZN0ROU2ZIb1VZMGZ4eUdSMTF0SlJaRjkxQndEYUU?oc=5",
-     "2026-12-31"
-    ]
-   ]
-  },
-  {
-   "nhom": "thue",
-   "ten": "Hãng xe Canada hy vọng Trump hoãn tăng thuế lên 50% ngày 1/1",
-   "tom": "Các nhà sản xuất ô tô Canada nói họ \"lạc quan thận trọng\" rằng ông Trump sẽ chưa áp mức thuế 50% từ 1/1 như đã đe dọa. Quyết định cuối cùng chưa được công bố.",
-   "bao": [
-    6,
-    11,
-    11
-   ],
-   "moi": "2026-12-31",
-   "video": "",
-   "nguon": [
-    [
-     "Toronto Star",
-     "https://news.google.com/rss/articles/CBMilgJBVV95cUxPNjh2MnQ0N0JEazBtLWYwOGdVdXJJVkwxZmdicVVOSDlVQUozaVU4MlZtWnFVZDF0UDdGV0FVMGFnemdubUstcGxvejNyVUl1alYteGxsZGxFVU9sVERuVlZ2T1pWSUlmdmpWdkt6d3BaN2dQOHlycDB2Zl9RM3lMRC1HVWNfTXJheVZsTjdHLWRLR0NmUTFOZ0lLRFVIdWVyUGJfVi1TUFk4V0thamRqTGd0RWR4OGV0YmJpQlNjRi1DbVJ5MlFyZWJPX2gwXzZhWVhZei1STkJnVTJyWUFBeWpxMXV0Zmt3RXJwUjZCUkxha0dzOEp0N3NHS3pNU2U1aGJRQ0Z3YzNRNHplUFowREdBN3c3UQ?oc=5",
-     "2026-12-31"
-    ]
-   ]
-  },
-  {
-   "nhom": "thue",
-   "ten": "Thị trường 2026 nhìn lại: bom, trái phiếu và robot",
-   "tom": "Reuters và Financial Times tổng kết một năm thị trường với các cú sốc giá dầu, lo ngại về AI và đợt sụp đổ của tiền mã hóa.",
-   "bao": [
-    13,
-    13,
-    13
-   ],
-   "moi": "2026-12-31",
-   "video": "",
-   "nguon": [
-    [
-     "Reuters",
-     "https://news.google.com/rss/articles/CBMie0FVX3lxTE54Z0pIOVdzYjJmaVJvVWxDUmdvSjRBbDhkR0MzQ0Z0dnJnNlE5MW9NajhHYUNPOTJXaTl0YjhyU3NnbmNjd3JxRmkxTXJGRURVWXRYRUFrdEc2Y2pHa0x6aWFxdkJVem5XUHFkYkhLVV9CcjVNNVBmdEtEWQ?oc=5",
-     "2026-12-31"
-    ]
-   ]
-  },
-  {
-   "nhom": "thue",
-   "ten": "Nhìn lại hậu quả kéo dài của cuộc chiến thuế Mỹ – Trung",
-   "tom": "NPR điểm lại những tác động còn kéo dài của cuộc chiến thuế quan giữa chính quyền Trump và Trung Quốc lên doanh nghiệp và người tiêu dùng.",
-   "bao": [
-    2,
-    10,
-    10
-   ],
-   "moi": "2026-12-31",
-   "video": "",
-   "nguon": [
-    [
-     "NPR",
-     "https://news.google.com/rss/articles/CBMirgFBVV95cUxNUkwwYVNhM3RsWTFSLTNfR2Fxb0R4YTVlcGNLdXlCMGI0THQ0a2xIaWhHaWpRUW41SjQtXzF0YlJBQ1ZXZUFPZERCNVhTQUJySUFOeTg3QWk2WUR5OGdwczJ4eXF5Yl8zQ202VE4tVnNlTTdnRWM1M3NmMUoyVk11TDVLeERSWWJlUHZJU003Mzl0Z3phWnBrWTdBMWZWb0p6RE5JZElBRG10TnpkclE?oc=5",
-     "2026-12-31"
-    ]
-   ]
-  },
-  {
-   "nhom": "chien",
-   "ten": "Nga và Ukraine trao đổi tù binh lớn trước lệnh ngừng bắn dịp năm mới",
-   "tom": "NBC News và Reuters đưa tin Kyiv và Moscow trao đổi tù binh trong khi Nga vẫn tấn công Ukraine. DW cho biết lệnh ngừng bắn dịp năm mới đã bắt đầu; Axios nói ông Trump và ông Putin bàn các bước cuối của thỏa thuận.",
-   "bao": [
-    29,
-    36,
-    37
-   ],
-   "moi": "2026-12-31",
-   "video": "",
-   "nguon": [
-    [
-     "NBC News",
-     "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOaklHcnhjWFp5aXZBZkMzOC1ac3k1SS00RzZfT09vcTRQVm05cmdNdkk2ci1TUDBiMjcwTW9uR01DX2VHUGV3Qk9uRzZSYnRzSkZXN3lvN0Q4c0tMNnBjVWhocGVsOENIQTVRQVp0ZGF1TGtNcUpYVnN6VllyWjdveFMtSXZIQWcyb2JkdDZRenhlR09kMUZkWV91RTRBMGQ3YVJzMDJxWE96WlBuTVZmWGxrZzdfMFJSNi13?oc=5",
-     "2026-12-31"
-    ]
-   ]
-  },
-  {
-   "nhom": "chien",
-   "ten": "Nhà Trắng gửi thông báo về quyền chiến tranh liên quan Cuba lên Quốc hội",
-   "tom": "ABC News đưa tin Nhà Trắng đã gửi thông báo theo luật quyền chiến tranh cho Quốc hội về hành động quân sự liên quan Cuba.",
-   "bao": [
-    11,
-    26,
-    28
-   ],
-   "moi": "2026-12-31",
-   "video": "",
-   "nguon": [
-    [
-     "ABC News - Breaking News, Latest News and Videos",
-     "https://news.google.com/rss/articles/CBMipgFBVV95cUxQNllxY2k5ekMtY1hCMUdneS1lUDVHX25qTVpySFZPeC1laTVrV3R2MVJET09aRFJZZThpWE5yc1Y4QVN2ZlFGbnNwV21pYVJrYmVXbmhfSzNlek96eWYxN2V3dm9kdTQ0RG12aG8xUG9yNVd4YWl5S0VSWnVRc09uNW9vTWdyU19VUC1uSVBpNTByUVFTYU54MUpsbU5lSzl6NEExamhn0gGrAUFVX3lxTE5KOHA4bTlEVUZ5VVpmUWtybWszcGJNZzUzTkNQZ2Q0MXRldWVqbl9mV0oyRGhaQTBIV3dkMll1UU1mZ1YxOFJhNWVwRDBzOEF0TnEtWHdIVVRLN1dQUVFINGVDa1JQOUFsalBVSDRTYjdWQjg3MkFYRDAzWEIwSGVqNzdsSGdFaTkyUTd0bmRlXzFaWWlCWFA0b2pWNGxPdV90OXR5T3ZJT1hxdw?oc=5",
-     "2026-12-31"
-    ]
-   ]
-  },
-  {
-   "nhom": "chien",
-   "ten": "Reuters: Trump từng xem tin tình báo Israel về mối đe dọa từ Cuba",
-   "tom": "Reuters dẫn nguồn tin nói ông Trump đã xem tin tình báo của Israel cho thấy mối đe dọa từ Cuba. Al Jazeera đưa tin ông Netanyahu phủ nhận biết về việc chia sẻ tin tình báo này; thông tin chưa được kiểm chứng độc lập.",
-   "bao": [
-    13,
-    18,
-    18
-   ],
-   "moi": "2026-12-31",
-   "video": "",
-   "nguon": [
-    [
-     "Reuters",
-     "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQVhLNlBlZ2ZfYnlxZEFMVV8wUXpGTl9wQmlYZUVfZzM4NW9CN0MxU0Frc1EzOEFzNXJrSWMybWJ6N1pGc0t3X2IxNHFWT1NWaEpCQ0Z0aHN4SlY0czVTSnJkQzA0ZXF1SFRHN3VsU3BkUXlGR3RwSkNiRGlyWGx2amdjeEhvQkJmU1BoTEk1UVdTVkdodzBDMzlCYXRpa19KNGtYWGhRY0doTnFBd09fSFo2ZUZUUGU0ZDU1bQ?oc=5",
-     "2026-12-31"
-    ]
-   ]
-  },
-  {
-   "nhom": "chien",
-   "ten": "Không kích ở Yemen, Houthi nói 37 người thiệt mạng tại Mocha",
-   "tom": "AP và The New York Times đưa tin các cuộc không kích của Saudi Arabia nhắm vào thành phố cảng Mocha của Yemen. Con số 37 người chết là theo phía Houthi, Reuters dẫn lại.",
-   "bao": [
-    7,
-    8,
-    11
-   ],
-   "moi": "2026-12-31",
-   "video": "",
-   "nguon": [
-    [
-     "AP News",
-     "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnFucWNnTVZzVENWQWd1VUhuOHg5SHJXSVczRmhpMEdZRDRUanpMekpDcVIxVWFkZWY4QXVCQ29JWjBqclYxWTdvbDY5cmZZdFZ6d3IwWlYwN25IcWFMbVdMYmdZUnlXSGprTms5bEhVYnZ1Skdzb2d4cl9iRFF5NmgyYnZyUHJCdTdkaTlPMmpmaURrQ2w5M2lBRHhNZzY1VVl0aUFDcw?oc=5",
-     "2026-12-31"
-    ]
-   ]
-  },
-  {
-   "nhom": "chien",
-   "ten": "Cáo buộc buôn người khi Nga tuyển kỷ lục lính nước ngoài",
-   "tom": "Một bài điều tra dẫn lời nhiều người nước ngoài nói họ bị lừa hoặc ép vào quân đội Nga. Đây là lời kể của những người được phỏng vấn, chưa được phía Nga xác nhận.",
-   "bao": [
-    8,
-    33,
-    40
-   ],
-   "moi": "2026-12-31",
-   "video": "",
-   "nguon": [
-    [
-     "The Guardian",
-     "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMEFTRWgzYktYdm1DbV9PUE9BQkNDQTBlaHZrSmNkbWtydnB2TnhHNExQakhzX09rZlhHUzE2bWkwcGI5Q3BLVEtUYklfM1BuZ0ZkYW0wNDJDYVBicG1fbWxDRDFvcDllOG5wZkRVbnBKNnRkdVFxcmFSZUtNUnRXbVcxUVhQZmxRUmdSaWp1VU1ZbExTaTlEUHVwdV9YdHpjUmZsN3RWTTFDV0wyeGJHUXBScw?oc=5",
-     "2026-12-31"
-    ]
-   ]
-  },
-  {
-   "nhom": "cn",
-   "ten": "Lãnh đạo Big Tech sẽ điều trần trước Hạ viện Mỹ về AI vào tháng 2",
-   "tom": "Theo Everett Post và nhiều báo, các CEO công nghệ lớn sẽ điều trần trước Hạ viện Mỹ về trí tuệ nhân tạo vào tháng 2/2027.",
-   "bao": [
-    17,
-    36,
-    36
-   ],
-   "moi": "2026-12-31",
-   "video": "",
-   "nguon": [
-    [
-     "Everett Post",
-     "https://news.google.com/rss/articles/CBMitwFBVV95cUxNQmhNUndreWtJcXBTZTlrNzRRbWp0M05yeTlxX09rMXEtc0VCczV3NDhnRExfVUJjUFp5V09NMnJMSkltTDh5dnRGbGdTTElmazlvZ0ZGSUtwUE53Ri1hMjZFeUpqNDlXS0xpbU51LVJKWjFjSWtUb2FQWXdNV2tlR2QzX3lvUC1vSTFVQU8tNHpYMTBwWWg1RDVKS3ltSmJDNzl2SGctZndPNWN6TklrcXlDUzFsWVk?oc=5",
-     "2026-12-31"
-    ]
-   ]
-  },
-  {
-   "nhom": "cn",
-   "ten": "Google bỏ tính năng AI hướng dẫn chụp ảnh trên Pixel",
-   "tom": "Gizmodo và The Verge đưa tin Google gỡ tính năng huấn luyện chụp ảnh bằng AI trên điện thoại Pixel, tính năng từng được quảng bá lúc ra mắt.",
-   "bao": [
-    15,
-    15,
-    15
-   ],
-   "moi": "2026-12-31",
-   "video": "",
-   "nguon": [
-    [
-     "Gizmodo",
-     "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBiQnRMazFfYWIyQ3lHZmFadzVFOG9SNHpzTXNMYWgxcXNEQlhCdTI3M3dWOXN4Y2tCOG94OWVXdlJOVlBac3BndTN1Q0NNaXBpVE1LOGVreXI1VXZSbFVBLW5TTXNXTXBh?oc=5",
-     "2026-12-31"
-    ]
-   ]
-  },
-  {
-   "nhom": "cn",
-   "ten": "5 thống đốc bang Mỹ kêu gọi phối hợp luật về AI",
-   "tom": "Các thống đốc Mikie Sherrill, Josh Shapiro và 3 thống đốc khác kêu gọi các bang phối hợp ban hành quy định về trí tuệ nhân tạo, theo 6abc Philadelphia.",
-   "bao": [
-    5,
-    5,
-    7
-   ],
-   "moi": "2026-12-31",
-   "video": "",
-   "nguon": [
-    [
-     "6abc Philadelphia",
-     "https://news.google.com/rss/articles/CBMirwFBVV95cUxPdkY4ZlVZMW1mU0hEM3k0QjY1ZFlQSkFCS2VINjUwcVBGbUl0V01memF6TThBV3h3anlLWGhycnlJTDFDVFZaMlZpYWloVVdRWHEyQnhIX0hHeHZtOVhodnFZUE9INW1VRHlRSGVibndKVmdHSURGaVdqQUxIYWh5a0lYalRQd1pHWnZSTXMyMDdCOGx3OTd5QXNzWmZsa016OGtYV3FvVHM1cXlxUUln0gG0AUFVX3lxTE1jWkVLNFJWQzh6S19xSUsyMWtiMExzYUoydTByMW95MmdHbzJPa2x2U3dKRDJxNjE0Nnk5eHNDcEx6ZkJCYnk4WUlQNzhnamtPUFpyTFdfMTZvUHZyNWlPSGlWam5zYTZwMzEtRE5pNkc3X3F1bXpsTXJweUY0TXVQSDB1RmZqaDEzbXdzeFo1aWplX2VwSHp4ZHh3a3ZUcXJyUmVRM3d5M09IVFp1NlVMYmpuTw?oc=5",
-     "2026-12-31"
-    ]
-   ]
-  },
-  {
-   "nhom": "cn",
-   "ten": "Domyn dẫn đầu nỗ lực đưa \"siêu nhà máy AI\" của EU về Ý",
-   "tom": "Reuters đưa tin công ty Domyn dẫn đầu hồ sơ của Ý xin làm nơi đặt nhà máy AI quy mô lớn của Liên minh châu Âu.",
-   "bao": [
-    5,
-    7,
-    7
-   ],
-   "moi": "2026-12-31",
-   "video": "",
-   "nguon": [
-    [
-     "Reuters",
-     "https://news.google.com/rss/articles/CBMinwFBVV95cUxPckoxYkRDQ1FTLTRvWnBxOXNHNktnTmZYak5nSnA4cUVNWDVUNFVVWlc5QVZTc180RVB2ZVhDV3FpVUtTUTR4U19tT0lHb3M4Ym9Zbjlka1dXTFBnZDl1bGpidEtBRk93dnQzVzFZTlFrU0FHeEZxUnlpcUllalFvc2lzSE1DbnMzZVJ2dy1PdnhET2M0MThDNUJCeU1uZ3M?oc=5",
-     "2026-12-31"
-    ]
-   ]
-  },
-  {
-   "nhom": "cn",
-   "ten": "TSMC chi 80 tỷ USD và tăng giá chip",
-   "tom": "Yahoo Finance phân tích kế hoạch chi đầu tư 80 tỷ USD và việc tăng giá chip của TSMC nói gì về nhu cầu chip AI.",
-   "bao": [
-    4,
-    5,
-    6
-   ],
-   "moi": "2026-12-31",
-   "video": "",
-   "nguon": [
-    [
-     "Yahoo Finance Singapore",
-     "https://news.google.com/rss/articles/CBMingFBVV95cUxPaUg0Rko5TEVBZ25sT2VuOEdtRmFRQmZGb2MyeXlpZExRVHdzc1dPYlBuZF9HVmFxcU12clYzZHhTZ2xCTXl6bElFTTc2Z0dKblQ2WHlMOWgtRlFlS19RTHVQRHByMm9XUkxISWVYTGs0a0ZrZXh2OWJ4WGNIN3VXY0Z5TzRGZUs3b1Z0UF96MlBKeVlnTmtac2ZoT3oyUQ?oc=5",
-     "2026-12-31"
-    ]
-   ]
-  },
-  {
-   "nhom": "cn",
-   "ten": "Thế thống trị chip AI của Nvidia trước phép thử 2027",
-   "tom": "24/7 Wall St. cho rằng năm 2027 nhu cầu chip chạy mô hình (inference) sẽ thử thách vị thế dẫn đầu của Nvidia. Đây là nhận định của báo, không phải số liệu công bố.",
-   "bao": [
-    4,
-    5,
-    8
-   ],
-   "moi": "2026-12-31",
-   "video": "",
-   "nguon": [
-    [
-     "24/7 Wall St.",
-     "https://news.google.com/rss/articles/CBMingFBVV95cUxNVmNjV1ZpNFd4QkJ1RklRRjQ3NDQ1Mnl4b2wwUTZWOXNoU0NyUDFnY1Fsc21iVmdUc3RRc3VTRWpHV3RWMURMd3Rfa1NfeU5FUnhDbWgybTVobzBIbTVyR1VVSl9CdUk3ZzM3VTdDRHJVMnFJclpDc1F1aEFlYU1Jb3o5SUdWUnJwcXgxQnlJS2kxYW1wcDBfYm9fRjJ6Zw?oc=5",
-     "2026-12-31"
-    ]
-   ]
-  }
- ],
- "gg": {
-  "VN": [
-   [
-    "Bảng xếp hạng Ngoại hạng Anh",
-    "20000+",
-    "Vòng 18",
-    "bảng xếp hạng ngoại hạng anh"
-   ],
-   [
-    "Bảng xếp hạng bóng đá Anh",
-    "2000+",
-    "Ngoại hạng Anh 2026/27",
-    "bxh anh"
-   ],
-   [
-    "Lịch thi đấu Ngoại hạng Anh",
-    "2000+",
-    "MU vs Sunderland, Fulham vs Arsenal",
-    "lịch thi đấu ngoại hạng anh"
-   ],
-   [
-    "Ngoại hạng Anh (EPL)",
-    "2000+",
-    "Ipswich vs Chelsea",
-    "epl"
-   ],
-   [
-    "CLB Liverpool",
-    "1000+",
-    "Bóng đá Anh",
-    "câu lạc bộ bóng đá liverpool"
-   ],
-   [
-    "Bóng đá",
-    "200+",
-    "Dự đoán Ngoại hạng Anh",
-    "bongda"
-   ],
-   [
-    "Fulham vs Arsenal",
-    "200+",
-    "Ngoại hạng Anh",
-    "fulham vs arsenal"
-   ],
-   [
-    "Chelsea",
-    "200+",
-    "Ngoại hạng Anh",
-    "chelsea vs"
-   ],
-   [
-    "Bruno Fernandes",
-    "100+",
-    "MU",
-    "bruno fernandes"
-   ]
+  "cap": "2027-01-01T09:37:12+07:00",
+  "video": [
+    {
+      "chuDe": "sang-tao-phat-minh",
+      "nhom": "phatminh",
+      "nguon": "youtube",
+      "id": "c2xXHWJ6LKg",
+      "kenh": "Sepia Engeneering",
+      "vung": "qt",
+      "dang": "2026-12-26",
+      "giay": 646,
+      "xem": 982077,
+      "thich": 4875,
+      "binhluan": 218,
+      "ten": "Vì sao vòng pít-tông phải xẻ rãnh mới bịt kín được động cơ?",
+      "goc": "A Solid Ring Can't Seal an Engine. So Why Does a Cut One Work?",
+      "tomTat": "Video giải thích bài toán giãn nở nhiệt ở pít-tông từ thời Newcomen và James Watt đến phát minh năm 1854 của kỹ sư đường sắt John Ramsbottom. Ba vòng dây thép mảnh được xẻ hở giúp tự bung ép sát thành xi-lanh và giảm khoảng 12% lượng nhiên liệu tiêu thụ."
+    },
+    {
+      "chuDe": "sang-tao-phat-minh",
+      "nhom": "phatminh",
+      "nguon": "youtube",
+      "id": "YsuzWGGxkXw",
+      "kenh": "Coldrange",
+      "vung": "qt",
+      "dang": "2026-12-26",
+      "giay": 1150,
+      "xem": 178340,
+      "thich": 1617,
+      "binhluan": 126,
+      "ten": "Cấu tạo và cơ chế hoạt động của bom napalm M116A2",
+      "goc": "How a Napalm Bomb Actually Works",
+      "tomTat": "Phân tích từng bộ phận của bom cháy M116A2 nặng 750 pound, từ vỏ nhôm không cánh đuôi đến hỗn hợp nhiên liệu tạo ngọn lửa kéo dài tới 5 phút. Video lần theo quá trình nhóm nghiên cứu tại Harvard tạo ra chất gel từ xăng trong Thế chiến II."
+    },
+    {
+      "chuDe": "sang-tao-phat-minh",
+      "nhom": "phatminh",
+      "nguon": "youtube",
+      "id": "0aYJAsfTISk",
+      "kenh": "Piston Explains",
+      "vung": "qt",
+      "dang": "2026-12-29",
+      "giay": 600,
+      "xem": 27764,
+      "thich": 98,
+      "binhluan": 9,
+      "ten": "Ý nghĩa kỹ thuật đằng sau màu sơn của các dòng máy bay",
+      "goc": "Every Airplane Color Explained",
+      "tomTat": "Màu sơn trên Concorde, SR-71 Blackbird hay máy bay thương mại không chỉ để trang trí mà ảnh hưởng trực tiếp đến tản nhiệt, tốc độ và khả năng tàng hình. Video lý giải vì sao sơn xanh từng khiến Concorde bị giới hạn thời gian bay Mach 2."
+    },
+    {
+      "chuDe": "sang-tao-phat-minh",
+      "nhom": "sanpham",
+      "nguon": "youtube",
+      "id": "yrSC6L3xDLs",
+      "kenh": "Logic in Minutes",
+      "vung": "qt",
+      "dang": "2026-12-26",
+      "giay": 688,
+      "xem": 4870,
+      "thich": 58,
+      "binhluan": 20,
+      "ten": "Toàn bộ các phiên bản Android từ Cupcake đến Android 17 trong 11 phút",
+      "goc": "Every Android Version Explained in 11 Minutes",
+      "tomTat": "Tổng hợp hành trình tiến hóa của hệ điều hành Android qua từng phiên bản, từ những ngày đầu chưa có sao chép - dán hoàn chỉnh đến Android 17. Mỗi cột mốc được điểm lại những tính năng thay đổi thói quen dùng điện thoại và lỗi đáng nhớ."
+    },
+    {
+      "chuDe": "sang-tao-phat-minh",
+      "nhom": "sanpham",
+      "nguon": "youtube",
+      "id": "mC_YR9ASbo8",
+      "kenh": "Nothing Is Random",
+      "vung": "qt",
+      "dang": "2026-12-26",
+      "giay": 133,
+      "xem": 2449,
+      "thich": null,
+      "binhluan": 4,
+      "ten": "Vì sao bàn phím máy tính lại có bố cục như ngày nay?",
+      "goc": "Why Your Keyboard Looks Like That",
+      "tomTat": "Bố cục QWERTY, các hàng phím đặt lệch, phím Shift, Caps Lock và Return đều bắt nguồn từ máy đánh chữ cơ học hơn 100 năm trước. Video đối chiếu hai giả thuyết lịch sử về chống kẹt cần chữ và thói quen của nhân viên điện báo."
+    },
+    {
+      "chuDe": "sang-tao-phat-minh",
+      "nhom": "sanpham",
+      "nguon": "youtube",
+      "id": "ecGszFb92Ts",
+      "kenh": "Core Logic Labs",
+      "vung": "qt",
+      "dang": "2026-12-26",
+      "giay": 766,
+      "xem": 712,
+      "thich": 4,
+      "binhluan": null,
+      "ten": "Lịch sử hình thành các dòng card đồ họa và bước ngoặt AI của NVIDIA",
+      "goc": "The ENTIRE History of NVIDIA Graphics Cards Explained",
+      "tomTat": "Điểm lại hành trình từ lúc NVIDIA suýt phá sản đến khi tạo ra những bộ tăng tốc GPU trị giá hàng chục nghìn USD phục vụ trung tâm dữ liệu. Video giải thích cách kiến trúc phần cứng đồ họa trở thành nền tảng cho làn sóng AI hiện đại."
+    },
+    {
+      "chuDe": "khoa-hoc-cong-nghe",
+      "nhom": "ai",
+      "nguon": "youtube",
+      "id": "X5LMlzByXRQ",
+      "kenh": "CNN",
+      "vung": "qt",
+      "dang": "2026-12-27",
+      "giay": 504,
+      "xem": 1790639,
+      "thich": 7266,
+      "binhluan": 993,
+      "ten": "AI đang biến mạng internet thành chiến trường tấn công và phòng thủ tự động",
+      "goc": "AI is breaking the internet. Here’s how.",
+      "tomTat": "Phóng sự của CNN cho thấy các công cụ AI như ARTEX đang hạ thấp rào cản tấn công mạng, cho phép chiếm quyền hệ thống chỉ trong vài giây. Chuyên gia phân tích sự khác biệt giữa tấn công bằng AI và con người cùng biện pháp phòng vệ."
+    },
+    {
+      "chuDe": "khoa-hoc-cong-nghe",
+      "nhom": "quanhta",
+      "nguon": "youtube",
+      "id": "NJbIUpolbIE",
+      "kenh": "NightHawkInLight",
+      "vung": "qt",
+      "dang": "2026-12-26",
+      "giay": 2969,
+      "xem": 727384,
+      "thich": 18999,
+      "binhluan": 1700,
+      "ten": "Nâng cấp 5 siêu vật liệu tự chế: Starlite, bê tông khí đến làm mát bức xạ",
+      "goc": "5 DIY Supermaterials, Made Better.",
+      "tomTat": "Tác giả thử nghiệm và cải tiến 5 vật liệu khoa học thực nghiệm gồm lớp phủ chịu nhiệt Starlite, bê tông khí nhẹ, vải chống thấm, vật liệu chuyển pha và bọt làm mát bức xạ. Từng thí nghiệm đo lường rõ độ bền và hiệu quả cách nhiệt."
+    },
+    {
+      "chuDe": "du-lich-kham-pha",
+      "nhom": "bandia",
+      "nguon": "youtube",
+      "id": "AHb3DJ_-Q1c",
+      "kenh": "THE INDO TREKKER",
+      "vung": "qt",
+      "dang": "2026-12-25",
+      "giay": 2222,
+      "xem": 675676,
+      "thich": 4567,
+      "binhluan": 133,
+      "ten": "Sống cùng bộ lạc Karo bên bờ sông Omo ở Ethiopia",
+      "goc": "Living with Africa’s Most Unusual Karo Tribe | Omo Valley Ethiopia |",
+      "tomTat": "Hành trình từ Turmi tới làng Korcho ghi lại đời sống thường nhật, tập tục và văn hóa truyền thống của cộng đồng người Karo tại thung lũng Omo. Video mang đến góc nhìn cận cảnh về sinh kế và bản sắc của một trong những bộ lạc đặc trưng nhất châu Phi."
+    },
+    {
+      "chuDe": "du-lich-kham-pha",
+      "nhom": "kyquan",
+      "nguon": "youtube",
+      "id": "T0uUSeaAR7U",
+      "kenh": "Epic Explorations TV",
+      "vung": "qt",
+      "dang": "2026-12-26",
+      "giay": 3401,
+      "xem": 315381,
+      "thich": 1288,
+      "binhluan": 30,
+      "ten": "Khám phá 27 kỳ quan Siberia — vùng đất có người ở lạnh nhất Trái Đất",
+      "goc": "Wonders of Siberia | The Coldest Inhabited Place on Earth | 4K Travel Guide",
+      "tomTat": "Phim tài liệu dẫn người xem qua 27 địa danh nổi bật ở Siberia như hồ Baikal đóng băng trong suốt, núi lửa Kamchatka, dãy Altai và sa mạc cát Chara. Tác phẩm kết hợp cảnh quay thiên nhiên 4K với lịch sử và đời sống bản địa."
+    },
+    {
+      "chuDe": "du-lich-kham-pha",
+      "nhom": "maohiem",
+      "nguon": "youtube",
+      "id": "11AUKx3D33I",
+      "kenh": "Wild RV Life",
+      "vung": "qt",
+      "dang": "2026-12-27",
+      "giay": 2118,
+      "xem": 255459,
+      "thich": 14065,
+      "binhluan": 614,
+      "ten": "Cải tạo xe kéo tự chế để cắm trại giữa mùa đông khắc nghiệt",
+      "goc": "Preparing Our DIY Camper For Extreme Winter Camping",
+      "tomTat": "Nhóm thực hiện gia cố hệ thống sưởi, bọc cách nhiệt gầm xe và lắp đặt thiết bị chống đóng băng đường ống cho thùng xe cắm trại tự chế. Video ghi lại chi tiết các bước chuẩn bị kỹ thuật trước chuyến đi vào vùng băng giá."
+    },
+    {
+      "chuDe": "du-lich-kham-pha",
+      "nhom": "docla",
+      "nguon": "youtube",
+      "id": "q848GsA9o4k",
+      "kenh": "Dave Explores",
+      "vung": "qt",
+      "dang": "2026-12-26",
+      "giay": 771,
+      "xem": 210544,
+      "thich": 2331,
+      "binhluan": 118,
+      "ten": "Phát hiện đường hầm bí ẩn khoét sâu vào núi đá giữa sa mạc Nevada",
+      "goc": "I Discovered A Strange Tunnel In The Middle Of The Desert",
+      "tomTat": "Trong chuyến thám hiểm vùng núi quanh hồ Pyramid ở tây bắc Nevada, tác giả đi qua thị trấn ma Olinghouse và phát hiện một đường hầm lớn khoét thẳng vào vách núi. Video đặt câu hỏi về nguồn gốc công trình bỏ hoang này giữa sa mạc."
+    },
+    {
+      "chuDe": "goc-khuat-the-gioi",
+      "nhom": "toipham",
+      "nguon": "youtube",
+      "id": "3jSkJNvJxo4",
+      "kenh": "AK BizzEra",
+      "vung": "qt",
+      "dang": "2026-12-28",
+      "giay": 1358,
+      "xem": 932580,
+      "thich": 2637,
+      "binhluan": 35,
+      "ten": "Cách Pablo Escobar xây dựng đế chế buôn lậu ma túy tỷ đô",
+      "goc": "How Pablo Escobar Built a Billion-Dollar cocaine Empire / Full documentary.",
+      "tomTat": "Phim tài liệu tường thuật trung lập quá trình Pablo Escobar từ xuất thân nghèo khó vươn lên kiểm soát mạng lưới buôn bán cocaine xuyên quốc gia. Nội dung tập trung vào quy mô kinh tế ngầm và cuộc đối đầu kéo dài với chính quyền Colombia."
+    },
+    {
+      "chuDe": "goc-khuat-the-gioi",
+      "nhom": "toipham",
+      "nguon": "youtube",
+      "id": "JK-7GrK1qng",
+      "kenh": "MrBallen",
+      "vung": "qt",
+      "dang": "2026-12-26",
+      "giay": 1606,
+      "xem": 1144941,
+      "thich": 31087,
+      "binhluan": 1100,
+      "ten": "Bức vẽ ám ảnh suốt hai thập kỷ giúp lần ra manh mối vụ án gia đình",
+      "goc": "Creepy drawing solved a family mystery",
+      "tomTat": "MrBallen kể lại hai câu chuyện có thật xoay quanh vụ mất tích của Carol Allen và người đàn ông suốt gần 20 năm vẽ đi vẽ lại cùng một hình ảnh kỳ lạ. Chính những chi tiết từ bức vẽ đã giúp kết nối lại sự thật bị che giấu."
+    },
+    {
+      "chuDe": "goc-khuat-the-gioi",
+      "nhom": "toipham",
+      "nguon": "youtube",
+      "id": "3rXUOK-5fBM",
+      "kenh": "Wronged",
+      "vung": "qt",
+      "dang": "2026-12-26",
+      "giay": 1135,
+      "xem": 910225,
+      "thich": 11110,
+      "binhluan": 345,
+      "ten": "Hồ sơ điều tra vụ mất tích kép qua dấu vết camera ở Chhattisgarh",
+      "goc": "What If the Killer Was Someone You Never Suspected?",
+      "tomTat": "Từ trình báo mất tích của một giáo viên và con trai tại Chhattisgarh, cảnh sát lần theo dữ liệu camera an ninh để làm rõ vụ án mạng. Video thuật lại trình tự phá án và các chứng cứ thu thập được một cách khách quan."
+    },
+    {
+      "chuDe": "lich-su-dia-chinh-tri",
+      "nhom": "quanhe",
+      "nguon": "youtube",
+      "id": "CB_v935laSk",
+      "kenh": "BBC News",
+      "vung": "qt",
+      "dang": "2026-12-28",
+      "giay": 599,
+      "xem": 5540509,
+      "thich": 23206,
+      "binhluan": 4100,
+      "ten": "Quan hệ Mỹ - Cuba: 7 bước ngoặt lịch sử dẫn tới căng thẳng mới nhất",
+      "goc": "The US and Cuba: How we got here | BBC News",
+      "tomTat": "BBC News tổng hợp bối cảnh ngay sau khi Mỹ tuyên bố không kích một cơ sở quân sự tại Havana vì cáo buộc liên quan vũ khí, điều Cuba bác bỏ. Video điểm lại 7 dấu mốc từ thời cách mạng, các chiến dịch bí mật đến khủng hoảng hạt nhân."
+    },
+    {
+      "chuDe": "lich-su-dia-chinh-tri",
+      "nhom": "lichsu",
+      "nguon": "youtube",
+      "id": "t4qZviuM_UY",
+      "kenh": "The Color Cans",
+      "vung": "qt",
+      "dang": "2026-12-28",
+      "giay": 681,
+      "xem": 1437331,
+      "thich": 10594,
+      "binhluan": 4500,
+      "ten": "Thước phim màu thật năm 1937 do du khách Mỹ quay tại Đức trước Thế chiến II",
+      "goc": "An American Tourist Filmed Nazi Germany in Real Color (1937)",
+      "tomTat": "Năm 1937, du khách Mỹ Charles Mitchell ghi lại chuyến đi mùa hè qua Cologne, sông Rhine, Heidelberg và Nuremberg trên phim màu thật chứ không phải phục chế màu. Tư liệu cho thấy cảnh sinh hoạt đời thường song hành cùng các đoàn diễu hành trước chiến tranh."
+    },
+    {
+      "chuDe": "lich-su-dia-chinh-tri",
+      "nhom": "chientranh",
+      "nguon": "youtube",
+      "id": "lpHmWFOeX3o",
+      "kenh": "History Hit",
+      "vung": "qt",
+      "dang": "2026-12-27",
+      "giay": 1553,
+      "xem": 1294267,
+      "thich": 7510,
+      "binhluan": 1200,
+      "ten": "Nhà sử học giải mã những lầm tưởng lớn nhất về Thế chiến II",
+      "goc": "Historian Debunks WW2's BIGGEST Myths",
+      "tomTat": "Sử gia Dan Snow phân tích và bác bỏ hàng loạt giai thoại phổ biến về Thế chiến II như phòng tuyến Maginot vô dụng, nước Pháp đầu hàng tức thì hay tin đồn Hitler trốn sang Nam Mỹ. Mỗi nhận định đều được đối chiếu với sử liệu quân sự."
+    },
+    {
+      "chuDe": "lich-su-dia-chinh-tri",
+      "nhom": "chientranh",
+      "nguon": "youtube",
+      "id": "sGV0JTZUIvU",
+      "kenh": "Quillon",
+      "vung": "qt",
+      "dang": "2026-12-30",
+      "giay": 1386,
+      "xem": 1170460,
+      "thich": 3782,
+      "binhluan": 281,
+      "ten": "Trận New Orleans: Cách Andrew Jackson chặn đứng 8.000 quân Anh bằng chiến lũy bùn",
+      "goc": "How Andrew Jackson Destroyed 8,000 Redcoats With Just a Mud Wall | Battle of New Orleans",
+      "tomTat": "Tường thuật trận đánh New Orleans khi lực lượng gồm nông dân, dân quân và hải tặc dưới quyền Andrew Jackson đối đầu 8.000 binh sĩ thiện chiến Anh. Video giải thích lợi thế địa hình, chiến thuật phòng thủ và bối cảnh ân oán cá nhân của vị tướng Mỹ."
+    },
+    {
+      "chuDe": "lich-su-dia-chinh-tri",
+      "nhom": "chientranh",
+      "nguon": "youtube",
+      "id": "iqMxIvzLaw0",
+      "kenh": "DaveHistory",
+      "vung": "qt",
+      "dang": "2026-12-28",
+      "giay": 226,
+      "xem": 959291,
+      "thich": 10140,
+      "binhluan": 696,
+      "ten": "Vì sao binh sĩ Mỹ trong Thế chiến II bọc lưới lên mũ sắt M1?",
+      "goc": "Why Did American Helmets Have A Net?",
+      "tomTat": "Video ngắn giải thích công dụng thực tế của lớp lưới bọc trên mũ sắt M1 trong chiến dịch đổ bộ Normandy và các mặt trận Thế chiến II. Từ giảm độ bóng phản chiếu ánh sáng đến việc gài lá cây ngụy trang đã giúp tăng khả năng sống sót."
+    },
+    {
+      "chuDe": "sieu-du-an",
+      "nhom": "vutru",
+      "nguon": "youtube",
+      "id": "WMORmU_wWKg",
+      "kenh": "Luke Maximo Bell",
+      "vung": "qt",
+      "dang": "2026-12-27",
+      "giay": 1413,
+      "xem": 1028088,
+      "thich": 12418,
+      "binhluan": 915,
+      "ten": "Chế tạo chiếc drone nhanh nhất thế giới phiên bản V5",
+      "goc": "Building the World's FASTEST Drone - V5",
+      "tomTat": "Kỹ sư Luke Maximo Bell ghi lại quá trình thiết kế khí động học, in 3D bằng sợi carbon và thử nghiệm động cơ cho mẫu drone tốc độ kỷ lục V5. Video chia sẻ cụ thể các bài kiểm tra lực đẩy, độ rung và hiệu chỉnh khung thân."
+    },
+    {
+      "chuDe": "sieu-du-an",
+      "nhom": "duongham",
+      "nguon": "youtube",
+      "id": "lUTVBMR0CXI",
+      "kenh": "Iron & Method",
+      "vung": "qt",
+      "dang": "2026-12-26",
+      "giay": 773,
+      "xem": 56926,
+      "thich": 407,
+      "binhluan": 23,
+      "ten": "Kỹ sư năm 1872 định hướng đào xuyên 15 km núi đá Gotthard bằng cách nào?",
+      "goc": "How Did They Aim a Tunnel Through 9 Miles of Solid Rock in 1872?",
+      "tomTat": "Không có GPS, laser hay máy tính, hai đội công nhân năm 1872 đào từ hai phía dãy Alps hướng về nhau và gặp khớp chỉ lệch khoảng 33 cm sau 8 năm. Video giải thích kỹ thuật tam giác đạc qua đỉnh núi, đèn ngắm trong khói và khoan khí nén."
+    },
+    {
+      "chuDe": "suc-khoe-y-hoc",
+      "nhom": "benhtat",
+      "nguon": "youtube",
+      "id": "m7NdTfi_Ovw",
+      "kenh": "Bazgha Khalid, MD",
+      "vung": "qt",
+      "dang": "2026-12-27",
+      "giay": 551,
+      "xem": 39206,
+      "thich": 407,
+      "binhluan": 58,
+      "ten": "Bác sĩ giải thích vì sao Metformin không còn mặc định là lựa chọn đầu tay",
+      "goc": "Doctor Explains: Metformin Is No Longer Automatically First-Line, Here's What Changed",
+      "tomTat": "Theo cập nhật hướng dẫn đồng thuận ADA/EASD mới, thuốc ức chế SGLT2 và GLP-1 có thể được xem xét ngay từ đầu cho một số nhóm bệnh nhân tiểu đường tuýp 2 để bảo vệ tim mạch và thận. Bác sĩ phân tích rõ đối tượng áp dụng và lưu ý không tự ý đổi thuốc."
+    },
+    {
+      "chuDe": "suc-khoe-y-hoc",
+      "nhom": "benhtat",
+      "nguon": "youtube",
+      "id": "_0jRe9lxMsk",
+      "kenh": "Med School Insiders",
+      "vung": "qt",
+      "dang": "2026-12-26",
+      "giay": 3961,
+      "xem": 23613,
+      "thich": 255,
+      "binhluan": 18,
+      "ten": "Giải thích 77 chuyên khoa sâu dành cho bác sĩ sau nội trú",
+      "goc": "So You Want to Be... Subspecialty Options for Doctors",
+      "tomTat": "Kênh Med School Insiders hệ thống hóa 77 hướng đào tạo chuyên khoa sâu (fellowship) sau giai đoạn nội trú y khoa tại Mỹ. Video nêu rõ tính chất công việc, thời gian đào tạo và lộ trình nghề nghiệp của từng nhánh."
+    },
+    {
+      "chuDe": "chinh-phuc-gioi-han",
+      "nhom": "daybien",
+      "nguon": "youtube",
+      "id": "mcLOZrgNmsw",
+      "kenh": "Cleo Abram",
+      "vung": "qt",
+      "dang": "2026-12-28",
+      "giay": 695,
+      "xem": 1300194,
+      "thich": 17278,
+      "binhluan": 344,
+      "ten": "Tìm thấy xác con tàu cuối cùng của nhà thám hiểm Ernest Shackleton dưới đáy biển",
+      "goc": "The Shipwreck No One Could Find",
+      "tomTat": "Cleo Abram thuật lại hành trình của nhóm thợ săn tàu đắm sử dụng dữ liệu hàng hải cũ và thiết bị quét đáy biển hiện đại để xác định vị trí tàu Quest. Đây là con tàu gắn với chuyến thám hiểm Nam Cực cuối cùng của Ernest Shackleton."
+    },
+    {
+      "chuDe": "chinh-phuc-gioi-han",
+      "nhom": "everest",
+      "nguon": "youtube",
+      "id": "D8fJXFNp8fc",
+      "kenh": "The Endless Green",
+      "vung": "qt",
+      "dang": "2026-12-25",
+      "giay": 960,
+      "xem": 566287,
+      "thich": 1409,
+      "binhluan": 101,
+      "ten": "Vì sao rất ít người leo đỉnh Everest từ sườn bắc phía Tây Tạng?",
+      "goc": "Why No One Talks About the Other Side of Everest",
+      "tomTat": "Dù có đường xe tới trại căn cứ, chi phí giấy phép thấp hơn và không có thác băng nguy hiểm như phía Nepal, sườn bắc Everest vẫn ít người chọn vì gió xoáy dữ dội, vách đá sát đỉnh và lịch sử bi kịch từ năm 1922–1960."
+    }
   ],
-  "US": [
-   [
-    "Hãng xe BYD",
-    "2000+",
-    "Xe điện Trung Quốc, 60 Minutes",
-    "byd company"
-   ],
-   [
-    "Oregon vs Ohio State",
-    "2000+",
-    "Bóng rổ đại học",
-    "oregon vs ohio state"
-   ],
-   [
-    "Trey Nyoni",
-    "1000+",
-    "Hull 1-1 Liverpool",
-    "trey nyoni"
-   ],
-   [
-    "Busy Philipps",
-    "500+",
-    "Chẩn đoán u não",
-    "busy philipps"
-   ],
-   [
-    "Anthony Davis có ra sân tối nay?",
-    "500+",
-    "NBA",
-    "is anthony davis playing tonight"
-   ],
-   [
-    "DePaul (bóng rổ)",
-    "500+",
-    "Seton Hall vs DePaul",
-    "depaul basketball"
-   ],
-   [
-    "Bắn pháo hoa gần tôi",
-    "500+",
-    "Giao thừa",
-    "fireworks near me"
-   ],
-   [
-    "Bóng rổ Hải quân Mỹ",
-    "200+",
-    "Navy vs Lafayette",
-    "navy basketball"
-   ],
-   [
-    "Giải Ngoại hạng Anh (tiếng Tây Ban Nha)",
-    "200+",
-    "Kết quả Premier League",
-    "liga inglesa"
-   ],
-   [
-    "Gió mạnh",
-    "200+",
-    "Dự báo bão",
-    "viento"
-   ]
-  ]
- }
+  "tin": [
+    {
+      "nhom": "thue",
+      "ten": "Ông Trump ký luật cấm xe Trung Quốc vào Mỹ ít nhất 15 năm",
+      "tom": "AP News, CNN và WSJ đưa tin Tổng thống Donald Trump đã ký đạo luật cấm ô tô Trung Quốc tại thị trường Mỹ trong tối thiểu 15 năm. Động thái này được xem là lợi thế cho các hãng xe Mỹ nhưng làm gia tăng căng thẳng thương mại.",
+      "bao": [
+        82,
+        83,
+        83
+      ],
+      "moi": "2027-01-01",
+      "video": "",
+      "nguon": [
+        [
+          "AP News",
+          "https://news.google.com/rss/articles/CBMijwFBVV95cUxOZkpPdnl5NHUwTXJlQWpLNHdRSmV3bmxQR0h5M0JQVjhJcE5sdEtrRmFQbnN6MXFEYWZya3l3aHk2eElhOFF6Yzc0QnYzam5GRDhZTlBVNDhmNElWdGdPNDJOZ2hhTWVjZzZScTJIV0QwWXNwb0M0ZU5sOV95THhMZThveElGOU9yVXpteXMxMA?oc=5",
+          "2027-01-01"
+        ]
+      ]
+    },
+    {
+      "nhom": "thue",
+      "ten": "Giá đồng tăng vọt tại New York sau khi Mỹ áp thuế kim loại tinh luyện",
+      "tom": "The Northern Miner cho biết giá đồng kỳ hạn tại New York bật tăng mạnh sau quyết định áp thuế nhập khẩu đối với kim loại đồng tinh luyện của Tổng thống Trump.",
+      "bao": [
+        36,
+        40,
+        53
+      ],
+      "moi": "2027-01-01",
+      "video": "",
+      "nguon": [
+        [
+          "The Northern Miner",
+          "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMHp5VWNBYWZPc0tJay1yeXRqeUdTRFE0M0ExUk85cnUwbWIzQ0xsRVRTelp5cERobmtwTENYb25QNzNKRU9IcXJTaHhPZHRzeHl0bmRlY1BLUGFkUzYzQ1dCS1ZZdi0tZllvNmtZcDZreDNjNHpUaUtRLTNjMGtKSW5iaTZKQmRQdjFtcDhmdkIxaGFDZUhVVWdBczY2dDNZc3N1LUpxRjU3WFdlb0lRQjRR?oc=5",
+          "2027-01-01"
+        ]
+      ]
+    },
+    {
+      "nhom": "thue",
+      "ten": "Chỉ số S&P 500 khép năm với chuỗi 4 tháng giảm lần đầu từ năm 1941",
+      "tom": "NBC News, WSJ và Financial Times ghi nhận chỉ số S&P 500 kết thúc năm 2026 với chuỗi giảm 4 tháng liên tiếp, lần đầu tiên kể từ năm 1941 trong bối cảnh bất định về thuế quan và lãi suất.",
+      "bao": [
+        21,
+        27,
+        33
+      ],
+      "moi": "2027-01-01",
+      "video": "",
+      "nguon": [
+        [
+          "NBC News",
+          "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYmVQWGI0aEIzYWJQbDZIUjFQcWN1QWlITkN5WEZyQVJOOEZDN0ppSHVYcURsZG40aDhta2Flcl90Y285U19GaWtGR2hmTFQ1bzVuVS13Q1I1TmxaMHo3NWJ0UWltam5VUlRNSVhGdGRndDdGTW9hdEVsOUNjSG9oeDVIYl83cWY2Xy1YdHc3VG5xakU?oc=5",
+          "2027-01-01"
+        ]
+      ]
+    },
+    {
+      "nhom": "thue",
+      "ten": "Ông Trump ký hai đạo luật nhắm vào Trung Quốc, Bắc Kinh phản đối",
+      "tom": "South China Morning Post đưa tin Nhà Trắng đã thông qua hai dự luật mới nhắm vào Trung Quốc. Phía Bắc Kinh lên tiếng chỉ trích và cảnh báo hệ lụy tới quan hệ song phương.",
+      "bao": [
+        17,
+        25,
+        52
+      ],
+      "moi": "2027-01-01",
+      "video": "",
+      "nguon": [
+        [
+          "South China Morning Post",
+          "https://news.google.com/rss/articles/CBMiywFBVV95cUxOS29SQzREZ3B3cElQMEpYeUUwb2hoM0htM1JvaHh5cGxKblpXRDktRHVHXy1EZUZGVVNMUWxXZEY5TkJNZmR1Q0hIb1gwNkR1VF9ERnEyTmVlckNHZnQ5NU5qUWVJVjJvaDhHVGgzcHl6R3lpZ3Izam40UjI4b0RhemNhWWJVLWQxeUtFNUE1Z2hpd21iUDkzOTY1a1luVjBYVnB4aWxBMmxiczUtNkl3S1Ryb2Q1ODdqZ1NhMDBQZ3RncnNlQTZ3bTAzONIBywFBVV95cUxOYWpkU3d6bVV5b1oxVnZ5UFpTUWtVUndQc0NJbHpMN2dfS2VaNk9PcWVQYzVZQnJBOUdYTU93aG1BempoRXgtTnN6dFRYZjh1VHpWMk1nc2Y2THVNQVdZZHdMcjRjbm5HX2hEOExBNHE4RHlxYjNCMmpWVDhwMHpOZXExdFhhY3doV01sTGVYSUh3U0NrdHg0QnlBNzd1STV6VkRJcHY2ZUpZX3hrbGtNcVBCUFloalpqcDB3NlgzTEg5cjNMdUNucEpxdw?oc=5",
+          "2027-01-01"
+        ]
+      ]
+    },
+    {
+      "nhom": "thue",
+      "ten": "Tòa nhà cao nhất Portland được bán với giá bằng một nửa năm 2017",
+      "tom": "OregonLive và các đài địa phương như KATU, KGW đưa tin tháp Wells Fargo Center tại Portland vừa được bán cho một nhà đầu tư từ Las Vegas với giá 89 triệu USD, thấp hơn một nửa mức định giá năm 2017.",
+      "bao": [
+        13,
+        15,
+        18
+      ],
+      "moi": "2027-01-01",
+      "video": "",
+      "nguon": [
+        [
+          "OregonLive.com",
+          "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNa09zSTlJRUZEWWs0U0hJcXBxS2NfMDZBTC1ZU1pkYmg1RUpDUjVkQ0E3U0RjY05qaVlDWVRQQ2I5S1hheFZkN0FkWHBGOU16QnIwODhQaEZ1Y3I0ZThtaVlEcTlveEFmY2V5Wm1hSVctd2s2NUF1YnRYNkc0bUtMRkNaS2NkMERkck0yejJXTURUSTJmLW83aWdXbjFtUWZubUtOVVI1S1Rrd9IBvgFBVV95cUxNLWFMeTQwTHg1b3dmV3phVE9QcTlDSTJraHp3cE5PeHllMF9tLThDc00wUzV1bnllWVVoYmNkNl9MckdzWUVkZ01TbjRJXzR2dDdWMmQ3SjdSWkVrZnFrWDJ5R25QVEY5MEMyeVhXUEF0WUJfNzNYUjJpZWZXYkVIUlN5UzBXTjc2VklQWUx4VFNadXMtd3JkektzdU9lSUJMM0F5NzlVMW05WDVzV04tS0NEMGpsdU9peGJWNjBn?oc=5",
+          "2027-01-01"
+        ]
+      ]
+    },
+    {
+      "nhom": "thue",
+      "ten": "Ngành ô tô Bắc Mỹ lo ngại khi hạn chót thuế quan của Mỹ cận kề",
+      "tom": "BNN Bloomberg cho biết các hãng sản xuất ô tô đang chuẩn bị phương án ứng phó trước nguy cơ Mỹ áp mức thuế mới lên xe và linh kiện nhập khẩu từ Canada.",
+      "bao": [
+        12,
+        15,
+        15
+      ],
+      "moi": "2027-01-01",
+      "video": "",
+      "nguon": [
+        [
+          "BNN Bloomberg",
+          "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVkx4ZFRhNGpNTkRXSERIVVBneXFfUGtZQUoxQktWcVhoV0djcDNRSHFFeFU3WVJESE1YZFdJYmk0UHVLaUV1SUE4ZXJBMUtVX25RRVNsUHg1ZEplUWZpemR5czVNUmd6XzNFMmxvdjZ1SWxEeDN3VlBYNkVJSEN1STI4WXRFQ0FoMHhtTkg1LW5XckNLZ29vX051WG5MSFlwaWdaYVpTbFZXd2IwRmFJ?oc=5",
+          "2027-01-01"
+        ]
+      ]
+    },
+    {
+      "nhom": "thue",
+      "ten": "Ngành xe Canada đối mặt sức ép thương mại mới từ thuế quan Mỹ",
+      "tom": "The New York Times nhận định ngành công nghiệp ô tô Canada vốn chịu tác động từ thuế quan trước đó nay đứng trước rủi ro chiến tranh thương mại leo thang khi Mỹ đe dọa nâng thuế tới 35%.",
+      "bao": [
+        9,
+        12,
+        19
+      ],
+      "moi": "2027-01-01",
+      "video": "",
+      "nguon": [
+        [
+          "The New York Times",
+          "https://news.google.com/rss/articles/CBMigAFBVV95cUxQZDJSZWRCTkY3alR2SFRiejB5TlhqOTJwVGlMcnZQSHdnQ01kUG1XYWt1X2F3Ykdnbk50TDU5d1JRQ0xWV3padjJVSDNjSFdUX3ItTV9mamRoQWJMSURDeTViM3RtQ1Frck5Ec1owUDVET0pfdG8zcDg1QWgxVnZMaQ?oc=5",
+          "2027-01-01"
+        ]
+      ]
+    },
+    {
+      "nhom": "chien",
+      "ten": "Israel đặt hạn tới tháng 4 để Hội đồng Hòa bình giải giáp Hamas ở Gaza",
+      "tom": "Courthouse News đưa tin phía Israel yêu cầu cơ chế Hội đồng Hòa bình hoàn tất việc giải giáp Hamas tại Dải Gaza trước tháng 4 trong bối cảnh tình hình an ninh vẫn căng thẳng.",
+      "bao": [
+        27,
+        30,
+        45
+      ],
+      "moi": "2027-01-01",
+      "video": "",
+      "nguon": [
+        [
+          "Courthouse News",
+          "https://news.google.com/rss/articles/CBMimwFBVV95cUxPekVTVVV4Wm5HZXJURDZHNlhLSVBkQVU3UGY0c3FzOXZHSk5VZmxEVFZRMm1zUUZtRXB3TmZVNS01ZU9mX1ZZRVdoTHVSZDZFRzNHZnJhMHdrUUpYcy1hWUllNndGVmtxdUNtTDRzWlhDaDRsWDlqRDd0VVZvbVd1OXBhNzJLWVo4V1JZTHRhd0lHQUxKbkFLN3U4aw?oc=5",
+          "2027-01-01"
+        ]
+      ]
+    },
+    {
+      "nhom": "chien",
+      "ten": "Ông Trump xác nhận được báo cáo tình báo về nguy cơ drone từ Cuba nhắm vào Mar-a-Lago",
+      "tom": "NBC News, Reuters và Times of Israel dẫn nguồn tin cho biết Tổng thống Trump đã được báo cáo về thông tin tình báo liên quan đến khả năng drone xuất phát từ Cuba đe dọa khu nghỉ dưỡng Mar-a-Lago.",
+      "bao": [
+        23,
+        40,
+        43
+      ],
+      "moi": "2027-01-01",
+      "video": "",
+      "nguon": [
+        [
+          "NBC News",
+          "https://news.google.com/rss/articles/CBMinwFBVV95cUxPWXRKTTRpVFFYdzlRb25ha29Jd1ZTRGQ5ZVdJUUxFQ0ZrNndoWUJqNVpFblpYblVLeDRwVXh3Z0pkVkJzWHZYakU3ZzJ0ejFvU3ZWWGpyVEZYM2NYQVRMRVlQRjZiRGZDM2hFZ2JRNDl5cEcyTlA2YzFGTnVUbVZtMEVSR3ZZbzhhYU5mSnNid21hNVQ3NFBTcDJJMzNSWEE?oc=5",
+          "2027-01-01"
+        ]
+      ]
+    },
+    {
+      "nhom": "chien",
+      "ten": "Nga và Ukraine trao đổi 700 tù binh nhưng tố nhau vi phạm ngừng bắn năm mới",
+      "tom": "Reuters đưa tin Nga và Ukraine hoàn tất đợt trao đổi 700 tù binh vào dịp đầu năm mới, song hai bên tiếp tục cáo buộc lẫn nhau vi phạm thỏa thuận ngừng bắn.",
+      "bao": [
+        18,
+        20,
+        29
+      ],
+      "moi": "2027-01-01",
+      "video": "",
+      "nguon": [
+        [
+          "Reuters",
+          "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNUHQ5YnQ0MUxpdTU2azRjMk1XcjJhT0NSN0M1S1JYQjZsdUxQUHFXT2cyQlFRNF9maGN6Zlg2TnJBVFRNRXVVU0NiR0VBQS1pRjd6ZUZhWG9xekFNRkloYXNVUGhrcnlsSllMckpLTjhhaE84MzhPRzF0U29tOHNRM0xwRFE2TC1lOU5VdnZRYUNZYjFHeFRzUW5pSXNaT0tVQ2pKRTRJVnhZNmxLa29JZndfTTl2cGNXdWl3?oc=5",
+          "2027-01-01"
+        ]
+      ]
+    },
+    {
+      "nhom": "chien",
+      "ten": "Thỏa thuận ngừng bắn đầu năm mới tại Ukraine nhìn chung vẫn được duy trì",
+      "tom": "BBC ghi nhận lệnh ngừng bắn dịp năm mới giữa Nga và Ukraine phần lớn vẫn giữ được trên thực địa dù hai phía vẫn có cáo buộc qua lại.",
+      "bao": [
+        15,
+        18,
+        21
+      ],
+      "moi": "2027-01-01",
+      "video": "",
+      "nguon": [
+        [
+          "BBC",
+          "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DY2RkaXE5d1Q5TnFGbTBxYk9XOHZ2YnhXcnlEQ0FuYlJSYkR3UW1wMkwyeVc3RDRySmFIbTMxVjl3S1pFV2dpbnItUVM4RklDUk1ublZCcHl3cms?oc=5",
+          "2027-01-01"
+        ]
+      ]
+    },
+    {
+      "nhom": "chien",
+      "ten": "Phân tích thách thức hậu chiến tại Palestine và Israel sau xung đột Gaza",
+      "tom": "Arab Center Washington DC công bố đánh giá về tác động kéo dài của chiến sự Gaza đối với triển vọng an ninh và chính trị giữa Israel và Palestine.",
+      "bao": [
+        13,
+        21,
+        27
+      ],
+      "moi": "2027-01-01",
+      "video": "",
+      "nguon": [
+        [
+          "Arab Center Washington DC",
+          "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNdkhwUDJmNW5mTzUwRWJNMTNQRmxIRWxlb2t4bG1yM2R4WENHa2NpaWdZQXBTSzc2T3N2VmZUcm4zRkJTTGp6T0hvUkJDOWhERnkwREEyVEtIS29jMHNfaHBxYTZIVWF3LVhVWFZkTEk0RlQ3a2hzLU9tazZtUk9mb1pFNDBhbU4zWmF1UGVuOXR3SzZ2Z2Y5MWxKTnk4bHQxU0dvZGtBVFVnMTRfTjdjM3BvUW9maEFBeklJ?oc=5",
+          "2027-01-01"
+        ]
+      ]
+    },
+    {
+      "nhom": "chien",
+      "ten": "Tổng thống Zelensky cách chức đại sứ Anh đối với cựu tư lệnh Zaluzhnyi",
+      "tom": "Reuters và báo chí Ukraine cho biết Tổng thống Volodymyr Zelensky đã miễn nhiệm cựu tổng tư lệnh Valeriy Zaluzhnyi khỏi cương vị đại sứ Ukraine tại Vương quốc Anh.",
+      "bao": [
+        8,
+        8,
+        8
+      ],
+      "moi": "2027-01-01",
+      "video": "",
+      "nguon": [
+        [
+          "Reuters",
+          "https://news.google.com/rss/articles/CBMitwFBVV95cUxQSTNuQmZDUzRacjNlZEdZUkF5TEFGX3pkZVZVV2x0SjNXVktmTUYtWDZqaFFlX1NUZjRfQ3NHcFprcXl2WEFIQzNGRTZXMVhibk9IZXFmZG82Wnlmc2dGYVU3UkNNdTBwTkpnWld5SFFTZVBGMmlELTd0bkxacy1lbDZQVDNieTB5bEVOVjY4a0ZyckhMeUMzYzByb0xQZEh6OW1kSER5UDBVR19KUV8waUpfTjNub2M?oc=5",
+          "2027-01-01"
+        ]
+      ]
+    },
+    {
+      "nhom": "chien",
+      "ten": "Ông Netanyahu chưa rời nhà công vụ thủ tướng sau khi thất cử",
+      "tom": "The New York Times, CNN và The Washington Post đưa tin cựu Thủ tướng Israel Benjamin Netanyahu vẫn chưa bàn giao căn hộ công vụ tại Jerusalem với lý do an ninh.",
+      "bao": [
+        5,
+        6,
+        9
+      ],
+      "moi": "2027-01-01",
+      "video": "",
+      "nguon": [
+        [
+          "The New York Times",
+          "https://news.google.com/rss/articles/CBMiogFBVV95cUxPemZLQ3pQOGVwNkxhWGZKaklENXJySWwxZkY2N3hiTnhvN3pRNmdDTTRoOGE4MFFEVGUtaENGaU5vOXFWYXNza0RUYm1WNEZ1bjhYNGVyV0xGb19INUJFaGdyWlFrdGF2dkR6WGdJVnVJWllHb0w1eUlRNHRGLUZWUlVCQkVLNnVyam5KWkFKQkJSa1pWZ3R4RGYtMFNXRTlJU2c?oc=5",
+          "2027-01-01"
+        ]
+      ]
+    },
+    {
+      "nhom": "cn",
+      "ten": "FAA hoàn tất thỏa thuận nắm tối đa 10% cổ phần startup AI hàng không",
+      "tom": "Reuters dẫn nguồn WSJ cho biết Cục Hàng không Liên bang Mỹ (FAA) đã chốt thỏa thuận cho phép nắm tới 10% cổ phần tại startup AI điều phối không lưu Air Space Intelligence.",
+      "bao": [
+        20,
+        21,
+        22
+      ],
+      "moi": "2027-01-01",
+      "video": "",
+      "nguon": [
+        [
+          "Reuters",
+          "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNZFpSV3FoYkJXbE5wVktEMUVvN3RrZncwSnItOTVrS3JBc0p5WGE3VXlZVE5vdVFjSndzYm5LRzUtcnd0OGlFZDFXWXVXdUdPcjVOOTh3MnBFem1LSVV5RmxWZ0dKN3NRVkVlcm5XNUp2eVVZVWg3QnNKekJXQ2xtb28wUXVrSlRyZW5zR1ZvbXowelRhZVU4QnRCYWlqa2RaNWhnWlNIV05YeXpvWDNnYjFKQlZUcXRxWkNGX2RLTXRDamJTSGo3N3NZVUM3LVk3bFJjVg?oc=5",
+          "2027-01-01"
+        ]
+      ]
+    },
+    {
+      "nhom": "cn",
+      "ten": "Hồ sơ cho thấy Trung Quốc vẫn phụ thuộc thiết bị sản xuất chip nước ngoài",
+      "tom": "Reuters trích các tài liệu đấu thầu cho thấy doanh nghiệp bán dẫn Trung Quốc vẫn phụ thuộc lớn vào máy móc nước ngoài khi Mỹ siết kiểm soát xuất khẩu.",
+      "bao": [
+        8,
+        10,
+        13
+      ],
+      "moi": "2027-01-01",
+      "video": "",
+      "nguon": [
+        [
+          "Reuters",
+          "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYlAyczI1YzRJWUxseV9xdkt0VnlJX2I2cDhHNDlqc0hIZ0lzeTNEQU85ZjlNdGVpRWZZWTdaZWZfRFNtZ25iVkRuNThSZzlacFpheGJ2YkY5Wm1wNFFOLVlLZFlCWHlISmZMV05rdXA2Ni03SnV1X1QwcWJWbkhaT2psNUZvX3pPTHAyS1ptZk9xWDI4S2dvVEVBcVlibGNyakk0THpQUm1wcHdkWlh3NnZB?oc=5",
+          "2027-01-01"
+        ]
+      ]
+    },
+    {
+      "nhom": "cn",
+      "ten": "Tranh luận về việc có nên tiếp tục bán chip AI Mỹ sang Trung Quốc",
+      "tom": "Tạp chí Reason phân tích những lập luận trái chiều xung quanh chính sách siết xuất khẩu chip AI của Mỹ và tác động đến năng lực tự chủ công nghệ của Trung Quốc.",
+      "bao": [
+        6,
+        16,
+        40
+      ],
+      "moi": "2027-01-01",
+      "video": "",
+      "nguon": [
+        [
+          "Reason Magazine",
+          "https://news.google.com/rss/articles/CBMihAFBVV95cUxQaUtTT2dUZVo3Qzh4bFFldGJXWXFfTDRMbEthdmt2RGVZaVlkOC0yMWkzRmJjMHZPdzZRc3lzSUZ5c2QwYjlMR2pMcGpnTEphd01meEhKdUl1VHRkZzhKOExDM1JtdWVxbl84LVJtNnotZDl5LWpCZFhyLTdfYWxGejJNcDQ?oc=5",
+          "2027-01-01"
+        ]
+      ]
+    },
+    {
+      "nhom": "cn",
+      "ten": "Nhìn lại 10 thương vụ thâu tóm bán dẫn và điện tử lớn nhất năm 2026",
+      "tom": "EE Times tổng hợp 10 thương vụ mua bán - sáp nhập nổi bật trong ngành bán dẫn và linh kiện điện tử toàn cầu suốt năm 2026.",
+      "bao": [
+        1,
+        4,
+        4
+      ],
+      "moi": "2027-01-01",
+      "video": "",
+      "nguon": [
+        [
+          "EE Times",
+          "https://news.google.com/rss/articles/CBMilgFBVV95cUxPVmVoVy1RaTBFeE01NEh6Q0txZlp2UHdncVBtY2FodHJWTkREMy1obVFsZmZiYkhPeUdFdWlKSmpyT0lEM1Q4dm9qZk9fSEZzNGUxWVAzRk12alZRdl90VG80M0R2ZkVJTm11cHo0MS0xWkZTS0VKUGVTZEFPNUs3RVdKcGF4aWhUclNKWll4bXJNMDU1N1E?oc=5",
+          "2027-01-01"
+        ]
+      ]
+    },
+    {
+      "nhom": "cn",
+      "ten": "Hãng sản xuất chip hàng đầu thế giới đầu tư nhà máy 22 tỷ USD tại Texas",
+      "tom": "CultureMap Dallas đưa tin dự án nhà máy bán dẫn trị giá 22 tỷ USD chuẩn bị được triển khai tại bang Texas nhằm mở rộng năng lực sản xuất chip nội địa Mỹ.",
+      "bao": [
+        0,
+        1,
+        2
+      ],
+      "moi": "2027-01-01",
+      "video": "",
+      "nguon": [
+        [
+          "CultureMap Dallas",
+          "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOSDJBRFpwX3ZQellBSWxpb2hKS3hhRW9WVGRsYUVha2g4dktTaFc0ekdaOE9xamFWSExPdEczdl9ybXRITi05NDY0czQ4WTVDQ2JiTy1TYTU4UEpQazlnTEpQVVlfaDNtWTlkdkgydTdHQWhrb2FLTkZiVm1QMlQwY1E2dnhiS2oz?oc=5",
+          "2027-01-01"
+        ]
+      ]
+    }
+  ],
+  "gg": {
+    "VN": [
+      [
+        "Câu lạc bộ Al-Hilal",
+        "200+",
+        "Ronaldo, Al Nassr vs Al Hilal",
+        "câu lạc bộ bóng đá al-hilal"
+      ],
+      [
+        "NBA",
+        "200+",
+        "Clippers gặp Cavaliers",
+        "nba"
+      ],
+      [
+        "Al-Ittihad gặp Al-Taawon",
+        "2000+",
+        "Giải VĐQG Saudi Arabia",
+        "thứ hạng của al ittihad gặp al taawon"
+      ],
+      [
+        "Tử vi 12 con giáp",
+        "500+",
+        "Tử vi ngày đầu năm 1/1/2027",
+        "tử vi"
+      ],
+      [
+        "New Year's Day",
+        "2000+",
+        "Giờ mở cửa dịp năm mới",
+        "new year's day"
+      ],
+      [
+        "Fallout 4 (FO4)",
+        "500+",
+        "Phát hiện kết thúc bị cắt",
+        "fo4"
+      ],
+      [
+        "Epic Games Store",
+        "100+",
+        "Tặng game miễn phí dịp đầu năm",
+        "epic game"
+      ],
+      [
+        "Ngày đầu năm mới 2027",
+        "50000+",
+        "Chào năm mới 2027, pháo hoa",
+        "ngày đầu năm mới"
+      ],
+      [
+        "VTV1",
+        "500+",
+        "Lịch phát sóng truyền hình",
+        "vtv1"
+      ],
+      [
+        "New Year",
+        "200+",
+        "Sự kiện đón năm mới",
+        "new year"
+      ]
+    ],
+    "US": [
+      [
+        "Meg Ryan",
+        "1000+",
+        "Phim xem dịp giao thừa",
+        "meg ryan"
+      ],
+      [
+        "Nashville New Year's Eve Bash 2027",
+        "200+",
+        "Chương trình đón năm mới trên CBS",
+        "nashville new years eve bash 2027"
+      ],
+      [
+        "Lee Zeldin",
+        "500+",
+        "Được bổ nhiệm quyền đại sứ Mỹ tại LHQ",
+        "lee zeldin"
+      ],
+      [
+        "Svengoolie",
+        "500+",
+        "Lịch phim kinh dị cổ điển tháng 1/2027",
+        "svengoolie"
+      ],
+      [
+        "LSU Football",
+        "1000+",
+        "Trận Liberty Bowl gặp Iowa State",
+        "lsu football"
+      ],
+      [
+        "Bahrain (F1)",
+        "500+",
+        "Lịch thử nghiệm mùa giải F1 2027",
+        "bahrain"
+      ],
+      [
+        "Amare Thomas",
+        "200+",
+        "Bóng bầu dục đại học Mỹ",
+        "amare thomas"
+      ],
+      [
+        "Pháo hoa năm mới",
+        "2000+",
+        "Các điểm bắn pháo hoa đón 2027",
+        "new year fireworks near me"
+      ],
+      [
+        "Lane Kiffin",
+        "500+",
+        "Thị trường HLV bóng bầu dục LSU",
+        "lane kiffin"
+      ],
+      [
+        "Grok 5",
+        "500+",
+        "Ra mắt phiên bản thử nghiệm Grok 5",
+        "grok 5"
+      ]
+    ]
+  }
 }
